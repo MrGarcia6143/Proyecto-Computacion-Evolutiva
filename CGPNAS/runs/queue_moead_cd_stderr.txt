@@ -1,0 +1,814 @@
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto ComputaciÛn Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Scripts\jupyter-nbconvert.EXE\__main__.py", line 7, in <module>
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\traitlets\config\application.py", line 1080, in launch_instance
+    app.start()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+def archive_frame(archive):
+    """Archive as a DataFrame (index = archive position) with err = validation error at the last stage reached."""
+    df = pd.DataFrame([{k: v for k, v in r.items() if k not in ("cell", "ckpt", "net_list")} for r in archive])
+    df["err"] = df[[f"err_e{s + 1}" for s in range(len(STAGE_EPOCHS))]].ffill(axis=1).iloc[:, -1]
+    return df
+
+
+def plot_search(df):
+    ok = df[~df.failed]                                    # individuals evaluated without errors
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    for s in range(len(STAGE_EPOCHS)):
+        sub = ok[ok.stage == s + 1]                        # individuals that stopped at stage s + 1
+        ax.scatter(sub.err, sub.macs, s=40, color=STAGE_COLORS[s], edgecolor="white", linewidth=1,
+                   zorder=2 + s, label=STAGE_NAMES[s])
+    full = ok[ok.stage == len(STAGE_EPOCHS)]               # individuals evaluated at the last stage
+    if len(full):
+        front = pareto_front(full, "err")                  # Pareto front at the last stage
+        ax.step(front.err, front.macs, where="post", color=FRONT_COLOR, zorder=1,
+                label=f"Pareto front ({STAGE_EPOCHS[-1]} ep)")
+    log_macs_axis(ax)
+    ax.set_xlabel("Validation error (%)")
+    ax.set_title(f"Strategy {STRATEGY} search (seed {SEED}): {len(df)} architectures, generation {df.gen.max()}")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
+    plt.close(fig)
+    return fig
+
+
+def load_latest_search():
+    """Newest readable search checkpoint of this run, or None if no generation has finished."""
+    for path in sorted(OUT_DIR.glob("search_checkpoint_gen_*.pkl"), reverse=True):
+        try:
+            with open(path, "rb") as f:
+                return pickle.load(f)
+        except Exception as e:
+            print(f"Skipping unreadable checkpoint {path.name} ({type(e).__name__}: {e})")
+    return None
+
+
+problem = QuotaNNEval()
+saved_search = load_latest_search() if RESUME else None
+if saved_search is not None:
+    algorithm = saved_search["algorithm"]
+    problem = algorithm.problem
+    np.random.set_state(saved_search["numpy_rng"])
+    random.setstate(saved_search["python_rng"])
+    print(f"Resuming after generation {problem.gen} ({len(problem.archive)} architectures evaluated)")
+else:
+    algorithm = ParallelMOEAD(
+        get_reference_directions("das-dennis", 2, n_partitions=POP_SIZE - 1),   # POP_SIZE evenly spaced weight vectors
+        n_neighbors=N_NEIGHBORS,
+        prob_neighbor_mating=PROB_NEIGHBOR_MATING,
+        sampling=CartesianCellGeneticProgrammingW(CONF_LAYERS, [1, 1], N=3, R=2),
+        crossover=CrossoverCellCgpW(eta=SBX_ETA, prob=SBX_PROB),
+        mutation=MutationCellCgpW(prob=MUTATION_PROB, eta=MUTATION_ETA),
+    )
+    algorithm.setup(problem, termination=("n_eval", float("inf")), seed=SEED, verbose=False)
+for stale in LIVE_DIR.glob("gen_*"):                       # generations already saved in a search checkpoint
+    if int(stale.name.split("_")[1]) <= problem.gen:
+        shutil.rmtree(stale, ignore_errors=True)
+
+live = display(Markdown("*The search plot appears here after the first generation.*"), display_id=True)
+search_start = time.time()
+while problem.gen < N_GEN:
+    gen_start = time.time()
+    algorithm.next()
+    save_pickle({"algorithm": algorithm, "numpy_rng": np.random.get_state(), "python_rng": random.getstate()},
+                OUT_DIR / f"search_checkpoint_gen_{problem.gen:02d}.pkl")
+    shutil.rmtree(LIVE_DIR / f"gen_{problem.gen:02d}", ignore_errors=True)
+    df = archive_frame(problem.archive)
+    best = df.loc[df.stage == len(STAGE_EPOCHS), "err"].min()
+    print(f"=== generation {problem.gen} done in {(time.time() - gen_start) / 60:.1f} min | "
+          f"best {STAGE_EPOCHS[-1]}-ep val error so far {best:.2f}% | "
+          f"session time {(time.time() - search_start) / 3600:.2f} h ===")
+    live.update(plot_search(df))
+
+if problem.archive:
+    live.update(plot_search(archive_frame(problem.archive)))
+print(f"Search finished: {problem.gen} generations, {len(problem.archive)} architectures evaluated")
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mOnBattery[39m                                 Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 65[39m
+[32m     61[39m live = display(Markdown([33m"*The search plot appears here after the first generation.*"[39m), display_id=[38;5;28;01mTrue[39;00m)
+[32m     62[39m search_start = time.time()
+[32m     63[39m [38;5;28;01mwhile[39;00m problem.gen < N_GEN:
+[32m     64[39m     gen_start = time.time()
+[32m---> [39m[32m65[39m     algorithm.next()
+[32m     66[39m     save_pickle({"algorithm": algorithm, "numpy_rng": np.random.get_state(), "python_rng": random.getstate()},
+[32m     67[39m                 OUT_DIR / f"search_checkpoint_gen_{problem.gen:02d}.pkl")
+[32m     68[39m     shutil.rmtree(LIVE_DIR / f"gen_{problem.gen:02d}", ignore_errors=[38;5;28;01mTrue[39;00m)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\algorithm.py:158[39m, in [36mAlgorithm.next[39m[34m(self)[39m
+[32m    156[39m [38;5;66;03m# call the advance with them after evaluation[39;00m
+[32m    157[39m [38;5;28;01mif[39;00m infills [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m:
+[32m--> [39m[32m158[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mevaluator[39;49m[30;43m.[39;49m[30;43meval[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minfills[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43malgorithm[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m)[39;49m
+[32m    159[39m     [38;5;28mself[39m.advance(infills=infills)
+[32m    161[39m [38;5;66;03m# if the algorithm does not follow the infill-advance scheme just call advance[39;00m
+[32m    162[39m [38;5;28;01melse[39;00m:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:69[39m, in [36mEvaluator.eval[39m[34m(self, problem, pop, skip_already_evaluated, evaluate_values_of, count_evals, **kwargs)[39m
+[32m     65[39m [38;5;66;03m# evaluate the solutions (if there are any)[39;00m
+[32m     66[39m [38;5;28;01mif[39;00m [38;5;28mlen[39m(I) > [32m0[39m:
+[32m     67[39m 
+[32m     68[39m     [38;5;66;03m# do the actual evaluation - call the sub-function to set the corresponding values to the population[39;00m
+[32m---> [39m[32m69[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_eval[39;49m[30;43m([39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpop[39;49m[30;43m[[39;49m[30;43mI[39;49m[30;43m][39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     71[39m [38;5;66;03m# update the function evaluation counter[39;00m
+[32m     72[39m [38;5;28;01mif[39;00m count_evals:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:90[39m, in [36mEvaluator._eval[39m[34m(self, problem, pop, evaluate_values_of, **kwargs)[39m
+[32m     87[39m X = pop.get([33m"[39m[33mX[39m[33m"[39m)
+[32m     89[39m [38;5;66;03m# call the problem to evaluate the solutions[39;00m
+[32m---> [39m[32m90[39m out = [30;43mproblem[39;49m[30;43m.[39;49m[30;43mevaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m=[39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_as_dictionary[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     92[39m [38;5;66;03m# for each of the attributes set it to the problem[39;00m
+[32m     93[39m [38;5;28;01mfor[39;00m key, val [38;5;129;01min[39;00m out.items():
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:257[39m, in [36mProblem.evaluate[39m[34m(self, X, return_values_of, return_as_dictionary, *args, **kwargs)[39m
+[32m    254[39m     only_single_value = [38;5;129;01mnot[39;00m ([38;5;28misinstance[39m(X, [38;5;28mlist[39m) [38;5;129;01mor[39;00m [38;5;28misinstance[39m(X, np.ndarray))
+[32m    256[39m [38;5;66;03m# this is where the actual evaluation takes place[39;00m
+[32m--> [39m[32m257[39m _out = [30;43mself[39;49m[30;43m.[39;49m[30;43mdo[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    259[39m out = {}
+[32m    260[39m [38;5;28;01mfor[39;00m k, v [38;5;129;01min[39;00m _out.items():
+[32m    261[39m 
+[32m    262[39m     [38;5;66;03m# copy it to a numpy array (it might be one of jax at this point)[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:299[39m, in [36mProblem.do[39m[34m(self, X, return_values_of, *args, **kwargs)[39m
+[32m    297[39m     [38;5;28mself[39m._evaluate_elementwise(X, out, *args, **kwargs)
+[32m    298[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m299[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate_vectorized[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    301[39m [38;5;66;03m# finally format the output dictionary[39;00m
+[32m    302[39m out = [38;5;28mself[39m._format_dict(out, [38;5;28mlen[39m(X), return_values_of)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:307[39m, in [36mProblem._evaluate_vectorized[39m[34m(self, X, out, *args, **kwargs)[39m
+[32m    306[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_evaluate_vectorized[39m([38;5;28mself[39m, X, out, *args, **kwargs):
+[32m--> [39m[32m307[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 148[39m, in [36mQuotaNNEval._evaluate[39m[34m(self, x, out, *args, **kwargs)[39m
+[32m    146[39m     [38;5;28;01mdef[39;00m _evaluate(self, x, out, *args, **kwargs):
+[32m    147[39m         self.gen += [32m1[39m
+[32m--> [39m[32m148[39m         out[[33m"F"[39m] = scale_objectives(evaluate_progressive(x[:, [32m0[39m], self.gen, self.archive))
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 112[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m    108[39m             [38;5;28;01mtry[39;00m:
+[32m    109[39m                 train_stage(rec, s, path)
+[32m    110[39m             [38;5;28;01mexcept[39;00m Exception [38;5;28;01mas[39;00m e:
+[32m    111[39m                 [38;5;28;01mif[39;00m isinstance(e, OnBattery) [38;5;28;01mor[39;00m is_driver_error(e):
+[32m--> [39m[32m112[39m                     [38;5;28;01mraise[39;00m
+[32m    113[39m                 print(f"gen {gen:2d} | ind {i:2d} | training failed ({type(e).__name__}: {e})")
+[32m    114[39m                 rec[[33m"failed"[39m] = [38;5;28;01mTrue[39;00m
+[32m    115[39m                 save_progress(rec, path)
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 45[39m, in [36mtrain_stage[39m[34m(rec, s, path)[39m
+[32m     41[39m         state = torch.load(path, map_location=DEVICE, weights_only=[38;5;28;01mFalse[39;00m)[[33m"state"[39m]   [38;5;66;03m# checkpoint of the previous stage[39;00m
+[32m     42[39m         [38;5;28;01mfor[39;00m key, obj [38;5;28;01min[39;00m parts.items():
+[32m     43[39m             obj.load_state_dict(state[key])
+[32m     44[39m     [38;5;28;01mfor[39;00m _ [38;5;28;01min[39;00m range(rec[[33m"epochs"[39m], STAGE_EPOCHS[s]):
+[32m---> [39m[32m45[39m         stop_if_on_battery()
+[32m     46[39m         train_one_epoch(model, optimizer, scaler, X_SEARCH, Y_SEARCH, SEARCH_BATCH)
+[32m     47[39m         scheduler.step()
+[32m     48[39m     error = ([32m1[39m - accuracy(model, X_VALID, Y_VALID)) * [32m100[39m  [38;5;66;03m# validation error at this checkpoint[39;00m
+
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 189[39m, in [36mstop_if_on_battery[39m[34m()[39m
+[32m    185[39m     [38;5;66;03m# On battery this laptop trains ~3x slower, and switching back to AC with a live CUDA context crashed the NVIDIA[39;00m
+[32m    186[39m     [38;5;66;03m# driver twice. So the run stops cleanly here (after the last checkpoint) and the job runner restarts it once AC[39;00m
+[32m    187[39m     [38;5;66;03m# power has been stable for a few minutes; RESUME continues from the checkpoint.[39;00m
+[32m    188[39m     [38;5;28;01mif[39;00m on_battery():
+[32m--> [39m[32m189[39m         [38;5;28;01mraise[39;00m OnBattery(f"stopped: running on battery ({time.strftime([33m'%H:%M:%S'[39m)})")
+
+[31mOnBattery[39m: stopped: running on battery (21:00:10)
+
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto ComputaciÛn Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] ERROR | Kernel died while waiting for execute reply.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Scripts\jupyter-nbconvert.EXE\__main__.py", line 7, in <module>
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\traitlets\config\application.py", line 1080, in launch_instance
+    app.start()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 1009, in async_execute_cell
+    raise DeadKernelError("Kernel died") from None
+nbclient.exceptions.DeadKernelError: Kernel died
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto ComputaciÛn Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Scripts\jupyter-nbconvert.EXE\__main__.py", line 7, in <module>
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\traitlets\config\application.py", line 1080, in launch_instance
+    app.start()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+def archive_frame(archive):
+    """Archive as a DataFrame (index = archive position) with err = validation error at the last stage reached."""
+    df = pd.DataFrame([{k: v for k, v in r.items() if k not in ("cell", "ckpt", "net_list")} for r in archive])
+    df["err"] = df[[f"err_e{s + 1}" for s in range(len(STAGE_EPOCHS))]].ffill(axis=1).iloc[:, -1]
+    return df
+
+
+def plot_search(df):
+    ok = df[~df.failed]                                    # individuals evaluated without errors
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    for s in range(len(STAGE_EPOCHS)):
+        sub = ok[ok.stage == s + 1]                        # individuals that stopped at stage s + 1
+        ax.scatter(sub.err, sub.macs, s=40, color=STAGE_COLORS[s], edgecolor="white", linewidth=1,
+                   zorder=2 + s, label=STAGE_NAMES[s])
+    full = ok[ok.stage == len(STAGE_EPOCHS)]               # individuals evaluated at the last stage
+    if len(full):
+        front = pareto_front(full, "err")                  # Pareto front at the last stage
+        ax.step(front.err, front.macs, where="post", color=FRONT_COLOR, zorder=1,
+                label=f"Pareto front ({STAGE_EPOCHS[-1]} ep)")
+    log_macs_axis(ax)
+    ax.set_xlabel("Validation error (%)")
+    ax.set_title(f"Strategy {STRATEGY} search (seed {SEED}): {len(df)} architectures, generation {df.gen.max()}")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
+    plt.close(fig)
+    return fig
+
+
+def load_latest_search():
+    """Newest readable search checkpoint of this run, or None if no generation has finished."""
+    for path in sorted(OUT_DIR.glob("search_checkpoint_gen_*.pkl"), reverse=True):
+        try:
+            with open(path, "rb") as f:
+                return pickle.load(f)
+        except Exception as e:
+            print(f"Skipping unreadable checkpoint {path.name} ({type(e).__name__}: {e})")
+    return None
+
+
+problem = QuotaNNEval()
+saved_search = load_latest_search() if RESUME else None
+if saved_search is not None:
+    algorithm = saved_search["algorithm"]
+    problem = algorithm.problem
+    np.random.set_state(saved_search["numpy_rng"])
+    random.setstate(saved_search["python_rng"])
+    print(f"Resuming after generation {problem.gen} ({len(problem.archive)} architectures evaluated)")
+else:
+    algorithm = ParallelMOEAD(
+        get_reference_directions("das-dennis", 2, n_partitions=POP_SIZE - 1),   # POP_SIZE evenly spaced weight vectors
+        n_neighbors=N_NEIGHBORS,
+        prob_neighbor_mating=PROB_NEIGHBOR_MATING,
+        sampling=CartesianCellGeneticProgrammingW(CONF_LAYERS, [1, 1], N=3, R=2),
+        crossover=CrossoverCellCgpW(eta=SBX_ETA, prob=SBX_PROB),
+        mutation=MutationCellCgpW(prob=MUTATION_PROB, eta=MUTATION_ETA),
+    )
+    algorithm.setup(problem, termination=("n_eval", float("inf")), seed=SEED, verbose=False)
+for stale in LIVE_DIR.glob("gen_*"):                       # generations already saved in a search checkpoint
+    if int(stale.name.split("_")[1]) <= problem.gen:
+        shutil.rmtree(stale, ignore_errors=True)
+
+live = display(Markdown("*The search plot appears here after the first generation.*"), display_id=True)
+search_start = time.time()
+while problem.gen < N_GEN:
+    gen_start = time.time()
+    algorithm.next()
+    save_pickle({"algorithm": algorithm, "numpy_rng": np.random.get_state(), "python_rng": random.getstate()},
+                OUT_DIR / f"search_checkpoint_gen_{problem.gen:02d}.pkl")
+    shutil.rmtree(LIVE_DIR / f"gen_{problem.gen:02d}", ignore_errors=True)
+    df = archive_frame(problem.archive)
+    best = df.loc[df.stage == len(STAGE_EPOCHS), "err"].min()
+    print(f"=== generation {problem.gen} done in {(time.time() - gen_start) / 60:.1f} min | "
+          f"best {STAGE_EPOCHS[-1]}-ep val error so far {best:.2f}% | "
+          f"session time {(time.time() - search_start) / 3600:.2f} h ===")
+    live.update(plot_search(df))
+
+if problem.archive:
+    live.update(plot_search(archive_frame(problem.archive)))
+print(f"Search finished: {problem.gen} generations, {len(problem.archive)} architectures evaluated")
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mOnBattery[39m                                 Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 65[39m
+[32m     61[39m live = display(Markdown([33m"*The search plot appears here after the first generation.*"[39m), display_id=[38;5;28;01mTrue[39;00m)
+[32m     62[39m search_start = time.time()
+[32m     63[39m [38;5;28;01mwhile[39;00m problem.gen < N_GEN:
+[32m     64[39m     gen_start = time.time()
+[32m---> [39m[32m65[39m     algorithm.next()
+[32m     66[39m     save_pickle({"algorithm": algorithm, "numpy_rng": np.random.get_state(), "python_rng": random.getstate()},
+[32m     67[39m                 OUT_DIR / f"search_checkpoint_gen_{problem.gen:02d}.pkl")
+[32m     68[39m     shutil.rmtree(LIVE_DIR / f"gen_{problem.gen:02d}", ignore_errors=[38;5;28;01mTrue[39;00m)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\algorithm.py:158[39m, in [36mAlgorithm.next[39m[34m(self)[39m
+[32m    156[39m [38;5;66;03m# call the advance with them after evaluation[39;00m
+[32m    157[39m [38;5;28;01mif[39;00m infills [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m:
+[32m--> [39m[32m158[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mevaluator[39;49m[30;43m.[39;49m[30;43meval[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minfills[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43malgorithm[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m)[39;49m
+[32m    159[39m     [38;5;28mself[39m.advance(infills=infills)
+[32m    161[39m [38;5;66;03m# if the algorithm does not follow the infill-advance scheme just call advance[39;00m
+[32m    162[39m [38;5;28;01melse[39;00m:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:69[39m, in [36mEvaluator.eval[39m[34m(self, problem, pop, skip_already_evaluated, evaluate_values_of, count_evals, **kwargs)[39m
+[32m     65[39m [38;5;66;03m# evaluate the solutions (if there are any)[39;00m
+[32m     66[39m [38;5;28;01mif[39;00m [38;5;28mlen[39m(I) > [32m0[39m:
+[32m     67[39m 
+[32m     68[39m     [38;5;66;03m# do the actual evaluation - call the sub-function to set the corresponding values to the population[39;00m
+[32m---> [39m[32m69[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_eval[39;49m[30;43m([39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpop[39;49m[30;43m[[39;49m[30;43mI[39;49m[30;43m][39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     71[39m [38;5;66;03m# update the function evaluation counter[39;00m
+[32m     72[39m [38;5;28;01mif[39;00m count_evals:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:90[39m, in [36mEvaluator._eval[39m[34m(self, problem, pop, evaluate_values_of, **kwargs)[39m
+[32m     87[39m X = pop.get([33m"[39m[33mX[39m[33m"[39m)
+[32m     89[39m [38;5;66;03m# call the problem to evaluate the solutions[39;00m
+[32m---> [39m[32m90[39m out = [30;43mproblem[39;49m[30;43m.[39;49m[30;43mevaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m=[39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_as_dictionary[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     92[39m [38;5;66;03m# for each of the attributes set it to the problem[39;00m
+[32m     93[39m [38;5;28;01mfor[39;00m key, val [38;5;129;01min[39;00m out.items():
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:257[39m, in [36mProblem.evaluate[39m[34m(self, X, return_values_of, return_as_dictionary, *args, **kwargs)[39m
+[32m    254[39m     only_single_value = [38;5;129;01mnot[39;00m ([38;5;28misinstance[39m(X, [38;5;28mlist[39m) [38;5;129;01mor[39;00m [38;5;28misinstance[39m(X, np.ndarray))
+[32m    256[39m [38;5;66;03m# this is where the actual evaluation takes place[39;00m
+[32m--> [39m[32m257[39m _out = [30;43mself[39;49m[30;43m.[39;49m[30;43mdo[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    259[39m out = {}
+[32m    260[39m [38;5;28;01mfor[39;00m k, v [38;5;129;01min[39;00m _out.items():
+[32m    261[39m 
+[32m    262[39m     [38;5;66;03m# copy it to a numpy array (it might be one of jax at this point)[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:299[39m, in [36mProblem.do[39m[34m(self, X, return_values_of, *args, **kwargs)[39m
+[32m    297[39m     [38;5;28mself[39m._evaluate_elementwise(X, out, *args, **kwargs)
+[32m    298[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m299[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate_vectorized[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    301[39m [38;5;66;03m# finally format the output dictionary[39;00m
+[32m    302[39m out = [38;5;28mself[39m._format_dict(out, [38;5;28mlen[39m(X), return_values_of)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:307[39m, in [36mProblem._evaluate_vectorized[39m[34m(self, X, out, *args, **kwargs)[39m
+[32m    306[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_evaluate_vectorized[39m([38;5;28mself[39m, X, out, *args, **kwargs):
+[32m--> [39m[32m307[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 148[39m, in [36mQuotaNNEval._evaluate[39m[34m(self, x, out, *args, **kwargs)[39m
+[32m    146[39m     [38;5;28;01mdef[39;00m _evaluate(self, x, out, *args, **kwargs):
+[32m    147[39m         self.gen += [32m1[39m
+[32m--> [39m[32m148[39m         out[[33m"F"[39m] = scale_objectives(evaluate_progressive(x[:, [32m0[39m], self.gen, self.archive))
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 106[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m    102[39m         [38;5;28;01mfor[39;00m i [38;5;28;01min[39;00m alive:
+[32m    103[39m             rec = records[i]                               [38;5;66;03m# individual trained in this stage[39;00m
+[32m    104[39m             [38;5;28;01mif[39;00m rec[[33m"epochs"[39m] >= n_epochs:                  [38;5;66;03m# already trained before an interruption[39;00m
+[32m    105[39m                 [38;5;28;01mcontinue[39;00m
+[32m--> [39m[32m106[39m             stop_if_on_battery()
+[32m    107[39m             path = gen_dir / f"ind_{i:02d}.pt"             [38;5;66;03m# progress of this individual[39;00m
+[32m    108[39m             [38;5;28;01mtry[39;00m:
+[32m    109[39m                 train_stage(rec, s, path)
+
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 189[39m, in [36mstop_if_on_battery[39m[34m()[39m
+[32m    185[39m     [38;5;66;03m# On battery this laptop trains ~3x slower, and switching back to AC with a live CUDA context crashed the NVIDIA[39;00m
+[32m    186[39m     [38;5;66;03m# driver twice. So the run stops cleanly here (after the last checkpoint) and the job runner restarts it once AC[39;00m
+[32m    187[39m     [38;5;66;03m# power has been stable for a few minutes; RESUME continues from the checkpoint.[39;00m
+[32m    188[39m     [38;5;28;01mif[39;00m on_battery():
+[32m--> [39m[32m189[39m         [38;5;28;01mraise[39;00m OnBattery(f"stopped: running on battery ({time.strftime([33m'%H:%M:%S'[39m)})")
+
+[31mOnBattery[39m: stopped: running on battery (23:09:01)
+
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto ComputaciÛn Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto ComputaciÛn Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto ComputaciÛn Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Scripts\jupyter-nbconvert.EXE\__main__.py", line 7, in <module>
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\traitlets\config\application.py", line 1080, in launch_instance
+    app.start()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\exporters\exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbconvert\preprocessors\execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+def archive_frame(archive):
+    """Archive as a DataFrame (index = archive position) with err = validation error at the last stage reached."""
+    df = pd.DataFrame([{k: v for k, v in r.items() if k not in ("cell", "ckpt", "net_list")} for r in archive])
+    df["err"] = df[[f"err_e{s + 1}" for s in range(len(STAGE_EPOCHS))]].ffill(axis=1).iloc[:, -1]
+    return df
+
+
+def plot_search(df):
+    ok = df[~df.failed]                                    # individuals evaluated without errors
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    for s in range(len(STAGE_EPOCHS)):
+        sub = ok[ok.stage == s + 1]                        # individuals that stopped at stage s + 1
+        ax.scatter(sub.err, sub.macs, s=40, color=STAGE_COLORS[s], edgecolor="white", linewidth=1,
+                   zorder=2 + s, label=STAGE_NAMES[s])
+    full = ok[ok.stage == len(STAGE_EPOCHS)]               # individuals evaluated at the last stage
+    if len(full):
+        front = pareto_front(full, "err")                  # Pareto front at the last stage
+        ax.step(front.err, front.macs, where="post", color=FRONT_COLOR, zorder=1,
+                label=f"Pareto front ({STAGE_EPOCHS[-1]} ep)")
+    log_macs_axis(ax)
+    ax.set_xlabel("Validation error (%)")
+    ax.set_title(f"Strategy {STRATEGY} search (seed {SEED}): {len(df)} architectures, generation {df.gen.max()}")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
+    plt.close(fig)
+    return fig
+
+
+def load_latest_search():
+    """Newest readable search checkpoint of this run, or None if no generation has finished."""
+    for path in sorted(OUT_DIR.glob("search_checkpoint_gen_*.pkl"), reverse=True):
+        try:
+            with open(path, "rb") as f:
+                return pickle.load(f)
+        except Exception as e:
+            print(f"Skipping unreadable checkpoint {path.name} ({type(e).__name__}: {e})")
+    return None
+
+
+problem = QuotaNNEval()
+saved_search = load_latest_search() if RESUME else None
+if saved_search is not None:
+    algorithm = saved_search["algorithm"]
+    problem = algorithm.problem
+    np.random.set_state(saved_search["numpy_rng"])
+    random.setstate(saved_search["python_rng"])
+    print(f"Resuming after generation {problem.gen} ({len(problem.archive)} architectures evaluated)")
+else:
+    algorithm = ParallelMOEAD(
+        get_reference_directions("das-dennis", 2, n_partitions=POP_SIZE - 1),   # POP_SIZE evenly spaced weight vectors
+        n_neighbors=N_NEIGHBORS,
+        prob_neighbor_mating=PROB_NEIGHBOR_MATING,
+        sampling=CartesianCellGeneticProgrammingW(CONF_LAYERS, [1, 1], N=3, R=2),
+        crossover=CrossoverCellCgpW(eta=SBX_ETA, prob=SBX_PROB),
+        mutation=MutationCellCgpW(prob=MUTATION_PROB, eta=MUTATION_ETA),
+    )
+    algorithm.setup(problem, termination=("n_eval", float("inf")), seed=SEED, verbose=False)
+for stale in LIVE_DIR.glob("gen_*"):                       # generations already saved in a search checkpoint
+    if int(stale.name.split("_")[1]) <= problem.gen:
+        shutil.rmtree(stale, ignore_errors=True)
+
+live = display(Markdown("*The search plot appears here after the first generation.*"), display_id=True)
+search_start = time.time()
+while problem.gen < N_GEN:
+    gen_start = time.time()
+    algorithm.next()
+    save_pickle({"algorithm": algorithm, "numpy_rng": np.random.get_state(), "python_rng": random.getstate()},
+                OUT_DIR / f"search_checkpoint_gen_{problem.gen:02d}.pkl")
+    shutil.rmtree(LIVE_DIR / f"gen_{problem.gen:02d}", ignore_errors=True)
+    df = archive_frame(problem.archive)
+    best = df.loc[df.stage == len(STAGE_EPOCHS), "err"].min()
+    print(f"=== generation {problem.gen} done in {(time.time() - gen_start) / 60:.1f} min | "
+          f"best {STAGE_EPOCHS[-1]}-ep val error so far {best:.2f}% | "
+          f"session time {(time.time() - search_start) / 3600:.2f} h ===")
+    live.update(plot_search(df))
+
+if problem.archive:
+    live.update(plot_search(archive_frame(problem.archive)))
+print(f"Search finished: {problem.gen} generations, {len(problem.archive)} architectures evaluated")
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mAcceleratorError[39m                          Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 65[39m
+[32m     61[39m live = display(Markdown([33m"*The search plot appears here after the first generation.*"[39m), display_id=[38;5;28;01mTrue[39;00m)
+[32m     62[39m search_start = time.time()
+[32m     63[39m [38;5;28;01mwhile[39;00m problem.gen < N_GEN:
+[32m     64[39m     gen_start = time.time()
+[32m---> [39m[32m65[39m     algorithm.next()
+[32m     66[39m     save_pickle({"algorithm": algorithm, "numpy_rng": np.random.get_state(), "python_rng": random.getstate()},
+[32m     67[39m                 OUT_DIR / f"search_checkpoint_gen_{problem.gen:02d}.pkl")
+[32m     68[39m     shutil.rmtree(LIVE_DIR / f"gen_{problem.gen:02d}", ignore_errors=[38;5;28;01mTrue[39;00m)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\algorithm.py:158[39m, in [36mAlgorithm.next[39m[34m(self)[39m
+[32m    156[39m [38;5;66;03m# call the advance with them after evaluation[39;00m
+[32m    157[39m [38;5;28;01mif[39;00m infills [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m:
+[32m--> [39m[32m158[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mevaluator[39;49m[30;43m.[39;49m[30;43meval[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minfills[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43malgorithm[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m)[39;49m
+[32m    159[39m     [38;5;28mself[39m.advance(infills=infills)
+[32m    161[39m [38;5;66;03m# if the algorithm does not follow the infill-advance scheme just call advance[39;00m
+[32m    162[39m [38;5;28;01melse[39;00m:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:69[39m, in [36mEvaluator.eval[39m[34m(self, problem, pop, skip_already_evaluated, evaluate_values_of, count_evals, **kwargs)[39m
+[32m     65[39m [38;5;66;03m# evaluate the solutions (if there are any)[39;00m
+[32m     66[39m [38;5;28;01mif[39;00m [38;5;28mlen[39m(I) > [32m0[39m:
+[32m     67[39m 
+[32m     68[39m     [38;5;66;03m# do the actual evaluation - call the sub-function to set the corresponding values to the population[39;00m
+[32m---> [39m[32m69[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_eval[39;49m[30;43m([39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpop[39;49m[30;43m[[39;49m[30;43mI[39;49m[30;43m][39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     71[39m [38;5;66;03m# update the function evaluation counter[39;00m
+[32m     72[39m [38;5;28;01mif[39;00m count_evals:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:90[39m, in [36mEvaluator._eval[39m[34m(self, problem, pop, evaluate_values_of, **kwargs)[39m
+[32m     87[39m X = pop.get([33m"[39m[33mX[39m[33m"[39m)
+[32m     89[39m [38;5;66;03m# call the problem to evaluate the solutions[39;00m
+[32m---> [39m[32m90[39m out = [30;43mproblem[39;49m[30;43m.[39;49m[30;43mevaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m=[39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_as_dictionary[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     92[39m [38;5;66;03m# for each of the attributes set it to the problem[39;00m
+[32m     93[39m [38;5;28;01mfor[39;00m key, val [38;5;129;01min[39;00m out.items():
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:257[39m, in [36mProblem.evaluate[39m[34m(self, X, return_values_of, return_as_dictionary, *args, **kwargs)[39m
+[32m    254[39m     only_single_value = [38;5;129;01mnot[39;00m ([38;5;28misinstance[39m(X, [38;5;28mlist[39m) [38;5;129;01mor[39;00m [38;5;28misinstance[39m(X, np.ndarray))
+[32m    256[39m [38;5;66;03m# this is where the actual evaluation takes place[39;00m
+[32m--> [39m[32m257[39m _out = [30;43mself[39;49m[30;43m.[39;49m[30;43mdo[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    259[39m out = {}
+[32m    260[39m [38;5;28;01mfor[39;00m k, v [38;5;129;01min[39;00m _out.items():
+[32m    261[39m 
+[32m    262[39m     [38;5;66;03m# copy it to a numpy array (it might be one of jax at this point)[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:299[39m, in [36mProblem.do[39m[34m(self, X, return_values_of, *args, **kwargs)[39m
+[32m    297[39m     [38;5;28mself[39m._evaluate_elementwise(X, out, *args, **kwargs)
+[32m    298[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m299[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate_vectorized[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    301[39m [38;5;66;03m# finally format the output dictionary[39;00m
+[32m    302[39m out = [38;5;28mself[39m._format_dict(out, [38;5;28mlen[39m(X), return_values_of)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:307[39m, in [36mProblem._evaluate_vectorized[39m[34m(self, X, out, *args, **kwargs)[39m
+[32m    306[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_evaluate_vectorized[39m([38;5;28mself[39m, X, out, *args, **kwargs):
+[32m--> [39m[32m307[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 148[39m, in [36mQuotaNNEval._evaluate[39m[34m(self, x, out, *args, **kwargs)[39m
+[32m    146[39m     [38;5;28;01mdef[39;00m _evaluate(self, x, out, *args, **kwargs):
+[32m    147[39m         self.gen += [32m1[39m
+[32m--> [39m[32m148[39m         out[[33m"F"[39m] = scale_objectives(evaluate_progressive(x[:, [32m0[39m], self.gen, self.archive))
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 112[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m    108[39m             [38;5;28;01mtry[39;00m:
+[32m    109[39m                 train_stage(rec, s, path)
+[32m    110[39m             [38;5;28;01mexcept[39;00m Exception [38;5;28;01mas[39;00m e:
+[32m    111[39m                 [38;5;28;01mif[39;00m isinstance(e, OnBattery) [38;5;28;01mor[39;00m is_driver_error(e):
+[32m--> [39m[32m112[39m                     [38;5;28;01mraise[39;00m
+[32m    113[39m                 print(f"gen {gen:2d} | ind {i:2d} | training failed ({type(e).__name__}: {e})")
+[32m    114[39m                 rec[[33m"failed"[39m] = [38;5;28;01mTrue[39;00m
+[32m    115[39m                 save_progress(rec, path)
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 46[39m, in [36mtrain_stage[39m[34m(rec, s, path)[39m
+[32m     42[39m         [38;5;28;01mfor[39;00m key, obj [38;5;28;01min[39;00m parts.items():
+[32m     43[39m             obj.load_state_dict(state[key])
+[32m     44[39m     [38;5;28;01mfor[39;00m _ [38;5;28;01min[39;00m range(rec[[33m"epochs"[39m], STAGE_EPOCHS[s]):
+[32m     45[39m         stop_if_on_battery()
+[32m---> [39m[32m46[39m         train_one_epoch(model, optimizer, scaler, X_SEARCH, Y_SEARCH, SEARCH_BATCH)
+[32m     47[39m         scheduler.step()
+[32m     48[39m     error = ([32m1[39m - accuracy(model, X_VALID, Y_VALID)) * [32m100[39m  [38;5;66;03m# validation error at this checkpoint[39;00m
+[32m     49[39m     rec[f"err_e{s + [32m1[39m}"], rec[[33m"stage"[39m], rec[[33m"epochs"[39m] = error, s + [32m1[39m, STAGE_EPOCHS[s]
+
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 53[39m, in [36mtrain_one_epoch[39m[34m(model, optimizer, scaler, X, Y, batch_size, aux_head, cutout)[39m
+[32m     49[39m         optimizer.zero_grad(set_to_none=[38;5;28;01mTrue[39;00m)
+[32m     50[39m         scaler.scale(loss).backward()
+[32m     51[39m         scaler.unscale_(optimizer)
+[32m     52[39m         nn.utils.clip_grad_norm_(model.parameters(), max_norm=MAX_GRAD_NORM)
+[32m---> [39m[32m53[39m         scaler.step(optimizer)
+[32m     54[39m         scaler.update()
+[32m     55[39m         loss_sum += loss.detach() * len(yb)
+[32m     56[39m         correct += (out.argmax([32m1[39m) == yb).sum()
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\amp\grad_scaler.py:478[39m, in [36mGradScaler.step[39m[34m(self, optimizer, *args, **kwargs)[39m
+[32m    475[39m [38;5;28;01mif[39;00m [38;5;28mlen[39m(optimizer_state[[33m"[39m[33mfound_inf_per_device[39m[33m"[39m]) == [32m0[39m:
+[32m    476[39m     [38;5;28;01mraise[39;00m [38;5;167;01mAssertionError[39;00m([33m"[39m[33mNo inf checks were recorded for this optimizer.[39m[33m"[39m)
+[32m--> [39m[32m478[39m retval = [30;43mself[39;49m[30;43m.[39;49m[30;43m_maybe_opt_step[39;49m[30;43m([39;49m[30;43moptimizer[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43moptimizer_state[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    480[39m optimizer_state[[33m"[39m[33mstage[39m[33m"[39m] = OptState.STEPPED
+[32m    482[39m [38;5;28;01mreturn[39;00m retval
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\amp\grad_scaler.py:371[39m, in [36mGradScaler._maybe_opt_step[39m[34m(self, optimizer, optimizer_state, *args, **kwargs)[39m
+[32m    363[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_maybe_opt_step[39m(
+[32m    364[39m     [38;5;28mself[39m,
+[32m    365[39m     optimizer: torch.optim.Optimizer,
+[32m   (...)[39m[32m    368[39m     **kwargs: Any,
+[32m    369[39m ) -> Optional[[38;5;28mfloat[39m]:
+[32m    370[39m     retval: Optional[[38;5;28mfloat[39m] = [38;5;28;01mNone[39;00m
+[32m--> [39m[32m371[39m     [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m [30;43msum[39;49m[30;43m([39;49m[30;43mv[39;49m[30;43m.[39;49m[30;43mitem[39;49m[30;43m([39;49m[30;43m)[39;49m[30;43m [39;49m[30;43;01mfor[39;49;00m[30;43m [39;49m[30;43mv[39;49m[30;43m [39;49m[30;43;01min[39;49;00m[30;43m [39;49m[30;43moptimizer_state[39;49m[30;43m[[39;49m[30;43m"[39;49m[30;43mfound_inf_per_device[39;49m[30;43m"[39;49m[30;43m][39;49m[30;43m.[39;49m[30;43mvalues[39;49m[30;43m([39;49m[30;43m)[39;49m[30;43m)[39;49m:
+[32m    372[39m         retval = optimizer.step(*args, **kwargs)
+[32m    373[39m     [38;5;28;01mreturn[39;00m retval
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\amp\grad_scaler.py:371[39m, in [36m<genexpr>[39m[34m(.0)[39m
+[32m    363[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_maybe_opt_step[39m(
+[32m    364[39m     [38;5;28mself[39m,
+[32m    365[39m     optimizer: torch.optim.Optimizer,
+[32m   (...)[39m[32m    368[39m     **kwargs: Any,
+[32m    369[39m ) -> Optional[[38;5;28mfloat[39m]:
+[32m    370[39m     retval: Optional[[38;5;28mfloat[39m] = [38;5;28;01mNone[39;00m
+[32m--> [39m[32m371[39m     [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m [38;5;28msum[39m([30;43mv[39;49m[30;43m.[39;49m[30;43mitem[39;49m[30;43m([39;49m[30;43m)[39;49m [38;5;28;01mfor[39;00m v [38;5;129;01min[39;00m optimizer_state[[33m"[39m[33mfound_inf_per_device[39m[33m"[39m].values()):
+[32m    372[39m         retval = optimizer.step(*args, **kwargs)
+[32m    373[39m     [38;5;28;01mreturn[39;00m retval
+
+[31mAcceleratorError[39m: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 579438 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_c_moead\notebooks\strategy_c_moead_seed1.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 581389 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_c_moead\notebooks\strategy_c_moead_seed2.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 575606 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_c_moead\notebooks\strategy_c_moead_seed3.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_d_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 940619 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_d_moead\notebooks\strategy_d_moead_seed1.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_d_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 942138 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_d_moead\notebooks\strategy_d_moead_seed2.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_d_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 955731 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_d_moead\notebooks\strategy_d_moead_seed3.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_c_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 580311 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_c_moead\notebooks\strategy_c_moead_nas.ipynb
+[NbConvertApp] Converting notebook C:\Users\manue\OneDrive\Desktop\Proyecto Computaci√≥n Evolutiva\CGPNAS\strategy_d_moead_nas.ipynb to notebook
+C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 958187 bytes to C:\Users\manue\cgpnas_checkpoints\strategy_d_moead\notebooks\strategy_d_moead_nas.ipynb

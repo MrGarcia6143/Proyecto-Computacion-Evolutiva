@@ -1,0 +1,115 @@
+{
+  "strategy": "C",
+  "algorithm": "MOEA/D",
+  "seed": 1,
+  "pop_size": 12,
+  "generations": 10,
+  "stage_epochs": [
+    1,
+    3,
+    10
+  ],
+  "stage_keep": [
+    1.0,
+    0.5,
+    0.25
+  ],
+  "search_batch": 128,
+  "use_amp": true,
+  "optimizer": {
+    "name": "SGD",
+    "lr": 0.025,
+    "momentum": 0.9,
+    "weight_decay": 0.0003,
+    "max_grad_norm": 5,
+    "scheduler": "CosineAnnealingLR",
+    "search_t_max": 10,
+    "final_t_max": 100
+  },
+  "moead": {
+    "variant": "pymoo ParallelMOEAD, POP_SIZE children evaluated together",
+    "n_neighbors": 3,
+    "prob_neighbor_mating": 0.9,
+    "ref_dirs": "das-dennis",
+    "decomposition": "Tchebycheff",
+    "err_bounds": [
+      20.0,
+      40.0
+    ],
+    "log_macs_bounds": [
+      1.3010299956639813,
+      3.146128035678238
+    ],
+    "sbx_eta": 20,
+    "sbx_prob": 0.9,
+    "mutation_eta": 15,
+    "mutation_prob": 0.3
+  },
+  "cgp": {
+    "rows": 10,
+    "cols": 4,
+    "level_back": 1,
+    "channels": [
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        128
+      ],
+      [
+        128,
+        256
+      ]
+    ],
+    "functions": [
+      "Concat",
+      "Sum",
+      "Bottleneck",
+      "FusedMBconv",
+      "MBconv",
+      "SepConv",
+      "DiConv",
+      "Indentity",
+      "ResBlock",
+      "ConvBlock",
+      "C1x7x7x1"
+    ],
+    "arities": [
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "normal_blocks": 3,
+    "model_pool": [
+      1,
+      1
+    ]
+  },
+  "data": {
+    "dataset": "CIFAR-10",
+    "split": "BaseDataset.do_validation, RandomState(0), first 20% validation",
+    "search_augmentation": "RandomCrop(32, 4) + flip",
+    "final_augmentation": "RandomCrop(32, 4) + flip + Cutout"
+  },
+  "final": {
+    "epochs": 100,
+    "batch": 96,
+    "aux_weight": 0.4,
+    "cutout": 16
+  },
+  "fail_objectives": [
+    100.0,
+    99999999999.0
+  ],
+  "search_train_images": 40000
+}

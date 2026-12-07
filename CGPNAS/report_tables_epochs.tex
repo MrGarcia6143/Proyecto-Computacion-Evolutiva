@@ -1,0 +1,32 @@
+% Search cost (individuals x generations x epochs per network) of the original paper and strategies B, C and D.
+% Epochs from results_strategy_*/seed_*/search_archive.csv; paper: population 24, 30 generations, 36 epochs.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-nodecimaldot]{babel}
+\usepackage{charter}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage[labelfont=bf, labelsep=newline, justification=raggedright,
+            singlelinecheck=false]{caption}
+\begin{document}
+\begin{table}[t]
+\caption{Costo de la búsqueda, calculado como individuos $\times$ generaciones $\times$ épocas por red. En las estrategias proxy, las épocas por red son el promedio de cada corrida, y se muestra la media $\pm$ desviación estándar de las 3 corridas; sin desviación, el valor es fijo por diseño. El costo equivalente expresa las épocas como pasadas completas sobre 40\,000 imágenes (la estrategia B usa 15\,000 imágenes por época).}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}llcccrr@{}}
+\toprule
+Algoritmo & Método & \makecell{Individuos} & \makecell{Genera-\\ciones} & \makecell{Épocas\\por red} & \makecell{Costo\\(épocas)} & \makecell{Costo\\equivalente} \\
+\midrule
+NSGA-II & Paper original & 24 & 30 & 36.00 & 25\,920 & 25\,920 \\
+ & Estrategia B & 12 & 10 & 10.00 & 1\,200 & 450 \\
+ & Estrategia C & 12 & 10 & 3.75 & 450 & 450 \\
+ & Estrategia D & 12 & 10 & 6.85 $\pm$ 0.35 & 822 $\pm$ 42 & 822 $\pm$ 42 \\
+\midrule
+MOEA/D & Estrategia B & 12 & 10 & 10.00 & 1\,200 & 450 \\
+ & Estrategia C & 12 & 10 & 3.75 & 450 & 450 \\
+ & Estrategia D & 12 & 10 & 6.92 $\pm$ 0.87 & 831 $\pm$ 104 & 831 $\pm$ 104 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

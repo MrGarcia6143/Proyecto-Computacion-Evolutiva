@@ -1,0 +1,1 @@
+{"strategy": "C", "seed": 3, "pop_size": 12, "generations": 10, "stage_epochs": [1, 3, 10], "search_train_images": 40000}

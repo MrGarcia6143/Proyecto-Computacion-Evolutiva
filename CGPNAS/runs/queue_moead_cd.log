@@ -1,0 +1,33 @@
+[runner] 2026-11-12 20:33:40 QUEUE START pid 193112
+[runner] 2026-11-12 20:34:42 waiting for Grid Overture: 0 active processes, CPU 23%, quiet for 1 min
+[runner] 2026-11-12 20:54:39 Grid Overture has been quiet for 20 min
+[runner] 2026-11-12 20:54:39 JOB START C MOEA/D seed 1
+[runner] 2026-11-12 21:00:39 JOB FAILED C MOEA/D seed 1 (0/3 without progress), details in queue_moead_cd_stderr.txt
+[runner] 2026-11-12 21:01:39 JOB START C MOEA/D seed 1
+[runner] 2026-11-12 22:32:40 JOB FAILED C MOEA/D seed 1 (0/3 without progress), details in queue_moead_cd_stderr.txt
+[runner] 2026-11-12 22:33:40 JOB START C MOEA/D seed 1
+[runner] 2026-11-12 23:09:41 JOB PAUSED C MOEA/D seed 1: on battery
+[runner] 2026-11-12 23:09:41 on battery: waiting for stable AC power
+[runner] 2026-11-13 10:10:38 JOB START C MOEA/D seed 1
+[runner] 2026-11-14 22:29:28 QUEUE START pid 223276
+[runner] 2026-11-14 22:29:28 JOB START C MOEA/D seed 1
+[runner] 2026-11-15 03:01:58 QUEUE START pid 240460
+[runner] 2026-11-15 03:01:58 JOB START C MOEA/D seed 1
+[runner] 2026-11-15 11:12:13 QUEUE START pid 17508
+[runner] 2026-11-15 11:12:13 JOB START C MOEA/D seed 1
+[runner] 2026-11-15 13:01:14 JOB FINISHED C MOEA/D seed 1
+[runner] 2026-11-15 13:01:14 JOB START C MOEA/D seed 2
+[runner] 2026-11-15 14:56:14 JOB FINISHED C MOEA/D seed 2
+[runner] 2026-11-15 14:56:14 JOB START C MOEA/D seed 3
+[runner] 2026-11-15 17:31:14 JOB FINISHED C MOEA/D seed 3
+[runner] 2026-11-15 17:31:14 JOB START D MOEA/D seed 1
+[runner] 2026-11-15 22:23:16 JOB FINISHED D MOEA/D seed 1
+[runner] 2026-11-15 22:23:16 JOB START D MOEA/D seed 2
+[runner] 2026-11-16 02:02:19 JOB FINISHED D MOEA/D seed 2
+[runner] 2026-11-16 02:02:19 JOB START D MOEA/D seed 3
+[runner] 2026-11-16 05:10:23 JOB FINISHED D MOEA/D seed 3
+[runner] 2026-11-16 05:10:23 JOB START main notebook refresh C
+[runner] 2026-11-16 05:11:23 JOB FINISHED main notebook refresh C
+[runner] 2026-11-16 05:11:23 JOB START main notebook refresh D
+[runner] 2026-11-16 05:12:23 JOB FINISHED main notebook refresh D
+[runner] 2026-11-16 05:12:23 QUEUE FINISHED

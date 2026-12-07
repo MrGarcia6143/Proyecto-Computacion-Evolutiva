@@ -1,0 +1,1303 @@
+
+[runner] JOB START C seed 3 2026-10-07 03:46:48
+Strategy C | seed 3 | NVIDIA GeForce RTX 5060 Laptop GPU | torch 2.11.0+cu128 | AMP True
+search train (40000, 3, 32, 32) | validation (10000, 3, 32, 32) | full train (50000, 3, 32, 32) | test (10000, 3, 32, 32)
+gen  1 | E1 =  1 ep | ind  0 | val err 51.15% |   228.9 MMACs |  2.50 M params |   35.2 s
+gen  1 | E1 =  1 ep | ind  1 | val err 67.40% |   329.8 MMACs |  1.62 M params |   23.0 s
+gen  1 | E1 =  1 ep | ind  2 | val err 53.67% |   323.3 MMACs |  1.25 M params |   30.4 s
+gen  1 | E1 =  1 ep | ind  3 | val err 47.42% |   203.3 MMACs |  1.71 M params |   40.6 s
+gen  1 | E1 =  1 ep | ind  4 | val err 53.47% |   271.4 MMACs |  3.56 M params |   20.7 s
+gen  1 | E1 =  1 ep | ind  5 | val err 47.36% |   400.7 MMACs |  2.73 M params |   23.8 s
+gen  1 | E1 =  1 ep | ind  6 | val err 53.87% |   376.1 MMACs |  0.69 M params |   19.1 s
+gen  1 | E1 =  1 ep | ind  7 | val err 44.13% |   238.3 MMACs |  1.38 M params |   24.5 s
+gen  1 | E1 =  1 ep | ind  8 | val err 47.89% |   478.9 MMACs |  3.31 M params |   23.3 s
+gen  1 | E1 =  1 ep | ind  9 | val err 39.48% |   573.5 MMACs |  3.35 M params |   16.7 s
+gen  1 | E1 =  1 ep | ind 10 | val err 43.76% |  1152.5 MMACs |  8.67 M params |   25.8 s
+gen  1 | E1 =  1 ep | ind 11 | val err 60.84% |   291.3 MMACs |  1.23 M params |   16.0 s
+gen  1 | E2 =  3 ep | ind  3 | val err 32.44% |   203.3 MMACs |  1.71 M params |   85.6 s
+gen  1 | E2 =  3 ep | ind  9 | val err 26.04% |   573.5 MMACs |  3.35 M params |   49.0 s
+gen  1 | E2 =  3 ep | ind  7 | val err 31.51% |   238.3 MMACs |  1.38 M params |   49.6 s
+gen  1 | E2 =  3 ep | ind  0 | val err 42.19% |   228.9 MMACs |  2.50 M params |   67.5 s
+gen  1 | E2 =  3 ep | ind 10 | val err 25.48% |  1152.5 MMACs |  8.67 M params |   74.3 s
+gen  1 | E2 =  3 ep | ind  5 | val err 36.31% |   400.7 MMACs |  2.73 M params |   60.8 s
+gen  1 | E3 = 10 ep | ind  3 | val err 20.19% |   203.3 MMACs |  1.71 M params |  239.0 s
+gen  1 | E3 = 10 ep | ind 10 | val err 13.73% |  1152.5 MMACs |  8.67 M params |  237.0 s
+gen  1 | E3 = 10 ep | ind  9 | val err 13.31% |   573.5 MMACs |  3.35 M params |  158.5 s
+=== generation 1 done in 15.9 min | best 10-ep val error so far 13.31% | session time 0.27 h ===
+gen  2 | E1 =  1 ep | ind  0 | val err 55.31% |   246.1 MMACs |  2.74 M params |   24.4 s
+gen  2 | E1 =  1 ep | ind  1 | val err 47.39% |   418.8 MMACs |  3.22 M params |   10.2 s
+gen  2 | E1 =  1 ep | ind  2 | val err 53.36% |   595.0 MMACs |  9.70 M params |   20.4 s
+gen  2 | E1 =  1 ep | ind  3 | val err 46.20% |   446.5 MMACs |  3.25 M params |   15.1 s
+gen  2 | E1 =  1 ep | ind  4 | val err 52.51% |   144.7 MMACs |  2.08 M params |   32.7 s
+gen  2 | E1 =  1 ep | ind  5 | val err 48.51% |   171.2 MMACs |  1.43 M params |   15.9 s
+gen  2 | E1 =  1 ep | ind  6 | val err 50.07% |   931.6 MMACs | 10.88 M params |   21.5 s
+gen  2 | E1 =  1 ep | ind  7 | val err 50.28% |   559.5 MMACs |  6.48 M params |   20.8 s
+gen  2 | E1 =  1 ep | ind  8 | val err 50.23% |   412.0 MMACs |  4.74 M params |   21.6 s
+gen  2 | E1 =  1 ep | ind  9 | val err 46.83% |   448.8 MMACs |  5.37 M params |   19.7 s
+gen  2 | E1 =  1 ep | ind 10 | val err 49.84% |   301.7 MMACs |  1.82 M params |   13.4 s
+gen  2 | E1 =  1 ep | ind 11 | val err 57.26% |   656.3 MMACs |  2.35 M params |   20.5 s
+gen  2 | E2 =  3 ep | ind  3 | val err 32.44% |   446.5 MMACs |  3.25 M params |   42.9 s
+gen  2 | E2 =  3 ep | ind  4 | val err 37.57% |   144.7 MMACs |  2.08 M params |   72.3 s
+gen  2 | E2 =  3 ep | ind  5 | val err 30.09% |   171.2 MMACs |  1.43 M params |   47.4 s
+gen  2 | E2 =  3 ep | ind  1 | val err 28.77% |   418.8 MMACs |  3.22 M params |   29.8 s
+gen  2 | E2 =  3 ep | ind  9 | val err 32.42% |   448.8 MMACs |  5.37 M params |   57.4 s
+gen  2 | E2 =  3 ep | ind  0 | val err 33.24% |   246.1 MMACs |  2.74 M params |   60.0 s
+gen  2 | E3 = 10 ep | ind  4 | val err 21.91% |   144.7 MMACs |  2.08 M params |  209.1 s
+gen  2 | E3 = 10 ep | ind  1 | val err 15.09% |   418.8 MMACs |  3.22 M params |   96.9 s
+gen  2 | E3 = 10 ep | ind  5 | val err 17.22% |   171.2 MMACs |  1.43 M params |  153.3 s
+=== generation 2 done in 12.5 min | best 10-ep val error so far 13.31% | session time 0.47 h ===
+gen  3 | E1 =  1 ep | ind  0 | val err 49.45% |   352.5 MMACs |  1.77 M params |   17.8 s
+gen  3 | E1 =  1 ep | ind  1 | val err 47.56% |   387.7 MMACs |  3.14 M params |   19.5 s
+gen  3 | E1 =  1 ep | ind  2 | val err 48.71% |   277.7 MMACs |  2.48 M params |   11.5 s
+gen  3 | E1 =  1 ep | ind  3 | val err 45.55% |   932.2 MMACs |  4.15 M params |   24.0 s
+gen  3 | E1 =  1 ep | ind  4 | val err 42.93% |   584.8 MMACs |  3.20 M params |   21.4 s
+gen  3 | E1 =  1 ep | ind  5 | val err 43.38% |   195.3 MMACs |  1.08 M params |   14.0 s
+gen  3 | E1 =  1 ep | ind  6 | val err 43.76% |   238.4 MMACs |  1.67 M params |   24.6 s
+gen  3 | E1 =  1 ep | ind  7 | val err 51.37% |   131.8 MMACs |  1.06 M params |   17.8 s
+gen  3 | E1 =  1 ep | ind  8 | val err 53.46% |   317.7 MMACs |  3.52 M params |   17.4 s
+gen  3 | E1 =  1 ep | ind  9 | val err 53.12% |   229.4 MMACs |  1.18 M params |   16.5 s
+gen  3 | E1 =  1 ep | ind 10 | val err 51.90% |   184.7 MMACs |  2.32 M params |    7.6 s
+gen  3 | E1 =  1 ep | ind 11 | val err 43.71% |   380.2 MMACs |  3.58 M params |   23.3 s
+gen  3 | E2 =  3 ep | ind  4 | val err 28.23% |   584.8 MMACs |  3.20 M params |   55.1 s
+gen  3 | E2 =  3 ep | ind  7 | val err 38.49% |   131.8 MMACs |  1.06 M params |   42.2 s
+gen  3 | E2 =  3 ep | ind  5 | val err 30.71% |   195.3 MMACs |  1.08 M params |   41.5 s
+gen  3 | E2 =  3 ep | ind 11 | val err 30.21% |   380.2 MMACs |  3.58 M params |   59.1 s
+gen  3 | E2 =  3 ep | ind 10 | val err 40.94% |   184.7 MMACs |  2.32 M params |   21.8 s
+gen  3 | E2 =  3 ep | ind  6 | val err 34.94% |   238.4 MMACs |  1.67 M params |   61.2 s
+gen  3 | E3 = 10 ep | ind  4 | val err 15.36% |   584.8 MMACs |  3.20 M params |  170.8 s
+gen  3 | E3 = 10 ep | ind  7 | val err 18.68% |   131.8 MMACs |  1.06 M params |  124.9 s
+gen  3 | E3 = 10 ep | ind  5 | val err 16.81% |   195.3 MMACs |  1.08 M params |  132.8 s
+=== generation 3 done in 11.4 min | best 10-ep val error so far 13.31% | session time 0.66 h ===
+gen  4 | E1 =  1 ep | ind  0 | val err 45.18% |   180.1 MMACs |  1.13 M params |   14.8 s
+gen  4 | E1 =  1 ep | ind  1 | val err 51.64% |   184.8 MMACs |  1.44 M params |   15.2 s
+gen  4 | E1 =  1 ep | ind  2 | val err 51.28% |   462.5 MMACs |  3.23 M params |   16.1 s
+gen  4 | E1 =  1 ep | ind  3 | val err 51.74% |   191.8 MMACs |  2.37 M params |   11.9 s
+gen  4 | E1 =  1 ep | ind  4 | val err 50.73% |   193.4 MMACs |  0.89 M params |   12.9 s
+gen  4 | E1 =  1 ep | ind  5 | val err 55.64% |   144.7 MMACs |  2.08 M params |   20.2 s
+gen  4 | E1 =  1 ep | ind  6 | val err 49.68% |  1471.5 MMACs | 13.49 M params |   33.6 s
+gen  4 | E1 =  1 ep | ind  7 | val err 42.87% |   376.5 MMACs |  4.75 M params |   10.5 s
+gen  4 | E1 =  1 ep | ind  8 | val err 43.43% |   725.5 MMACs |  2.78 M params |   26.6 s
+gen  4 | E1 =  1 ep | ind  9 | val err 48.75% |   160.7 MMACs |  0.72 M params |   21.3 s
+gen  4 | E1 =  1 ep | ind 10 | val err 48.74% |   521.7 MMACs |  3.40 M params |   25.7 s
+gen  4 | E1 =  1 ep | ind 11 | val err 45.41% |   573.5 MMACs |  3.35 M params |   17.0 s
+gen  4 | E2 =  3 ep | ind  5 | val err 40.02% |   144.7 MMACs |  2.08 M params |   62.2 s
+gen  4 | E2 =  3 ep | ind  7 | val err 42.89% |   376.5 MMACs |  4.75 M params |   30.4 s
+gen  4 | E2 =  3 ep | ind  0 | val err 32.74% |   180.1 MMACs |  1.13 M params |   44.2 s
+gen  4 | E2 =  3 ep | ind  9 | val err 36.73% |   160.7 MMACs |  0.72 M params |   52.9 s
+gen  4 | E2 =  3 ep | ind  8 | val err 28.99% |   725.5 MMACs |  2.78 M params |   70.5 s
+gen  4 | E2 =  3 ep | ind  1 | val err 33.73% |   184.8 MMACs |  1.44 M params |   44.9 s
+gen  4 | E3 = 10 ep | ind  5 | val err 21.28% |   144.7 MMACs |  2.08 M params |  201.0 s
+gen  4 | E3 = 10 ep | ind  8 | val err 14.82% |   725.5 MMACs |  2.78 M params |  214.5 s
+gen  4 | E3 = 10 ep | ind  0 | val err 18.84% |   180.1 MMACs |  1.13 M params |  145.7 s
+=== generation 4 done in 13.6 min | best 10-ep val error so far 13.31% | session time 0.89 h ===
+gen  5 | E1 =  1 ep | ind  0 | val err 44.91% |   300.0 MMACs |  4.07 M params |   22.2 s
+gen  5 | E1 =  1 ep | ind  1 | val err 53.44% |   179.7 MMACs |  1.09 M params |   14.0 s
+gen  5 | E1 =  1 ep | ind  2 | val err 49.03% |   269.1 MMACs |  1.90 M params |   11.1 s
+gen  5 | E1 =  1 ep | ind  3 | val err 44.97% |  1152.5 MMACs |  8.67 M params |   25.3 s
+gen  5 | E1 =  1 ep | ind  4 | val err 51.52% |    60.8 MMACs |  0.61 M params |   18.5 s
+gen  5 | E1 =  1 ep | ind  5 | val err 53.83% |   206.2 MMACs |  2.32 M params |   19.3 s
+gen  5 | E1 =  1 ep | ind  6 | val err 51.76% |   144.7 MMACs |  2.08 M params |   21.2 s
+gen  5 | E1 =  1 ep | ind  7 | val err 51.73% |   178.9 MMACs |  1.95 M params |    7.9 s
+gen  5 | E1 =  1 ep | ind  8 | val err 56.61% |   348.5 MMACs |  2.27 M params |   15.7 s
+gen  5 | E1 =  1 ep | ind  9 | val err 51.92% |   144.7 MMACs |  2.08 M params |   20.5 s
+gen  5 | E1 =  1 ep | ind 10 | val err 44.17% |   492.8 MMACs |  2.40 M params |   21.3 s
+gen  5 | E1 =  1 ep | ind 11 | val err 55.42% |   374.1 MMACs |  4.63 M params |   21.8 s
+gen  5 | E2 =  3 ep | ind  4 | val err 38.64% |    60.8 MMACs |  0.61 M params |   42.4 s
+gen  5 | E2 =  3 ep | ind 10 | val err 25.81% |   492.8 MMACs |  2.40 M params |   62.0 s
+gen  5 | E2 =  3 ep | ind  2 | val err 31.05% |   269.1 MMACs |  1.90 M params |   32.7 s
+gen  5 | E2 =  3 ep | ind  0 | val err 36.21% |   300.0 MMACs |  4.07 M params |   65.8 s
+gen  5 | E2 =  3 ep | ind  6 | val err 36.34% |   144.7 MMACs |  2.08 M params |   62.7 s
+gen  5 | E2 =  3 ep | ind  3 | val err 33.01% |  1152.5 MMACs |  8.67 M params |   73.8 s
+gen  5 | E3 = 10 ep | ind  4 | val err 26.13% |    60.8 MMACs |  0.61 M params |  125.8 s
+gen  5 | E3 = 10 ep | ind 10 | val err 14.63% |   492.8 MMACs |  2.40 M params |  200.4 s
+gen  5 | E3 = 10 ep | ind  2 | val err 16.68% |   269.1 MMACs |  1.90 M params |  106.9 s
+=== generation 5 done in 12.4 min | best 10-ep val error so far 13.31% | session time 1.10 h ===
+gen  6 | E1 =  1 ep | ind  0 | val err 46.26% |   478.8 MMACs |  5.07 M params |   16.3 s
+gen  6 | E1 =  1 ep | ind  1 | val err 44.74% |   383.0 MMACs |  2.18 M params |   17.7 s
+gen  6 | E1 =  1 ep | ind  2 | val err 46.22% |   298.8 MMACs |  1.81 M params |   18.2 s
+gen  6 | E1 =  1 ep | ind  3 | val err 41.47% |   550.4 MMACs |  3.63 M params |   16.2 s
+gen  6 | E1 =  1 ep | ind  4 | val err 49.29% |   215.1 MMACs |  2.36 M params |   17.9 s
+gen  6 | E1 =  1 ep | ind  5 | val err 43.70% |   584.8 MMACs |  3.20 M params |   16.9 s
+gen  6 | E1 =  1 ep | ind  6 | val err 51.88% |   175.3 MMACs |  1.62 M params |   12.7 s
+gen  6 | E1 =  1 ep | ind  7 | val err 46.90% |   108.9 MMACs |  1.20 M params |   10.9 s
+gen  6 | E1 =  1 ep | ind  8 | val err 48.46% |   217.1 MMACs |  2.33 M params |   10.7 s
+gen  6 | E1 =  1 ep | ind  9 | val err 49.38% |   286.8 MMACs |  1.92 M params |   12.8 s
+gen  6 | E1 =  1 ep | ind 10 | val err 46.40% |   539.9 MMACs |  5.57 M params |   18.7 s
+gen  6 | E1 =  1 ep | ind 11 | val err 50.74% |   131.8 MMACs |  1.06 M params |   12.2 s
+gen  6 | E2 =  3 ep | ind  3 | val err 30.52% |   550.4 MMACs |  3.63 M params |   46.5 s
+gen  6 | E2 =  3 ep | ind  7 | val err 36.41% |   108.9 MMACs |  1.20 M params |   32.4 s
+gen  6 | E2 =  3 ep | ind  1 | val err 42.66% |   383.0 MMACs |  2.18 M params |   52.4 s
+gen  6 | E2 =  3 ep | ind  2 | val err 28.54% |   298.8 MMACs |  1.81 M params |   53.0 s
+gen  6 | E2 =  3 ep | ind  5 | val err 29.84% |   584.8 MMACs |  3.20 M params |   50.7 s
+gen  6 | E2 =  3 ep | ind 11 | val err 36.04% |   131.8 MMACs |  1.06 M params |   37.3 s
+gen  6 | E3 = 10 ep | ind  7 | val err 20.41% |   108.9 MMACs |  1.20 M params |  105.1 s
+gen  6 | E3 = 10 ep | ind  2 | val err 14.63% |   298.8 MMACs |  1.81 M params |  172.7 s
+gen  6 | E3 = 10 ep | ind 11 | val err 19.12% |   131.8 MMACs |  1.06 M params |  122.5 s
+=== generation 6 done in 10.8 min | best 10-ep val error so far 13.31% | session time 1.28 h ===
+gen  7 | E1 =  1 ep | ind  0 | val err 48.21% |   108.9 MMACs |  1.20 M params |   10.7 s
+gen  7 | E1 =  1 ep | ind  1 | val err 47.38% |   655.0 MMACs |  9.72 M params |   18.6 s
+gen  7 | E1 =  1 ep | ind  2 | val err 49.93% |   376.8 MMACs |  2.75 M params |   14.6 s
+gen  7 | E1 =  1 ep | ind  3 | val err 43.97% |   634.1 MMACs |  3.74 M params |   25.3 s
+gen  7 | E1 =  1 ep | ind  4 | val err 39.95% |   296.7 MMACs |  2.55 M params |   11.6 s
+gen  7 | E1 =  1 ep | ind  5 | val err 50.46% |   305.4 MMACs |  2.36 M params |   19.0 s
+gen  7 | E1 =  1 ep | ind  6 | val err 38.80% |   573.5 MMACs |  3.35 M params |   17.3 s
+gen  7 | E1 =  1 ep | ind  7 | val err 47.61% |   293.4 MMACs |  2.66 M params |   13.0 s
+gen  7 | E1 =  1 ep | ind  8 | val err 49.13% |   901.4 MMACs | 11.00 M params |   24.3 s
+gen  7 | E1 =  1 ep | ind  9 | val err 47.73% |   246.0 MMACs |  1.30 M params |   12.0 s
+gen  7 | E1 =  1 ep | ind 10 | val err 54.15% |    60.0 MMACs |  0.70 M params |   12.0 s
+gen  7 | E1 =  1 ep | ind 11 | val err 41.38% |   873.8 MMACs |  9.20 M params |   21.4 s
+gen  7 | E2 =  3 ep | ind  6 | val err 28.36% |   573.5 MMACs |  3.35 M params |  122.2 s
+gen  7 | E2 =  3 ep | ind 10 | val err 43.85% |    60.0 MMACs |  0.70 M params |  105.7 s
+gen  7 | E2 =  3 ep | ind  4 | val err 33.48% |   296.7 MMACs |  2.55 M params |  160.4 s
+gen  7 | E2 =  3 ep | ind  0 | val err 33.73% |   108.9 MMACs |  1.20 M params |   67.9 s
+gen  7 | E2 =  3 ep | ind  7 | val err 31.29% |   293.4 MMACs |  2.66 M params |  135.4 s
+gen  7 | E2 =  3 ep | ind  9 | val err 30.60% |   246.0 MMACs |  1.30 M params |  153.2 s
+gen  7 | E3 = 10 ep | ind  6 | val err 13.91% |   573.5 MMACs |  3.35 M params |  872.5 s
+gen  7 | E3 = 10 ep | ind 10 | val err 28.34% |    60.0 MMACs |  0.70 M params |  400.2 s
+gen  7 | E3 = 10 ep | ind  9 | val err 17.78% |   246.0 MMACs |  1.30 M params | 9479.8 s
+=== generation 7 done in 187.5 min | best 10-ep val error so far 13.31% | session time 4.40 h ===
+gen  8 | E1 =  1 ep | ind  0 | val err 42.11% |   809.4 MMACs |  4.21 M params |  142.2 s
+gen  8 | E1 =  1 ep | ind  1 | val err 47.58% |    97.2 MMACs |  0.85 M params |   29.0 s
+gen  8 | ind  2 | training failed (RuntimeError: cuDNN error: CUDNN_STATUS_EXECUTION_FAILED)
+[31m---------------------------------------------------------------------------[39m
+[31mRuntimeError[39m                              Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 85[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m     83[39m                 rec[[33m"failed"[39m], rec[[33m"ckpt"[39m] = [38;5;28;01mTrue[39;00m, [38;5;28;01mNone[39;00m
+[32m     84[39m                 objectives[i] = [FAIL_ERROR, FAIL_MACS]
+[32m---> [39m[32m85[39m                 torch.cuda.empty_cache()
+[32m     86[39m                 [38;5;28;01mcontinue[39;00m
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 31[39m, in [36mtrain_stage[39m[34m(rec, n_epochs)[39m
+[32m     29[39m             obj.load_state_dict(state[key])
+[32m     30[39m     [38;5;28;01mfor[39;00m _ [38;5;28;01min[39;00m range(rec[[33m"epochs"[39m], n_epochs):
+[32m---> [39m[32m31[39m         train_one_epoch(model, optimizer, scaler, X_SEARCH, Y_SEARCH, SEARCH_BATCH)
+[32m     32[39m         scheduler.step()
+
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 50[39m, in [36mtrain_one_epoch[39m[34m(model, optimizer, scaler, X, Y, batch_size, aux_head, cutout)[39m
+[32m     48[39m                 loss = loss + AUX_WEIGHT * F.cross_entropy(aux, yb)
+[32m     49[39m         optimizer.zero_grad(set_to_none=[38;5;28;01mTrue[39;00m)
+[32m---> [39m[32m50[39m         scaler.scale(loss).backward()
+[32m     51[39m         scaler.unscale_(optimizer)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_tensor.py:631[39m, in [36mTensor.backward[39m[34m(self, gradient, retain_graph, create_graph, inputs)[39m
+[32m    622[39m     [38;5;28;01mreturn[39;00m handle_torch_function(
+[32m    623[39m         Tensor.backward,
+[32m    624[39m         ([38;5;28mself[39m,),
+[32m   (...)[39m[32m    629[39m         inputs=inputs,
+[32m    630[39m     )
+[32m--> [39m[32m631[39m [30;43mtorch[39;49m[30;43m.[39;49m[30;43mautograd[39;49m[30;43m.[39;49m[30;43mbackward[39;49m[30;43m([39;49m
+[32m    632[39m [30;43m    [39;49m[30;43mself[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mgradient[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mretain_graph[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcreate_graph[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minputs[39;49m[30;43m=[39;49m[30;43minputs[39;49m
+[32m    633[39m [30;43m[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\__init__.py:381[39m, in [36mbackward[39m[34m(tensors, grad_tensors, retain_graph, create_graph, grad_variables, inputs)[39m
+[32m    378[39m [38;5;66;03m# The reason we repeat the same comment below is that[39;00m
+[32m    379[39m [38;5;66;03m# some Python versions print out the first line of a multi-line function[39;00m
+[32m    380[39m [38;5;66;03m# calls in the traceback and some print out the last line[39;00m
+[32m--> [39m[32m381[39m [30;43m_engine_run_backward[39;49m[30;43m([39;49m
+[32m    382[39m [30;43m    [39;49m[30;43mtensors[39;49m[30;43m,[39;49m
+[32m    383[39m [30;43m    [39;49m[30;43mgrad_tensors_[39;49m[30;43m,[39;49m
+[32m    384[39m [30;43m    [39;49m[30;43mretain_graph[39;49m[30;43m,[39;49m
+[32m    385[39m [30;43m    [39;49m[30;43mcreate_graph[39;49m[30;43m,[39;49m
+[32m    386[39m [30;43m    [39;49m[30;43minputs_tuple[39;49m[30;43m,[39;49m
+[32m    387[39m [30;43m    [39;49m[30;43mallow_unreachable[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m
+[32m    388[39m [30;43m    [39;49m[30;43maccumulate_grad[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m
+[32m    389[39m [30;43m[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\graph.py:869[39m, in [36m_engine_run_backward[39m[34m(t_outputs, *args, **kwargs)[39m
+[32m    868[39m [38;5;28;01mtry[39;00m:
+[32m--> [39m[32m869[39m     [38;5;28;01mreturn[39;00m [30;43mVariable[39;49m[30;43m.[39;49m[30;43m_execution_engine[39;49m[30;43m.[39;49m[30;43mrun_backward[39;49m[30;43m([39;49m[30;43m  [39;49m[30;43;03m# Calls into the C++ engine to run the backward pass[39;49;00m
+[32m    870[39m [30;43m        [39;49m[30;43mt_outputs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m
+[32m    871[39m [30;43m    [39;49m[30;43m)[39;49m  [38;5;66;03m# Calls into the C++ engine to run the backward pass[39;00m
+[32m    872[39m [38;5;28;01mfinally[39;00m:
+
+[31mRuntimeError[39m: cuDNN error: CUDNN_STATUS_EXECUTION_FAILED
+
+During handling of the above exception, another exception occurred:
+
+[31mAcceleratorError[39m                          Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 55[39m
+[32m     51[39m live = display(Markdown([33m"*The search plot appears here after the first generation.*"[39m), display_id=[38;5;28;01mTrue[39;00m)
+[32m     52[39m search_start = time.time()
+[32m     53[39m [38;5;28;01mwhile[39;00m algorithm.has_next():
+[32m     54[39m     gen_start = time.time()
+[32m---> [39m[32m55[39m     algorithm.next()
+[32m     56[39m     [38;5;28;01mwith[39;00m open(checkpoint, [33m"wb"[39m) [38;5;28;01mas[39;00m f:
+[32m     57[39m         pickle.dump(algorithm, f)
+[32m     58[39m     df = archive_frame(problem.archive)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\algorithm.py:158[39m, in [36mAlgorithm.next[39m[34m(self)[39m
+[32m    156[39m [38;5;66;03m# call the advance with them after evaluation[39;00m
+[32m    157[39m [38;5;28;01mif[39;00m infills [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m:
+[32m--> [39m[32m158[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mevaluator[39;49m[30;43m.[39;49m[30;43meval[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minfills[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43malgorithm[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m)[39;49m
+[32m    159[39m     [38;5;28mself[39m.advance(infills=infills)
+[32m    161[39m [38;5;66;03m# if the algorithm does not follow the infill-advance scheme just call advance[39;00m
+[32m    162[39m [38;5;28;01melse[39;00m:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:69[39m, in [36mEvaluator.eval[39m[34m(self, problem, pop, skip_already_evaluated, evaluate_values_of, count_evals, **kwargs)[39m
+[32m     65[39m [38;5;66;03m# evaluate the solutions (if there are any)[39;00m
+[32m     66[39m [38;5;28;01mif[39;00m [38;5;28mlen[39m(I) > [32m0[39m:
+[32m     67[39m 
+[32m     68[39m     [38;5;66;03m# do the actual evaluation - call the sub-function to set the corresponding values to the population[39;00m
+[32m---> [39m[32m69[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_eval[39;49m[30;43m([39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpop[39;49m[30;43m[[39;49m[30;43mI[39;49m[30;43m][39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     71[39m [38;5;66;03m# update the function evaluation counter[39;00m
+[32m     72[39m [38;5;28;01mif[39;00m count_evals:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:90[39m, in [36mEvaluator._eval[39m[34m(self, problem, pop, evaluate_values_of, **kwargs)[39m
+[32m     87[39m X = pop.get([33m"[39m[33mX[39m[33m"[39m)
+[32m     89[39m [38;5;66;03m# call the problem to evaluate the solutions[39;00m
+[32m---> [39m[32m90[39m out = [30;43mproblem[39;49m[30;43m.[39;49m[30;43mevaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m=[39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_as_dictionary[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     92[39m [38;5;66;03m# for each of the attributes set it to the problem[39;00m
+[32m     93[39m [38;5;28;01mfor[39;00m key, val [38;5;129;01min[39;00m out.items():
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:257[39m, in [36mProblem.evaluate[39m[34m(self, X, return_values_of, return_as_dictionary, *args, **kwargs)[39m
+[32m    254[39m     only_single_value = [38;5;129;01mnot[39;00m ([38;5;28misinstance[39m(X, [38;5;28mlist[39m) [38;5;129;01mor[39;00m [38;5;28misinstance[39m(X, np.ndarray))
+[32m    256[39m [38;5;66;03m# this is where the actual evaluation takes place[39;00m
+[32m--> [39m[32m257[39m _out = [30;43mself[39;49m[30;43m.[39;49m[30;43mdo[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    259[39m out = {}
+[32m    260[39m [38;5;28;01mfor[39;00m k, v [38;5;129;01min[39;00m _out.items():
+[32m    261[39m 
+[32m    262[39m     [38;5;66;03m# copy it to a numpy array (it might be one of jax at this point)[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:299[39m, in [36mProblem.do[39m[34m(self, X, return_values_of, *args, **kwargs)[39m
+[32m    297[39m     [38;5;28mself[39m._evaluate_elementwise(X, out, *args, **kwargs)
+[32m    298[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m299[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate_vectorized[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    301[39m [38;5;66;03m# finally format the output dictionary[39;00m
+[32m    302[39m out = [38;5;28mself[39m._format_dict(out, [38;5;28mlen[39m(X), return_values_of)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:307[39m, in [36mProblem._evaluate_vectorized[39m[34m(self, X, out, *args, **kwargs)[39m
+[32m    306[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_evaluate_vectorized[39m([38;5;28mself[39m, X, out, *args, **kwargs):
+[32m--> [39m[32m307[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 109[39m, in [36mProgressiveNNEval._evaluate[39m[34m(self, x, out, *args, **kwargs)[39m
+[32m    107[39m     [38;5;28;01mdef[39;00m _evaluate(self, x, out, *args, **kwargs):
+[32m    108[39m         self.gen += [32m1[39m
+[32m--> [39m[32m109[39m         out[[33m"F"[39m] = evaluate_progressive(x[:, [32m0[39m], self.gen, self.archive)
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 85[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m     81[39m             [38;5;28;01mexcept[39;00m Exception [38;5;28;01mas[39;00m e:
+[32m     82[39m                 print(f"gen {gen:2d} | ind {i:2d} | training failed ({type(e).__name__}: {e})")
+[32m     83[39m                 rec[[33m"failed"[39m], rec[[33m"ckpt"[39m] = [38;5;28;01mTrue[39;00m, [38;5;28;01mNone[39;00m
+[32m     84[39m                 objectives[i] = [FAIL_ERROR, FAIL_MACS]
+[32m---> [39m[32m85[39m                 torch.cuda.empty_cache()
+[32m     86[39m                 [38;5;28;01mcontinue[39;00m
+[32m     87[39m             objectives[i, [32m0[39m] = err
+[32m     88[39m             rec[f"err_e{s + [32m1[39m}"], rec[[33m"stage"[39m] = err, s + [32m1[39m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\memory.py:224[39m, in [36mempty_cache[39m[34m()[39m
+[32m    213[39m [38;5;250m[39m[33mr[39m[33;03m"""Release all unoccupied cached memory currently held by the caching[39;00m
+[32m    214[39m [33;03mallocator so that those can be used in other GPU application and visible in[39;00m
+[32m    215[39m [33;03m`nvidia-smi`.[39;00m
+[32m   (...)[39m[32m    221[39m [33;03m    more details about GPU memory management.[39;00m
+[32m    222[39m [33;03m"""[39;00m
+[32m    223[39m [38;5;28;01mif[39;00m is_initialized():
+[32m--> [39m[32m224[39m     [30;43mtorch[39;49m[30;43m.[39;49m[30;43m_C[39;49m[30;43m.[39;49m[30;43m_cuda_emptyCache[39;49m[30;43m([39;49m[30;43m)[39;49m
+
+[31mAcceleratorError[39m: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+[runner] JOB FAILED C seed 3 2026-10-07 08:14:35: CellExecutionError
+Traceback (most recent call last):
+  File "C:\Users\manue\AppData\Local\Temp\claude\c--Users-manue-OneDrive-Desktop-Computaci-n-Evolutiva\afd50bf4-a318-4978-86e2-4af96d58bb46\scratchpad\run_jobs.py", line 86, in run_job
+    client.execute()
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\manue\AppData\Local\Programs\Python\Python312\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+def archive_frame(archive):
+    """Archive as a DataFrame (index = archive position) with err = validation error at the last stage reached."""
+    df = pd.DataFrame([{k: v for k, v in r.items() if k not in ("cell", "ckpt", "net_list")} for r in archive])
+    df["err"] = df[[f"err_e{s + 1}" for s in range(len(STAGE_EPOCHS))]].ffill(axis=1).iloc[:, -1]
+    return df
+
+
+def pareto_front(df, err_col):
+    """Non-dominated rows of df on (err_col, macs), sorted by error (ready for a stepped front line)."""
+    idx = NonDominatedSorting().do(df[[err_col, "macs"]].to_numpy(), only_non_dominated_front=True)
+    return df.iloc[idx].sort_values(err_col)
+
+
+def plot_search(df):
+    ok = df[~df.failed]                                    # individuals evaluated without errors
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    for s in range(len(STAGE_EPOCHS)):
+        sub = ok[ok.stage == s + 1]                        # individuals that stopped at stage s + 1
+        ax.scatter(sub.err, sub.macs, s=40, color=STAGE_COLORS[s], edgecolor="white", linewidth=1,
+                   zorder=2 + s, label=STAGE_NAMES[s])
+    full = ok[ok.stage == len(STAGE_EPOCHS)]               # individuals evaluated at the last stage
+    if len(full):
+        front = pareto_front(full, "err")                  # Pareto front at the last stage
+        ax.step(front.err, front.macs, where="post", color=FRONT_COLOR, zorder=1,
+                label=f"Pareto front ({STAGE_EPOCHS[-1]} ep)")
+    log_macs_axis(ax)
+    ax.set_xlabel("Validation error (%)")
+    ax.set_title(f"Strategy {STRATEGY} search (seed {SEED}): {len(df)} architectures, generation {df.gen.max()}")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1))
+    plt.close(fig)
+    return fig
+
+
+problem = ProgressiveNNEval()
+checkpoint = OUT_DIR / "search_checkpoint.pkl"
+if RESUME and checkpoint.exists():
+    with open(checkpoint, "rb") as f:
+        algorithm = pickle.load(f)
+    problem = algorithm.problem
+    print(f"Resuming after generation {problem.gen} ({len(problem.archive)} architectures evaluated)")
+else:
+    algorithm = NSGA2(
+        pop_size=POP_SIZE,
+        sampling=CartesianCellGeneticProgrammingW(CONF_LAYERS, [1, 1], N=3, R=2),
+        crossover=CrossoverCellCgpW(eta=20, prob=0.9),
+        mutation=MutationCellCgpW(prob=0.3, eta=15),
+        eliminate_duplicates=False,
+    )
+    algorithm.setup(problem, termination=("n_gen", N_GEN), seed=SEED, verbose=False)
+
+live = display(Markdown("*The search plot appears here after the first generation.*"), display_id=True)
+search_start = time.time()
+while algorithm.has_next():
+    gen_start = time.time()
+    algorithm.next()
+    with open(checkpoint, "wb") as f:
+        pickle.dump(algorithm, f)
+    df = archive_frame(problem.archive)
+    best = df.loc[df.stage == len(STAGE_EPOCHS), "err"].min()
+    print(f"=== generation {problem.gen} done in {(time.time() - gen_start) / 60:.1f} min | "
+          f"best {STAGE_EPOCHS[-1]}-ep val error so far {best:.2f}% | "
+          f"session time {(time.time() - search_start) / 3600:.2f} h ===")
+    live.update(plot_search(df))
+
+if problem.archive:
+    live.update(plot_search(archive_frame(problem.archive)))
+with open(OUT_DIR / "run_info.json", "w") as f:
+    json.dump({"strategy": STRATEGY, "seed": SEED, "pop_size": POP_SIZE, "generations": problem.gen,
+               "stage_epochs": STAGE_EPOCHS, "search_train_images": len(Y_SEARCH)}, f)
+print(f"Search finished: {problem.gen} generations, {len(problem.archive)} architectures evaluated")
+------------------
+
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  0 | val err 51.15% |   228.9 MMACs |  2.50 M params |   35.2 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  1 | val err 67.40% |   329.8 MMACs |  1.62 M params |   23.0 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  2 | val err 53.67% |   323.3 MMACs |  1.25 M params |   30.4 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  3 | val err 47.42% |   203.3 MMACs |  1.71 M params |   40.6 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  4 | val err 53.47% |   271.4 MMACs |  3.56 M params |   20.7 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  5 | val err 47.36% |   400.7 MMACs |  2.73 M params |   23.8 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  6 | val err 53.87% |   376.1 MMACs |  0.69 M params |   19.1 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  7 | val err 44.13% |   238.3 MMACs |  1.38 M params |   24.5 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  8 | val err 47.89% |   478.9 MMACs |  3.31 M params |   23.3 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind  9 | val err 39.48% |   573.5 MMACs |  3.35 M params |   16.7 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind 10 | val err 43.76% |  1152.5 MMACs |  8.67 M params |   25.8 s
+----- stdout -----
+gen  1 | E1 =  1 ep | ind 11 | val err 60.84% |   291.3 MMACs |  1.23 M params |   16.0 s
+----- stdout -----
+gen  1 | E2 =  3 ep | ind  3 | val err 32.44% |   203.3 MMACs |  1.71 M params |   85.6 s
+----- stdout -----
+gen  1 | E2 =  3 ep | ind  9 | val err 26.04% |   573.5 MMACs |  3.35 M params |   49.0 s
+----- stdout -----
+gen  1 | E2 =  3 ep | ind  7 | val err 31.51% |   238.3 MMACs |  1.38 M params |   49.6 s
+----- stdout -----
+gen  1 | E2 =  3 ep | ind  0 | val err 42.19% |   228.9 MMACs |  2.50 M params |   67.5 s
+----- stdout -----
+gen  1 | E2 =  3 ep | ind 10 | val err 25.48% |  1152.5 MMACs |  8.67 M params |   74.3 s
+----- stdout -----
+gen  1 | E2 =  3 ep | ind  5 | val err 36.31% |   400.7 MMACs |  2.73 M params |   60.8 s
+----- stdout -----
+gen  1 | E3 = 10 ep | ind  3 | val err 20.19% |   203.3 MMACs |  1.71 M params |  239.0 s
+----- stdout -----
+gen  1 | E3 = 10 ep | ind 10 | val err 13.73% |  1152.5 MMACs |  8.67 M params |  237.0 s
+----- stdout -----
+gen  1 | E3 = 10 ep | ind  9 | val err 13.31% |   573.5 MMACs |  3.35 M params |  158.5 s
+=== generation 1 done in 15.9 min | best 10-ep val error so far 13.31% | session time 0.27 h ===
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  0 | val err 55.31% |   246.1 MMACs |  2.74 M params |   24.4 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  1 | val err 47.39% |   418.8 MMACs |  3.22 M params |   10.2 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  2 | val err 53.36% |   595.0 MMACs |  9.70 M params |   20.4 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  3 | val err 46.20% |   446.5 MMACs |  3.25 M params |   15.1 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  4 | val err 52.51% |   144.7 MMACs |  2.08 M params |   32.7 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  5 | val err 48.51% |   171.2 MMACs |  1.43 M params |   15.9 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  6 | val err 50.07% |   931.6 MMACs | 10.88 M params |   21.5 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  7 | val err 50.28% |   559.5 MMACs |  6.48 M params |   20.8 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  8 | val err 50.23% |   412.0 MMACs |  4.74 M params |   21.6 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind  9 | val err 46.83% |   448.8 MMACs |  5.37 M params |   19.7 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind 10 | val err 49.84% |   301.7 MMACs |  1.82 M params |   13.4 s
+----- stdout -----
+gen  2 | E1 =  1 ep | ind 11 | val err 57.26% |   656.3 MMACs |  2.35 M params |   20.5 s
+----- stdout -----
+gen  2 | E2 =  3 ep | ind  3 | val err 32.44% |   446.5 MMACs |  3.25 M params |   42.9 s
+----- stdout -----
+gen  2 | E2 =  3 ep | ind  4 | val err 37.57% |   144.7 MMACs |  2.08 M params |   72.3 s
+----- stdout -----
+gen  2 | E2 =  3 ep | ind  5 | val err 30.09% |   171.2 MMACs |  1.43 M params |   47.4 s
+----- stdout -----
+gen  2 | E2 =  3 ep | ind  1 | val err 28.77% |   418.8 MMACs |  3.22 M params |   29.8 s
+----- stdout -----
+gen  2 | E2 =  3 ep | ind  9 | val err 32.42% |   448.8 MMACs |  5.37 M params |   57.4 s
+----- stdout -----
+gen  2 | E2 =  3 ep | ind  0 | val err 33.24% |   246.1 MMACs |  2.74 M params |   60.0 s
+----- stdout -----
+gen  2 | E3 = 10 ep | ind  4 | val err 21.91% |   144.7 MMACs |  2.08 M params |  209.1 s
+----- stdout -----
+gen  2 | E3 = 10 ep | ind  1 | val err 15.09% |   418.8 MMACs |  3.22 M params |   96.9 s
+----- stdout -----
+gen  2 | E3 = 10 ep | ind  5 | val err 17.22% |   171.2 MMACs |  1.43 M params |  153.3 s
+=== generation 2 done in 12.5 min | best 10-ep val error so far 13.31% | session time 0.47 h ===
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  0 | val err 49.45% |   352.5 MMACs |  1.77 M params |   17.8 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  1 | val err 47.56% |   387.7 MMACs |  3.14 M params |   19.5 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  2 | val err 48.71% |   277.7 MMACs |  2.48 M params |   11.5 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  3 | val err 45.55% |   932.2 MMACs |  4.15 M params |   24.0 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  4 | val err 42.93% |   584.8 MMACs |  3.20 M params |   21.4 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  5 | val err 43.38% |   195.3 MMACs |  1.08 M params |   14.0 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  6 | val err 43.76% |   238.4 MMACs |  1.67 M params |   24.6 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  7 | val err 51.37% |   131.8 MMACs |  1.06 M params |   17.8 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  8 | val err 53.46% |   317.7 MMACs |  3.52 M params |   17.4 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind  9 | val err 53.12% |   229.4 MMACs |  1.18 M params |   16.5 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind 10 | val err 51.90% |   184.7 MMACs |  2.32 M params |    7.6 s
+----- stdout -----
+gen  3 | E1 =  1 ep | ind 11 | val err 43.71% |   380.2 MMACs |  3.58 M params |   23.3 s
+----- stdout -----
+gen  3 | E2 =  3 ep | ind  4 | val err 28.23% |   584.8 MMACs |  3.20 M params |   55.1 s
+----- stdout -----
+gen  3 | E2 =  3 ep | ind  7 | val err 38.49% |   131.8 MMACs |  1.06 M params |   42.2 s
+----- stdout -----
+gen  3 | E2 =  3 ep | ind  5 | val err 30.71% |   195.3 MMACs |  1.08 M params |   41.5 s
+----- stdout -----
+gen  3 | E2 =  3 ep | ind 11 | val err 30.21% |   380.2 MMACs |  3.58 M params |   59.1 s
+----- stdout -----
+gen  3 | E2 =  3 ep | ind 10 | val err 40.94% |   184.7 MMACs |  2.32 M params |   21.8 s
+----- stdout -----
+gen  3 | E2 =  3 ep | ind  6 | val err 34.94% |   238.4 MMACs |  1.67 M params |   61.2 s
+----- stdout -----
+gen  3 | E3 = 10 ep | ind  4 | val err 15.36% |   584.8 MMACs |  3.20 M params |  170.8 s
+----- stdout -----
+gen  3 | E3 = 10 ep | ind  7 | val err 18.68% |   131.8 MMACs |  1.06 M params |  124.9 s
+----- stdout -----
+gen  3 | E3 = 10 ep | ind  5 | val err 16.81% |   195.3 MMACs |  1.08 M params |  132.8 s
+=== generation 3 done in 11.4 min | best 10-ep val error so far 13.31% | session time 0.66 h ===
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  0 | val err 45.18% |   180.1 MMACs |  1.13 M params |   14.8 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  1 | val err 51.64% |   184.8 MMACs |  1.44 M params |   15.2 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  2 | val err 51.28% |   462.5 MMACs |  3.23 M params |   16.1 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  3 | val err 51.74% |   191.8 MMACs |  2.37 M params |   11.9 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  4 | val err 50.73% |   193.4 MMACs |  0.89 M params |   12.9 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  5 | val err 55.64% |   144.7 MMACs |  2.08 M params |   20.2 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  6 | val err 49.68% |  1471.5 MMACs | 13.49 M params |   33.6 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  7 | val err 42.87% |   376.5 MMACs |  4.75 M params |   10.5 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  8 | val err 43.43% |   725.5 MMACs |  2.78 M params |   26.6 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind  9 | val err 48.75% |   160.7 MMACs |  0.72 M params |   21.3 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind 10 | val err 48.74% |   521.7 MMACs |  3.40 M params |   25.7 s
+----- stdout -----
+gen  4 | E1 =  1 ep | ind 11 | val err 45.41% |   573.5 MMACs |  3.35 M params |   17.0 s
+----- stdout -----
+gen  4 | E2 =  3 ep | ind  5 | val err 40.02% |   144.7 MMACs |  2.08 M params |   62.2 s
+----- stdout -----
+gen  4 | E2 =  3 ep | ind  7 | val err 42.89% |   376.5 MMACs |  4.75 M params |   30.4 s
+----- stdout -----
+gen  4 | E2 =  3 ep | ind  0 | val err 32.74% |   180.1 MMACs |  1.13 M params |   44.2 s
+----- stdout -----
+gen  4 | E2 =  3 ep | ind  9 | val err 36.73% |   160.7 MMACs |  0.72 M params |   52.9 s
+----- stdout -----
+gen  4 | E2 =  3 ep | ind  8 | val err 28.99% |   725.5 MMACs |  2.78 M params |   70.5 s
+----- stdout -----
+gen  4 | E2 =  3 ep | ind  1 | val err 33.73% |   184.8 MMACs |  1.44 M params |   44.9 s
+----- stdout -----
+gen  4 | E3 = 10 ep | ind  5 | val err 21.28% |   144.7 MMACs |  2.08 M params |  201.0 s
+----- stdout -----
+gen  4 | E3 = 10 ep | ind  8 | val err 14.82% |   725.5 MMACs |  2.78 M params |  214.5 s
+----- stdout -----
+gen  4 | E3 = 10 ep | ind  0 | val err 18.84% |   180.1 MMACs |  1.13 M params |  145.7 s
+=== generation 4 done in 13.6 min | best 10-ep val error so far 13.31% | session time 0.89 h ===
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  0 | val err 44.91% |   300.0 MMACs |  4.07 M params |   22.2 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  1 | val err 53.44% |   179.7 MMACs |  1.09 M params |   14.0 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  2 | val err 49.03% |   269.1 MMACs |  1.90 M params |   11.1 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  3 | val err 44.97% |  1152.5 MMACs |  8.67 M params |   25.3 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  4 | val err 51.52% |    60.8 MMACs |  0.61 M params |   18.5 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  5 | val err 53.83% |   206.2 MMACs |  2.32 M params |   19.3 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  6 | val err 51.76% |   144.7 MMACs |  2.08 M params |   21.2 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  7 | val err 51.73% |   178.9 MMACs |  1.95 M params |    7.9 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  8 | val err 56.61% |   348.5 MMACs |  2.27 M params |   15.7 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind  9 | val err 51.92% |   144.7 MMACs |  2.08 M params |   20.5 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind 10 | val err 44.17% |   492.8 MMACs |  2.40 M params |   21.3 s
+----- stdout -----
+gen  5 | E1 =  1 ep | ind 11 | val err 55.42% |   374.1 MMACs |  4.63 M params |   21.8 s
+----- stdout -----
+gen  5 | E2 =  3 ep | ind  4 | val err 38.64% |    60.8 MMACs |  0.61 M params |   42.4 s
+----- stdout -----
+gen  5 | E2 =  3 ep | ind 10 | val err 25.81% |   492.8 MMACs |  2.40 M params |   62.0 s
+----- stdout -----
+gen  5 | E2 =  3 ep | ind  2 | val err 31.05% |   269.1 MMACs |  1.90 M params |   32.7 s
+----- stdout -----
+gen  5 | E2 =  3 ep | ind  0 | val err 36.21% |   300.0 MMACs |  4.07 M params |   65.8 s
+----- stdout -----
+gen  5 | E2 =  3 ep | ind  6 | val err 36.34% |   144.7 MMACs |  2.08 M params |   62.7 s
+----- stdout -----
+gen  5 | E2 =  3 ep | ind  3 | val err 33.01% |  1152.5 MMACs |  8.67 M params |   73.8 s
+----- stdout -----
+gen  5 | E3 = 10 ep | ind  4 | val err 26.13% |    60.8 MMACs |  0.61 M params |  125.8 s
+----- stdout -----
+gen  5 | E3 = 10 ep | ind 10 | val err 14.63% |   492.8 MMACs |  2.40 M params |  200.4 s
+----- stdout -----
+gen  5 | E3 = 10 ep | ind  2 | val err 16.68% |   269.1 MMACs |  1.90 M params |  106.9 s
+=== generation 5 done in 12.4 min | best 10-ep val error so far 13.31% | session time 1.10 h ===
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  0 | val err 46.26% |   478.8 MMACs |  5.07 M params |   16.3 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  1 | val err 44.74% |   383.0 MMACs |  2.18 M params |   17.7 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  2 | val err 46.22% |   298.8 MMACs |  1.81 M params |   18.2 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  3 | val err 41.47% |   550.4 MMACs |  3.63 M params |   16.2 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  4 | val err 49.29% |   215.1 MMACs |  2.36 M params |   17.9 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  5 | val err 43.70% |   584.8 MMACs |  3.20 M params |   16.9 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  6 | val err 51.88% |   175.3 MMACs |  1.62 M params |   12.7 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  7 | val err 46.90% |   108.9 MMACs |  1.20 M params |   10.9 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  8 | val err 48.46% |   217.1 MMACs |  2.33 M params |   10.7 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind  9 | val err 49.38% |   286.8 MMACs |  1.92 M params |   12.8 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind 10 | val err 46.40% |   539.9 MMACs |  5.57 M params |   18.7 s
+----- stdout -----
+gen  6 | E1 =  1 ep | ind 11 | val err 50.74% |   131.8 MMACs |  1.06 M params |   12.2 s
+----- stdout -----
+gen  6 | E2 =  3 ep | ind  3 | val err 30.52% |   550.4 MMACs |  3.63 M params |   46.5 s
+----- stdout -----
+gen  6 | E2 =  3 ep | ind  7 | val err 36.41% |   108.9 MMACs |  1.20 M params |   32.4 s
+----- stdout -----
+gen  6 | E2 =  3 ep | ind  1 | val err 42.66% |   383.0 MMACs |  2.18 M params |   52.4 s
+----- stdout -----
+gen  6 | E2 =  3 ep | ind  2 | val err 28.54% |   298.8 MMACs |  1.81 M params |   53.0 s
+----- stdout -----
+gen  6 | E2 =  3 ep | ind  5 | val err 29.84% |   584.8 MMACs |  3.20 M params |   50.7 s
+----- stdout -----
+gen  6 | E2 =  3 ep | ind 11 | val err 36.04% |   131.8 MMACs |  1.06 M params |   37.3 s
+----- stdout -----
+gen  6 | E3 = 10 ep | ind  7 | val err 20.41% |   108.9 MMACs |  1.20 M params |  105.1 s
+----- stdout -----
+gen  6 | E3 = 10 ep | ind  2 | val err 14.63% |   298.8 MMACs |  1.81 M params |  172.7 s
+----- stdout -----
+gen  6 | E3 = 10 ep | ind 11 | val err 19.12% |   131.8 MMACs |  1.06 M params |  122.5 s
+=== generation 6 done in 10.8 min | best 10-ep val error so far 13.31% | session time 1.28 h ===
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  0 | val err 48.21% |   108.9 MMACs |  1.20 M params |   10.7 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  1 | val err 47.38% |   655.0 MMACs |  9.72 M params |   18.6 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  2 | val err 49.93% |   376.8 MMACs |  2.75 M params |   14.6 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  3 | val err 43.97% |   634.1 MMACs |  3.74 M params |   25.3 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  4 | val err 39.95% |   296.7 MMACs |  2.55 M params |   11.6 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  5 | val err 50.46% |   305.4 MMACs |  2.36 M params |   19.0 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  6 | val err 38.80% |   573.5 MMACs |  3.35 M params |   17.3 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  7 | val err 47.61% |   293.4 MMACs |  2.66 M params |   13.0 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  8 | val err 49.13% |   901.4 MMACs | 11.00 M params |   24.3 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind  9 | val err 47.73% |   246.0 MMACs |  1.30 M params |   12.0 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind 10 | val err 54.15% |    60.0 MMACs |  0.70 M params |   12.0 s
+----- stdout -----
+gen  7 | E1 =  1 ep | ind 11 | val err 41.38% |   873.8 MMACs |  9.20 M params |   21.4 s
+----- stdout -----
+gen  7 | E2 =  3 ep | ind  6 | val err 28.36% |   573.5 MMACs |  3.35 M params |  122.2 s
+----- stdout -----
+gen  7 | E2 =  3 ep | ind 10 | val err 43.85% |    60.0 MMACs |  0.70 M params |  105.7 s
+----- stdout -----
+gen  7 | E2 =  3 ep | ind  4 | val err 33.48% |   296.7 MMACs |  2.55 M params |  160.4 s
+----- stdout -----
+gen  7 | E2 =  3 ep | ind  0 | val err 33.73% |   108.9 MMACs |  1.20 M params |   67.9 s
+----- stdout -----
+gen  7 | E2 =  3 ep | ind  7 | val err 31.29% |   293.4 MMACs |  2.66 M params |  135.4 s
+----- stdout -----
+gen  7 | E2 =  3 ep | ind  9 | val err 30.60% |   246.0 MMACs |  1.30 M params |  153.2 s
+----- stdout -----
+gen  7 | E3 = 10 ep | ind  6 | val err 13.91% |   573.5 MMACs |  3.35 M params |  872.5 s
+----- stdout -----
+gen  7 | E3 = 10 ep | ind 10 | val err 28.34% |    60.0 MMACs |  0.70 M params |  400.2 s
+----- stdout -----
+gen  7 | E3 = 10 ep | ind  9 | val err 17.78% |   246.0 MMACs |  1.30 M params | 9479.8 s
+=== generation 7 done in 187.5 min | best 10-ep val error so far 13.31% | session time 4.40 h ===
+----- stdout -----
+gen  8 | E1 =  1 ep | ind  0 | val err 42.11% |   809.4 MMACs |  4.21 M params |  142.2 s
+----- stdout -----
+gen  8 | E1 =  1 ep | ind  1 | val err 47.58% |    97.2 MMACs |  0.85 M params |   29.0 s
+----- stdout -----
+gen  8 | ind  2 | training failed (RuntimeError: cuDNN error: CUDNN_STATUS_EXECUTION_FAILED)
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mRuntimeError[39m                              Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 85[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m     83[39m                 rec[[33m"failed"[39m], rec[[33m"ckpt"[39m] = [38;5;28;01mTrue[39;00m, [38;5;28;01mNone[39;00m
+[32m     84[39m                 objectives[i] = [FAIL_ERROR, FAIL_MACS]
+[32m---> [39m[32m85[39m                 torch.cuda.empty_cache()
+[32m     86[39m                 [38;5;28;01mcontinue[39;00m
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 31[39m, in [36mtrain_stage[39m[34m(rec, n_epochs)[39m
+[32m     29[39m             obj.load_state_dict(state[key])
+[32m     30[39m     [38;5;28;01mfor[39;00m _ [38;5;28;01min[39;00m range(rec[[33m"epochs"[39m], n_epochs):
+[32m---> [39m[32m31[39m         train_one_epoch(model, optimizer, scaler, X_SEARCH, Y_SEARCH, SEARCH_BATCH)
+[32m     32[39m         scheduler.step()
+
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 50[39m, in [36mtrain_one_epoch[39m[34m(model, optimizer, scaler, X, Y, batch_size, aux_head, cutout)[39m
+[32m     48[39m                 loss = loss + AUX_WEIGHT * F.cross_entropy(aux, yb)
+[32m     49[39m         optimizer.zero_grad(set_to_none=[38;5;28;01mTrue[39;00m)
+[32m---> [39m[32m50[39m         scaler.scale(loss).backward()
+[32m     51[39m         scaler.unscale_(optimizer)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_tensor.py:631[39m, in [36mTensor.backward[39m[34m(self, gradient, retain_graph, create_graph, inputs)[39m
+[32m    622[39m     [38;5;28;01mreturn[39;00m handle_torch_function(
+[32m    623[39m         Tensor.backward,
+[32m    624[39m         ([38;5;28mself[39m,),
+[32m   (...)[39m[32m    629[39m         inputs=inputs,
+[32m    630[39m     )
+[32m--> [39m[32m631[39m [30;43mtorch[39;49m[30;43m.[39;49m[30;43mautograd[39;49m[30;43m.[39;49m[30;43mbackward[39;49m[30;43m([39;49m
+[32m    632[39m [30;43m    [39;49m[30;43mself[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mgradient[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mretain_graph[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcreate_graph[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minputs[39;49m[30;43m=[39;49m[30;43minputs[39;49m
+[32m    633[39m [30;43m[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\__init__.py:381[39m, in [36mbackward[39m[34m(tensors, grad_tensors, retain_graph, create_graph, grad_variables, inputs)[39m
+[32m    378[39m [38;5;66;03m# The reason we repeat the same comment below is that[39;00m
+[32m    379[39m [38;5;66;03m# some Python versions print out the first line of a multi-line function[39;00m
+[32m    380[39m [38;5;66;03m# calls in the traceback and some print out the last line[39;00m
+[32m--> [39m[32m381[39m [30;43m_engine_run_backward[39;49m[30;43m([39;49m
+[32m    382[39m [30;43m    [39;49m[30;43mtensors[39;49m[30;43m,[39;49m
+[32m    383[39m [30;43m    [39;49m[30;43mgrad_tensors_[39;49m[30;43m,[39;49m
+[32m    384[39m [30;43m    [39;49m[30;43mretain_graph[39;49m[30;43m,[39;49m
+[32m    385[39m [30;43m    [39;49m[30;43mcreate_graph[39;49m[30;43m,[39;49m
+[32m    386[39m [30;43m    [39;49m[30;43minputs_tuple[39;49m[30;43m,[39;49m
+[32m    387[39m [30;43m    [39;49m[30;43mallow_unreachable[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m
+[32m    388[39m [30;43m    [39;49m[30;43maccumulate_grad[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m
+[32m    389[39m [30;43m[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\graph.py:869[39m, in [36m_engine_run_backward[39m[34m(t_outputs, *args, **kwargs)[39m
+[32m    868[39m [38;5;28;01mtry[39;00m:
+[32m--> [39m[32m869[39m     [38;5;28;01mreturn[39;00m [30;43mVariable[39;49m[30;43m.[39;49m[30;43m_execution_engine[39;49m[30;43m.[39;49m[30;43mrun_backward[39;49m[30;43m([39;49m[30;43m  [39;49m[30;43;03m# Calls into the C++ engine to run the backward pass[39;49;00m
+[32m    870[39m [30;43m        [39;49m[30;43mt_outputs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m
+[32m    871[39m [30;43m    [39;49m[30;43m)[39;49m  [38;5;66;03m# Calls into the C++ engine to run the backward pass[39;00m
+[32m    872[39m [38;5;28;01mfinally[39;00m:
+
+[31mRuntimeError[39m: cuDNN error: CUDNN_STATUS_EXECUTION_FAILED
+
+During handling of the above exception, another exception occurred:
+
+[31mAcceleratorError[39m                          Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 55[39m
+[32m     51[39m live = display(Markdown([33m"*The search plot appears here after the first generation.*"[39m), display_id=[38;5;28;01mTrue[39;00m)
+[32m     52[39m search_start = time.time()
+[32m     53[39m [38;5;28;01mwhile[39;00m algorithm.has_next():
+[32m     54[39m     gen_start = time.time()
+[32m---> [39m[32m55[39m     algorithm.next()
+[32m     56[39m     [38;5;28;01mwith[39;00m open(checkpoint, [33m"wb"[39m) [38;5;28;01mas[39;00m f:
+[32m     57[39m         pickle.dump(algorithm, f)
+[32m     58[39m     df = archive_frame(problem.archive)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\algorithm.py:158[39m, in [36mAlgorithm.next[39m[34m(self)[39m
+[32m    156[39m [38;5;66;03m# call the advance with them after evaluation[39;00m
+[32m    157[39m [38;5;28;01mif[39;00m infills [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m:
+[32m--> [39m[32m158[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43mevaluator[39;49m[30;43m.[39;49m[30;43meval[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minfills[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43malgorithm[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m)[39;49m
+[32m    159[39m     [38;5;28mself[39m.advance(infills=infills)
+[32m    161[39m [38;5;66;03m# if the algorithm does not follow the infill-advance scheme just call advance[39;00m
+[32m    162[39m [38;5;28;01melse[39;00m:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:69[39m, in [36mEvaluator.eval[39m[34m(self, problem, pop, skip_already_evaluated, evaluate_values_of, count_evals, **kwargs)[39m
+[32m     65[39m [38;5;66;03m# evaluate the solutions (if there are any)[39;00m
+[32m     66[39m [38;5;28;01mif[39;00m [38;5;28mlen[39m(I) > [32m0[39m:
+[32m     67[39m 
+[32m     68[39m     [38;5;66;03m# do the actual evaluation - call the sub-function to set the corresponding values to the population[39;00m
+[32m---> [39m[32m69[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_eval[39;49m[30;43m([39;49m[30;43mproblem[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mpop[39;49m[30;43m[[39;49m[30;43mI[39;49m[30;43m][39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     71[39m [38;5;66;03m# update the function evaluation counter[39;00m
+[32m     72[39m [38;5;28;01mif[39;00m count_evals:
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\evaluator.py:90[39m, in [36mEvaluator._eval[39m[34m(self, problem, pop, evaluate_values_of, **kwargs)[39m
+[32m     87[39m X = pop.get([33m"[39m[33mX[39m[33m"[39m)
+[32m     89[39m [38;5;66;03m# call the problem to evaluate the solutions[39;00m
+[32m---> [39m[32m90[39m out = [30;43mproblem[39;49m[30;43m.[39;49m[30;43mevaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m=[39;49m[30;43mevaluate_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_as_dictionary[39;49m[30;43m=[39;49m[30;43;01mTrue[39;49;00m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     92[39m [38;5;66;03m# for each of the attributes set it to the problem[39;00m
+[32m     93[39m [38;5;28;01mfor[39;00m key, val [38;5;129;01min[39;00m out.items():
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:257[39m, in [36mProblem.evaluate[39m[34m(self, X, return_values_of, return_as_dictionary, *args, **kwargs)[39m
+[32m    254[39m     only_single_value = [38;5;129;01mnot[39;00m ([38;5;28misinstance[39m(X, [38;5;28mlist[39m) [38;5;129;01mor[39;00m [38;5;28misinstance[39m(X, np.ndarray))
+[32m    256[39m [38;5;66;03m# this is where the actual evaluation takes place[39;00m
+[32m--> [39m[32m257[39m _out = [30;43mself[39;49m[30;43m.[39;49m[30;43mdo[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_values_of[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    259[39m out = {}
+[32m    260[39m [38;5;28;01mfor[39;00m k, v [38;5;129;01min[39;00m _out.items():
+[32m    261[39m 
+[32m    262[39m     [38;5;66;03m# copy it to a numpy array (it might be one of jax at this point)[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:299[39m, in [36mProblem.do[39m[34m(self, X, return_values_of, *args, **kwargs)[39m
+[32m    297[39m     [38;5;28mself[39m._evaluate_elementwise(X, out, *args, **kwargs)
+[32m    298[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m299[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate_vectorized[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    301[39m [38;5;66;03m# finally format the output dictionary[39;00m
+[32m    302[39m out = [38;5;28mself[39m._format_dict(out, [38;5;28mlen[39m(X), return_values_of)
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\pymoo\core\problem.py:307[39m, in [36mProblem._evaluate_vectorized[39m[34m(self, X, out, *args, **kwargs)[39m
+[32m    306[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_evaluate_vectorized[39m([38;5;28mself[39m, X, out, *args, **kwargs):
+[32m--> [39m[32m307[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_evaluate[39;49m[30;43m([39;49m[30;43mX[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mout[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 109[39m, in [36mProgressiveNNEval._evaluate[39m[34m(self, x, out, *args, **kwargs)[39m
+[32m    107[39m     [38;5;28;01mdef[39;00m _evaluate(self, x, out, *args, **kwargs):
+[32m    108[39m         self.gen += [32m1[39m
+[32m--> [39m[32m109[39m         out[[33m"F"[39m] = evaluate_progressive(x[:, [32m0[39m], self.gen, self.archive)
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 85[39m, in [36mevaluate_progressive[39m[34m(cells, gen, archive)[39m
+[32m     81[39m             [38;5;28;01mexcept[39;00m Exception [38;5;28;01mas[39;00m e:
+[32m     82[39m                 print(f"gen {gen:2d} | ind {i:2d} | training failed ({type(e).__name__}: {e})")
+[32m     83[39m                 rec[[33m"failed"[39m], rec[[33m"ckpt"[39m] = [38;5;28;01mTrue[39;00m, [38;5;28;01mNone[39;00m
+[32m     84[39m                 objectives[i] = [FAIL_ERROR, FAIL_MACS]
+[32m---> [39m[32m85[39m                 torch.cuda.empty_cache()
+[32m     86[39m                 [38;5;28;01mcontinue[39;00m
+[32m     87[39m             objectives[i, [32m0[39m] = err
+[32m     88[39m             rec[f"err_e{s + [32m1[39m}"], rec[[33m"stage"[39m] = err, s + [32m1[39m
+
+[36mFile [39m[32m~\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\memory.py:224[39m, in [36mempty_cache[39m[34m()[39m
+[32m    213[39m [38;5;250m[39m[33mr[39m[33;03m"""Release all unoccupied cached memory currently held by the caching[39;00m
+[32m    214[39m [33;03mallocator so that those can be used in other GPU application and visible in[39;00m
+[32m    215[39m [33;03m`nvidia-smi`.[39;00m
+[32m   (...)[39m[32m    221[39m [33;03m    more details about GPU memory management.[39;00m
+[32m    222[39m [33;03m"""[39;00m
+[32m    223[39m [38;5;28;01mif[39;00m is_initialized():
+[32m--> [39m[32m224[39m     [30;43mtorch[39;49m[30;43m.[39;49m[30;43m_C[39;49m[30;43m.[39;49m[30;43m_cuda_emptyCache[39;49m[30;43m([39;49m[30;43m)[39;49m
+
+[31mAcceleratorError[39m: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+
+
+[runner] JOB START C seed 3 2026-10-07 08:22:45
+Strategy C | seed 3 | NVIDIA GeForce RTX 5060 Laptop GPU | torch 2.11.0+cu128 | AMP True
+search train (40000, 3, 32, 32) | validation (10000, 3, 32, 32) | full train (50000, 3, 32, 32) | test (10000, 3, 32, 32)
+Resuming after generation 7 (84 architectures evaluated)
+gen  8 | E1 =  1 ep | ind  0 | val err 60.00% |   124.5 MMACs |  0.78 M params |   40.6 s
+gen  8 | E1 =  1 ep | ind  1 | val err 42.29% |   467.5 MMACs |  2.44 M params |   56.6 s
+gen  8 | E1 =  1 ep | ind  2 | val err 50.23% |   120.5 MMACs |  1.62 M params |   46.9 s
+gen  8 | E1 =  1 ep | ind  3 | val err 48.53% |   223.5 MMACs |  0.78 M params |   33.5 s
+gen  8 | E1 =  1 ep | ind  4 | val err 47.94% |   226.9 MMACs |  1.41 M params |   38.4 s
+gen  8 | E1 =  1 ep | ind  5 | val err 43.06% |   259.3 MMACs |  1.83 M params |   34.2 s
+gen  8 | E1 =  1 ep | ind  6 | val err 47.73% |   478.8 MMACs |  4.39 M params |   33.5 s
+gen  8 | E1 =  1 ep | ind  7 | val err 44.33% |   573.5 MMACs |  3.35 M params |   24.4 s
+gen  8 | E1 =  1 ep | ind  8 | val err 48.38% |    78.5 MMACs |  0.91 M params |   37.8 s
+gen  8 | E1 =  1 ep | ind  9 | val err 48.33% |   171.2 MMACs |  1.43 M params |   36.3 s
+gen  8 | E1 =  1 ep | ind 10 | val err 54.06% |   384.9 MMACs |  1.64 M params |   33.0 s
+gen  8 | E1 =  1 ep | ind 11 | val err 46.20% |   480.8 MMACs |  3.32 M params |   51.2 s
+gen  8 | E2 =  3 ep | ind  1 | val err 27.97% |   467.5 MMACs |  2.44 M params |  108.2 s
+gen  8 | E2 =  3 ep | ind  8 | val err 35.50% |    78.5 MMACs |  0.91 M params |   71.8 s
+gen  8 | E2 =  3 ep | ind  5 | val err 33.60% |   259.3 MMACs |  1.83 M params |   77.8 s
+gen  8 | E2 =  3 ep | ind  4 | val err 35.18% |   226.9 MMACs |  1.41 M params |  101.1 s
+gen  8 | E2 =  3 ep | ind  9 | val err 32.24% |   171.2 MMACs |  1.43 M params |   90.7 s
+gen  8 | E2 =  3 ep | ind  7 | val err 32.90% |   573.5 MMACs |  3.35 M params |   79.5 s
+gen  8 | E3 = 10 ep | ind  1 | val err 13.25% |   467.5 MMACs |  2.44 M params |  323.6 s
+gen  8 | E3 = 10 ep | ind  8 | val err 22.51% |    78.5 MMACs |  0.91 M params |  204.8 s
+gen  8 | E3 = 10 ep | ind  9 | val err 18.34% |   171.2 MMACs |  1.43 M params |  261.7 s
+=== generation 8 done in 21.7 min | best 10-ep val error so far 13.25% | session time 0.36 h ===
+gen  9 | E1 =  1 ep | ind  0 | val err 58.85% |    60.8 MMACs |  0.61 M params |   32.5 s
+gen  9 | E1 =  1 ep | ind  1 | val err 49.28% |   122.6 MMACs |  1.60 M params |   21.5 s
+gen  9 | E1 =  1 ep | ind  2 | val err 46.68% |   200.2 MMACs |  1.18 M params |   22.2 s
+gen  9 | E1 =  1 ep | ind  3 | val err 47.44% |   108.9 MMACs |  1.20 M params |   19.1 s
+gen  9 | E1 =  1 ep | ind  4 | val err 53.06% |    98.5 MMACs |  1.88 M params |   46.3 s
+gen  9 | E1 =  1 ep | ind  5 | val err 46.73% |   322.9 MMACs |  2.13 M params |   22.6 s
+gen  9 | E1 =  1 ep | ind  6 | val err 40.86% |   298.8 MMACs |  1.81 M params |   25.4 s
+gen  9 | E1 =  1 ep | ind  7 | val err 54.20% |    60.0 MMACs |  0.70 M params |   19.1 s
+gen  9 | E1 =  1 ep | ind  8 | val err 47.11% |   212.5 MMACs |  2.45 M params |   17.7 s
+gen  9 | E1 =  1 ep | ind  9 | val err 40.63% |   313.9 MMACs |  1.21 M params |   25.3 s
+gen  9 | E1 =  1 ep | ind 10 | val err 51.89% |   533.4 MMACs |  4.33 M params |   28.3 s
+gen  9 | E1 =  1 ep | ind 11 | val err 55.11% |   269.1 MMACs |  1.90 M params |   18.7 s
+gen  9 | E2 =  3 ep | ind  7 | val err 39.62% |    60.0 MMACs |  0.70 M params |   57.2 s
+gen  9 | E2 =  3 ep | ind  9 | val err 27.74% |   313.9 MMACs |  1.21 M params |   75.6 s
+gen  9 | E2 =  3 ep | ind  2 | val err 29.06% |   200.2 MMACs |  1.18 M params |   48.3 s
+gen  9 | E2 =  3 ep | ind  6 | val err 26.99% |   298.8 MMACs |  1.81 M params |   76.1 s
+gen  9 | E2 =  3 ep | ind  3 | val err 40.30% |   108.9 MMACs |  1.20 M params |   54.7 s
+gen  9 | E2 =  3 ep | ind  4 | val err 43.99% |    98.5 MMACs |  1.88 M params |  101.0 s
+gen  9 | E3 = 10 ep | ind  7 | val err 27.04% |    60.0 MMACs |  0.70 M params |  185.9 s
+gen  9 | E3 = 10 ep | ind  6 | val err 14.87% |   298.8 MMACs |  1.81 M params |  247.7 s
+gen  9 | E3 = 10 ep | ind  2 | val err 16.85% |   200.2 MMACs |  1.18 M params |  136.6 s
+=== generation 9 done in 16.0 min | best 10-ep val error so far 13.25% | session time 0.63 h ===
+gen 10 | E1 =  1 ep | ind  0 | val err 47.12% |   469.4 MMACs |  5.07 M params |   41.8 s
+gen 10 | E1 =  1 ep | ind  1 | val err 43.07% |   533.7 MMACs |  3.34 M params |   27.6 s
+gen 10 | E1 =  1 ep | ind  2 | val err 44.58% |   228.8 MMACs |  1.85 M params |   26.6 s
+gen 10 | E1 =  1 ep | ind  3 | val err 43.52% |   378.4 MMACs |  1.54 M params |   28.4 s
+gen 10 | E1 =  1 ep | ind  4 | val err 57.31% |    84.4 MMACs |  0.92 M params |   18.1 s
+gen 10 | E1 =  1 ep | ind  5 | val err 66.45% |   644.5 MMACs |  2.34 M params |   25.9 s
+gen 10 | E1 =  1 ep | ind  6 | val err 44.91% |   173.6 MMACs |  0.99 M params |   23.9 s
+gen 10 | E1 =  1 ep | ind  7 | val err 53.37% |    48.8 MMACs |  0.29 M params |   17.3 s
+gen 10 | E1 =  1 ep | ind  8 | val err 61.06% |    60.5 MMACs |  0.71 M params |   19.1 s
+gen 10 | E1 =  1 ep | ind  9 | val err 53.02% |   234.7 MMACs |  1.23 M params |   25.2 s
+gen 10 | E1 =  1 ep | ind 10 | val err 54.80% |    54.1 MMACs |  0.70 M params |   18.3 s
+gen 10 | E1 =  1 ep | ind 11 | val err 48.43% |   176.9 MMACs |  0.51 M params |   23.5 s
+gen 10 | E2 =  3 ep | ind  1 | val err 27.32% |   533.7 MMACs |  3.34 M params |   82.1 s
+gen 10 | E2 =  3 ep | ind  7 | val err 41.86% |    48.8 MMACs |  0.29 M params |   51.2 s
+gen 10 | E2 =  3 ep | ind  6 | val err 27.01% |   173.6 MMACs |  0.99 M params |   71.1 s
+gen 10 | E2 =  3 ep | ind  3 | val err 29.61% |   378.4 MMACs |  1.54 M params |   83.3 s
+gen 10 | E2 =  3 ep | ind  2 | val err 33.37% |   228.8 MMACs |  1.85 M params |   77.4 s
+gen 10 | E2 =  3 ep | ind  0 | val err 40.72% |   469.4 MMACs |  5.07 M params |  103.6 s
+gen 10 | E3 = 10 ep | ind  7 | val err 22.69% |    48.8 MMACs |  0.29 M params |  168.7 s
+gen 10 | E3 = 10 ep | ind  6 | val err 15.88% |   173.6 MMACs |  0.99 M params |  235.4 s
+gen 10 | E3 = 10 ep | ind  1 | val err 14.15% |   533.7 MMACs |  3.34 M params |  267.2 s
+=== generation 10 done in 18.0 min | best 10-ep val error so far 13.25% | session time 0.93 h ===
+Search finished: 10 generations, 120 architectures evaluated
+Evaluated: 120 (0 failed) | reached each stage: E1=120, E2=60, E3=30
+GPU time Strategy C: 2.82 h | uniform 10-epoch estimate: 7.40 h | 2.6x cheaper
+Training images processed in the search: 18.0 M
+E1 (1 ep) vs E3 (10 ep), n = 30: Spearman rho = 0.857, Kendall tau = 0.663
+E2 (3 ep) vs E3 (10 ep), n = 30: Spearman rho = 0.926, Kendall tau = 0.769
+
+A1 (boundary heavy):
+    ['input', 0, 0, 0, 0]
+    ['ConvBlock', 0, 0, 3, 32]
+    ['MBconv', 0, 0, 3, 64]
+    ['DiConv', 0, 0, 3, 64]
+    ['Concat', 2, 3, 5, 32]
+    ['ConvBlock', 1, 1, 3, 32]
+    ['SepConv', 5, 3, 5, 64]
+    ['MBconv', 4, 4, 3, 64]
+    ['Sum', 7, 6, 3, 64]
+    ['Max_Pool', 8, 8, 3, 32]
+    ['Bottleneck', 9, 9, 5, 128]
+    ['ConvBlock', 10, 10, 5, 128]
+    ['ResBlock', 10, 9, 3, 128]
+    ['Sum', 12, 11, 5, 64]
+    ['ConvBlock', 13, 13, 5, 128]
+    ['Max_Pool', 14, 13, 3, 64]
+    ['ConvBlock', 15, 15, 5, 256]
+    ['SepConv', 16, 16, 5, 128]
+    ['C1x7x7x1', 17, 16, 5, 128]
+    ['DiConv', 18, 17, 5, 128]
+    ['G_Avg_pool', 19, 18, 5, 256]
+    ['full', 20, 0, 0, 0]
+
+A2 (knee):
+    ['input', 0, 0, 0, 0]
+    ['Indentity', 0, 0, 5, 64]
+    ['FusedMBconv', 0, 0, 3, 64]
+    ['DiConv', 0, 0, 3, 64]
+    ['Concat', 2, 3, 5, 32]
+    ['ConvBlock', 1, 1, 3, 64]
+    ['SepConv', 5, 3, 5, 64]
+    ['MBconv', 4, 4, 3, 64]
+    ['Sum', 7, 6, 3, 64]
+    ['Max_Pool', 8, 8, 3, 64]
+    ['DiConv', 9, 9, 3, 64]
+    ['Sum', 9, 9, 5, 128]
+    ['Bottleneck', 11, 11, 5, 64]
+    ['ConvBlock', 10, 11, 3, 64]
+    ['Sum', 13, 12, 5, 64]
+    ['C1x7x7x1', 14, 14, 5, 128]
+    ['Max_Pool', 15, 14, 3, 64]
+    ['ConvBlock', 16, 16, 5, 256]
+    ['SepConv', 17, 16, 5, 128]
+    ['C1x7x7x1', 18, 17, 5, 128]
+    ['DiConv', 19, 18, 5, 128]
+    ['G_Avg_pool', 20, 19, 5, 256]
+    ['full', 21, 0, 0, 0]
+
+A3 (boundary light):
+    ['input', 0, 0, 0, 0]
+    ['C1x7x7x1', 0, 0, 3, 64]
+    ['C1x7x7x1', 0, 0, 5, 32]
+    ['Concat', 1, 2, 3, 64]
+    ['SepConv', 3, 3, 3, 32]
+    ['SepConv', 4, 4, 3, 32]
+    ['Max_Pool', 5, 5, 5, 32]
+    ['FusedMBconv', 6, 6, 3, 64]
+    ['Sum', 7, 7, 3, 64]
+    ['C1x7x7x1', 8, 8, 3, 64]
+    ['DiConv', 9, 8, 5, 128]
+    ['Max_Pool', 10, 10, 3, 64]
+    ['Sum', 11, 11, 5, 128]
+    ['SepConv', 12, 11, 5, 256]
+    ['DiConv', 13, 12, 3, 128]
+    ['DiConv', 14, 14, 5, 128]
+    ['G_Avg_pool', 15, 14, 5, 128]
+    ['full', 16, 0, 0, 0]
+A1 | epoch   1/100 | loss 2.061 | train acc 0.4591 | test err 49.13% |   1.3 min
+A1 | epoch   2/100 | loss 1.462 | train acc 0.6239 | test err 31.76% |   2.0 min
+A1 | epoch   3/100 | loss 1.235 | train acc 0.6909 | test err 25.33% |   2.8 min
+A1 | epoch   4/100 | loss 1.090 | train acc 0.7293 | test err 25.33% |   3.6 min
+A1 | epoch   5/100 | loss 0.982 | train acc 0.7587 | test err 19.13% |   4.4 min
+A1 | epoch   6/100 | loss 0.915 | train acc 0.7751 | test err 18.42% |   5.2 min
+A1 | epoch   7/100 | loss 0.861 | train acc 0.7906 | test err 17.79% |   6.0 min
+A1 | epoch   8/100 | loss 0.800 | train acc 0.8058 | test err 15.29% |   6.8 min
+A1 | epoch   9/100 | loss 0.766 | train acc 0.8131 | test err 15.72% |   7.6 min
+A1 | epoch  10/100 | loss 0.736 | train acc 0.8224 | test err 16.82% |   8.4 min
+A1 | epoch  11/100 | loss 0.707 | train acc 0.8277 | test err 14.26% |   9.2 min
+A1 | epoch  12/100 | loss 0.681 | train acc 0.8357 | test err 13.36% |  10.0 min
+A1 | epoch  13/100 | loss 0.658 | train acc 0.8406 | test err 13.04% |  10.8 min
+A1 | epoch  14/100 | loss 0.640 | train acc 0.8455 | test err 12.18% |  11.6 min
+A1 | epoch  15/100 | loss 0.614 | train acc 0.8531 | test err 12.75% |  12.4 min
+A1 | epoch  16/100 | loss 0.591 | train acc 0.8574 | test err 14.67% |  13.2 min
+A1 | epoch  17/100 | loss 0.582 | train acc 0.8618 | test err 13.10% |  14.0 min
+A1 | epoch  18/100 | loss 0.570 | train acc 0.8641 | test err 15.91% |  14.8 min
+A1 | epoch  19/100 | loss 0.552 | train acc 0.8690 | test err 12.04% |  15.6 min
+A1 | epoch  20/100 | loss 0.545 | train acc 0.8688 | test err 12.65% |  16.4 min
+A1 | epoch  21/100 | loss 0.538 | train acc 0.8720 | test err 11.77% |  17.2 min
+A1 | epoch  22/100 | loss 0.524 | train acc 0.8770 | test err 12.78% |  18.0 min
+A1 | epoch  23/100 | loss 0.509 | train acc 0.8800 | test err 11.90% |  18.8 min
+A1 | epoch  24/100 | loss 0.498 | train acc 0.8816 | test err 10.98% |  19.6 min
+A1 | epoch  25/100 | loss 0.488 | train acc 0.8835 | test err 10.86% |  20.4 min
+A1 | epoch  26/100 | loss 0.480 | train acc 0.8860 | test err 11.85% |  21.1 min
+A1 | epoch  27/100 | loss 0.464 | train acc 0.8912 | test err  9.87% |  21.9 min
+A1 | epoch  28/100 | loss 0.463 | train acc 0.8889 | test err 10.71% |  22.7 min
+A1 | epoch  29/100 | loss 0.456 | train acc 0.8918 | test err 10.61% |  23.5 min
+A1 | epoch  30/100 | loss 0.442 | train acc 0.8964 | test err 10.83% |  24.3 min
+A1 | epoch  31/100 | loss 0.439 | train acc 0.8981 | test err 11.16% |  25.1 min
+A1 | epoch  32/100 | loss 0.431 | train acc 0.9002 | test err 10.47% |  25.9 min
+A1 | epoch  33/100 | loss 0.414 | train acc 0.9049 | test err  8.63% |  26.7 min
+A1 | epoch  34/100 | loss 0.415 | train acc 0.9030 | test err  9.00% |  27.5 min
+A1 | epoch  35/100 | loss 0.409 | train acc 0.9042 | test err  9.91% |  28.3 min
+A1 | epoch  36/100 | loss 0.398 | train acc 0.9075 | test err 10.19% |  29.1 min
+A1 | epoch  37/100 | loss 0.402 | train acc 0.9061 | test err  8.84% |  29.9 min
+A1 | epoch  38/100 | loss 0.392 | train acc 0.9088 | test err  8.43% |  30.7 min
+A1 | epoch  39/100 | loss 0.384 | train acc 0.9117 | test err 10.43% |  31.5 min
+A1 | epoch  40/100 | loss 0.375 | train acc 0.9134 | test err 11.44% |  32.4 min
+A1 | epoch  41/100 | loss 0.364 | train acc 0.9149 | test err  8.61% |  33.2 min
+A1 | epoch  42/100 | loss 0.358 | train acc 0.9164 | test err  8.84% |  34.0 min
+A1 | epoch  43/100 | loss 0.358 | train acc 0.9168 | test err  8.88% |  34.8 min
+A1 | epoch  44/100 | loss 0.348 | train acc 0.9199 | test err 10.99% |  35.6 min
+A1 | epoch  45/100 | loss 0.339 | train acc 0.9222 | test err  8.30% |  36.4 min
+A1 | epoch  46/100 | loss 0.332 | train acc 0.9241 | test err  8.38% |  37.2 min
+A1 | epoch  47/100 | loss 0.325 | train acc 0.9257 | test err  8.26% |  38.0 min
+A1 | epoch  48/100 | loss 0.316 | train acc 0.9283 | test err  7.79% |  38.8 min
+A1 | epoch  49/100 | loss 0.315 | train acc 0.9281 | test err  8.30% |  39.6 min
+A1 | epoch  50/100 | loss 0.305 | train acc 0.9300 | test err  7.99% |  40.4 min
+A1 | epoch  51/100 | loss 0.299 | train acc 0.9314 | test err  8.66% |  41.1 min
+A1 | epoch  52/100 | loss 0.292 | train acc 0.9339 | test err  7.55% |  41.9 min
+A1 | epoch  53/100 | loss 0.287 | train acc 0.9355 | test err  6.98% |  42.7 min
+A1 | epoch  54/100 | loss 0.275 | train acc 0.9383 | test err  7.23% |  43.5 min
+A1 | epoch  55/100 | loss 0.279 | train acc 0.9373 | test err  7.44% |  44.3 min
+A1 | epoch  56/100 | loss 0.270 | train acc 0.9392 | test err  7.68% |  45.1 min
+A1 | epoch  57/100 | loss 0.260 | train acc 0.9418 | test err  7.87% |  45.9 min
+A1 | epoch  58/100 | loss 0.257 | train acc 0.9426 | test err  7.00% |  46.7 min
+A1 | epoch  59/100 | loss 0.250 | train acc 0.9434 | test err  7.58% |  47.5 min
+A1 | epoch  60/100 | loss 0.241 | train acc 0.9477 | test err  6.88% |  48.3 min
+A1 | epoch  61/100 | loss 0.229 | train acc 0.9486 | test err  7.20% |  49.1 min
+A1 | epoch  62/100 | loss 0.225 | train acc 0.9509 | test err  6.78% |  49.9 min
+A1 | epoch  63/100 | loss 0.224 | train acc 0.9511 | test err  6.36% |  50.7 min
+A1 | epoch  64/100 | loss 0.209 | train acc 0.9548 | test err  6.22% |  51.5 min
+A1 | epoch  65/100 | loss 0.207 | train acc 0.9545 | test err  6.19% |  52.3 min
+A1 | epoch  66/100 | loss 0.202 | train acc 0.9562 | test err  5.89% |  53.1 min
+A1 | epoch  67/100 | loss 0.194 | train acc 0.9583 | test err  6.19% |  53.8 min
+A1 | epoch  68/100 | loss 0.188 | train acc 0.9603 | test err  6.00% |  54.6 min
+A1 | epoch  69/100 | loss 0.184 | train acc 0.9606 | test err  6.18% |  55.4 min
+A1 | epoch  70/100 | loss 0.181 | train acc 0.9616 | test err  5.72% |  56.2 min
+A1 | epoch  71/100 | loss 0.169 | train acc 0.9650 | test err  5.97% |  57.0 min
+A1 | epoch  72/100 | loss 0.169 | train acc 0.9652 | test err  5.98% |  57.8 min
+A1 | epoch  73/100 | loss 0.161 | train acc 0.9668 | test err  5.65% |  58.6 min
+A1 | epoch  74/100 | loss 0.152 | train acc 0.9689 | test err  5.39% |  59.5 min
+A1 | epoch  75/100 | loss 0.148 | train acc 0.9691 | test err  5.72% |  60.3 min
+A1 | epoch  76/100 | loss 0.146 | train acc 0.9701 | test err  5.29% |  61.1 min
+A1 | epoch  77/100 | loss 0.138 | train acc 0.9725 | test err  5.62% |  61.8 min
+A1 | epoch  78/100 | loss 0.131 | train acc 0.9738 | test err  5.28% |  62.6 min
+A1 | epoch  79/100 | loss 0.131 | train acc 0.9743 | test err  5.37% |  63.4 min
+A1 | epoch  80/100 | loss 0.128 | train acc 0.9742 | test err  5.15% |  64.2 min
+A1 | epoch  81/100 | loss 0.117 | train acc 0.9775 | test err  5.09% |  65.0 min
+A1 | epoch  82/100 | loss 0.114 | train acc 0.9776 | test err  4.91% |  65.8 min
+A1 | epoch  83/100 | loss 0.113 | train acc 0.9789 | test err  4.89% |  66.6 min
+A1 | epoch  84/100 | loss 0.109 | train acc 0.9788 | test err  4.96% |  67.4 min
+A1 | epoch  85/100 | loss 0.108 | train acc 0.9800 | test err  4.98% |  68.2 min
+A1 | epoch  86/100 | loss 0.103 | train acc 0.9804 | test err  4.83% |  69.0 min
+A1 | epoch  87/100 | loss 0.099 | train acc 0.9815 | test err  4.89% |  69.8 min
+A1 | epoch  88/100 | loss 0.100 | train acc 0.9807 | test err  4.78% |  70.6 min
+A1 | epoch  89/100 | loss 0.095 | train acc 0.9825 | test err  4.85% |  71.3 min
+A1 | epoch  90/100 | loss 0.092 | train acc 0.9832 | test err  4.76% |  72.2 min
+A1 | epoch  91/100 | loss 0.091 | train acc 0.9838 | test err  4.83% |  72.9 min
+A1 | epoch  92/100 | loss 0.094 | train acc 0.9827 | test err  4.69% |  73.7 min
+A1 | epoch  93/100 | loss 0.091 | train acc 0.9836 | test err  4.76% |  74.5 min
+A1 | epoch  94/100 | loss 0.086 | train acc 0.9849 | test err  4.74% |  75.3 min
+A1 | epoch  95/100 | loss 0.085 | train acc 0.9845 | test err  4.81% |  76.1 min
+A1 | epoch  96/100 | loss 0.088 | train acc 0.9842 | test err  4.70% |  76.9 min
+A1 | epoch  97/100 | loss 0.087 | train acc 0.9841 | test err  4.68% |  77.7 min
+A1 | epoch  98/100 | loss 0.082 | train acc 0.9855 | test err  4.74% |  78.5 min
+A1 | epoch  99/100 | loss 0.085 | train acc 0.9850 | test err  4.73% |  79.3 min
+A1 | epoch 100/100 | loss 0.090 | train acc 0.9830 | test err  4.65% |  80.1 min
+=== A1 done: test error 4.65% in 80.1 min ===
+
+A2 | epoch   1/100 | loss 2.126 | train acc 0.4397 | test err 45.12% |   0.8 min
+A2 | epoch   2/100 | loss 1.579 | train acc 0.5954 | test err 33.65% |   1.6 min
+A2 | epoch   3/100 | loss 1.354 | train acc 0.6590 | test err 29.52% |   2.3 min
+A2 | epoch   4/100 | loss 1.224 | train acc 0.6954 | test err 30.52% |   3.0 min
+A2 | epoch   5/100 | loss 1.122 | train acc 0.7240 | test err 25.08% |   3.8 min
+A2 | epoch   6/100 | loss 1.051 | train acc 0.7416 | test err 21.25% |   4.5 min
+A2 | epoch   7/100 | loss 0.994 | train acc 0.7560 | test err 20.80% |   5.3 min
+A2 | epoch   8/100 | loss 0.949 | train acc 0.7695 | test err 21.20% |   6.0 min
+A2 | epoch   9/100 | loss 0.906 | train acc 0.7770 | test err 18.30% |   6.7 min
+A2 | epoch  10/100 | loss 0.877 | train acc 0.7868 | test err 17.19% |   7.5 min
+A2 | epoch  11/100 | loss 0.845 | train acc 0.7939 | test err 21.00% |   8.3 min
+A2 | epoch  12/100 | loss 0.821 | train acc 0.8018 | test err 17.21% |   9.0 min
+A2 | epoch  13/100 | loss 0.806 | train acc 0.8052 | test err 17.40% |   9.7 min
+A2 | epoch  14/100 | loss 0.782 | train acc 0.8112 | test err 16.19% |  10.5 min
+A2 | epoch  15/100 | loss 0.755 | train acc 0.8198 | test err 15.24% |  11.2 min
+A2 | epoch  16/100 | loss 0.747 | train acc 0.8219 | test err 15.44% |  11.9 min
+A2 | epoch  17/100 | loss 0.734 | train acc 0.8214 | test err 15.79% |  12.7 min
+A2 | epoch  18/100 | loss 0.710 | train acc 0.8287 | test err 15.62% |  13.4 min
+A2 | epoch  19/100 | loss 0.699 | train acc 0.8327 | test err 16.07% |  14.1 min
+A2 | epoch  20/100 | loss 0.685 | train acc 0.8384 | test err 14.40% |  14.9 min
+A2 | epoch  21/100 | loss 0.677 | train acc 0.8386 | test err 15.93% |  15.6 min
+A2 | epoch  22/100 | loss 0.658 | train acc 0.8446 | test err 15.43% |  16.4 min
+A2 | epoch  23/100 | loss 0.654 | train acc 0.8443 | test err 14.30% |  17.1 min
+A2 | epoch  24/100 | loss 0.641 | train acc 0.8472 | test err 12.90% |  17.8 min
+A2 | epoch  25/100 | loss 0.636 | train acc 0.8516 | test err 13.38% |  18.6 min
+A2 | epoch  26/100 | loss 0.631 | train acc 0.8503 | test err 13.24% |  19.3 min
+A2 | epoch  27/100 | loss 0.617 | train acc 0.8537 | test err 15.07% |  20.1 min
+A2 | epoch  28/100 | loss 0.605 | train acc 0.8569 | test err 12.23% |  20.8 min
+A2 | epoch  29/100 | loss 0.607 | train acc 0.8565 | test err 12.52% |  21.5 min
+A2 | epoch  30/100 | loss 0.593 | train acc 0.8612 | test err 11.56% |  22.3 min
+A2 | epoch  31/100 | loss 0.580 | train acc 0.8648 | test err 10.32% |  23.0 min
+A2 | epoch  32/100 | loss 0.572 | train acc 0.8666 | test err 14.80% |  23.8 min
+A2 | epoch  33/100 | loss 0.573 | train acc 0.8663 | test err 10.95% |  24.5 min
+A2 | epoch  34/100 | loss 0.564 | train acc 0.8674 | test err 11.92% |  25.2 min
+A2 | epoch  35/100 | loss 0.548 | train acc 0.8713 | test err 11.07% |  26.0 min
+A2 | epoch  36/100 | loss 0.546 | train acc 0.8724 | test err 11.12% |  26.7 min
+A2 | epoch  37/100 | loss 0.541 | train acc 0.8739 | test err 12.03% |  27.5 min
+A2 | epoch  38/100 | loss 0.533 | train acc 0.8768 | test err 10.89% |  28.2 min
+A2 | epoch  39/100 | loss 0.524 | train acc 0.8776 | test err 11.29% |  28.9 min
+A2 | epoch  40/100 | loss 0.522 | train acc 0.8793 | test err 10.16% |  29.7 min
+A2 | epoch  41/100 | loss 0.510 | train acc 0.8825 | test err 11.73% |  30.4 min
+A2 | epoch  42/100 | loss 0.507 | train acc 0.8829 | test err 10.48% |  31.1 min
+A2 | epoch  43/100 | loss 0.501 | train acc 0.8841 | test err 10.26% |  31.9 min
+A2 | epoch  44/100 | loss 0.495 | train acc 0.8855 | test err 10.10% |  32.6 min
+A2 | epoch  45/100 | loss 0.481 | train acc 0.8905 | test err 10.79% |  33.4 min
+A2 | epoch  46/100 | loss 0.474 | train acc 0.8905 | test err 10.43% |  34.1 min
+A2 | epoch  47/100 | loss 0.463 | train acc 0.8933 | test err 10.27% |  34.8 min
+A2 | epoch  48/100 | loss 0.464 | train acc 0.8943 | test err  9.59% |  35.6 min
+A2 | epoch  49/100 | loss 0.453 | train acc 0.8958 | test err  9.50% |  36.3 min
+A2 | epoch  50/100 | loss 0.449 | train acc 0.8976 | test err  9.98% |  37.1 min
+A2 | epoch  51/100 | loss 0.439 | train acc 0.8995 | test err  9.99% |  37.8 min
+A2 | epoch  52/100 | loss 0.437 | train acc 0.9008 | test err 11.58% |  38.6 min
+A2 | epoch  53/100 | loss 0.443 | train acc 0.8988 | test err  8.86% |  39.3 min
+A2 | epoch  54/100 | loss 0.421 | train acc 0.9051 | test err  8.89% |  40.1 min
+A2 | epoch  55/100 | loss 0.417 | train acc 0.9050 | test err 11.47% |  40.8 min
+A2 | epoch  56/100 | loss 0.406 | train acc 0.9094 | test err  8.65% |  41.6 min
+A2 | epoch  57/100 | loss 0.405 | train acc 0.9086 | test err  9.08% |  42.3 min
+A2 | epoch  58/100 | loss 0.399 | train acc 0.9120 | test err  9.30% |  43.0 min
+A2 | epoch  59/100 | loss 0.391 | train acc 0.9130 | test err  7.55% |  43.8 min
+A2 | epoch  60/100 | loss 0.387 | train acc 0.9152 | test err  8.46% |  44.5 min
+A2 | epoch  61/100 | loss 0.368 | train acc 0.9190 | test err  8.71% |  45.3 min
+A2 | epoch  62/100 | loss 0.376 | train acc 0.9164 | test err  8.54% |  46.0 min
+A2 | epoch  63/100 | loss 0.361 | train acc 0.9210 | test err  9.50% |  46.7 min
+A2 | epoch  64/100 | loss 0.359 | train acc 0.9206 | test err  8.39% |  47.5 min
+A2 | epoch  65/100 | loss 0.350 | train acc 0.9236 | test err  7.99% |  48.2 min
+A2 | epoch  66/100 | loss 0.340 | train acc 0.9265 | test err  8.07% |  49.0 min
+A2 | epoch  67/100 | loss 0.337 | train acc 0.9267 | test err  8.15% |  49.7 min
+A2 | epoch  68/100 | loss 0.329 | train acc 0.9285 | test err  7.89% |  50.4 min
+A2 | epoch  69/100 | loss 0.319 | train acc 0.9313 | test err  7.99% |  51.2 min
+A2 | epoch  70/100 | loss 0.320 | train acc 0.9319 | test err  8.10% |  51.9 min
+A2 | epoch  71/100 | loss 0.311 | train acc 0.9332 | test err  7.79% |  52.7 min
+A2 | epoch  72/100 | loss 0.302 | train acc 0.9355 | test err  8.18% |  53.4 min
+A2 | epoch  73/100 | loss 0.298 | train acc 0.9375 | test err  7.66% |  54.1 min
+A2 | epoch  74/100 | loss 0.288 | train acc 0.9394 | test err  7.60% |  54.8 min
+A2 | epoch  75/100 | loss 0.285 | train acc 0.9399 | test err  7.23% |  55.6 min
+A2 | epoch  76/100 | loss 0.274 | train acc 0.9426 | test err  7.14% |  56.3 min
+A2 | epoch  77/100 | loss 0.266 | train acc 0.9448 | test err  6.96% |  57.1 min
+A2 | epoch  78/100 | loss 0.264 | train acc 0.9464 | test err  7.04% |  57.8 min
+A2 | epoch  79/100 | loss 0.260 | train acc 0.9459 | test err  7.08% |  58.6 min
+A2 | epoch  80/100 | loss 0.254 | train acc 0.9481 | test err  6.74% |  59.3 min
+A2 | epoch  81/100 | loss 0.241 | train acc 0.9517 | test err  6.84% |  60.1 min
+A2 | epoch  82/100 | loss 0.248 | train acc 0.9502 | test err  6.87% |  60.8 min
+A2 | epoch  83/100 | loss 0.236 | train acc 0.9534 | test err  6.72% |  61.5 min
+A2 | epoch  84/100 | loss 0.229 | train acc 0.9553 | test err  6.38% |  62.3 min
+A2 | epoch  85/100 | loss 0.226 | train acc 0.9564 | test err  6.38% |  63.0 min
+A2 | epoch  86/100 | loss 0.223 | train acc 0.9560 | test err  6.65% |  63.7 min
+A2 | epoch  87/100 | loss 0.217 | train acc 0.9588 | test err  6.55% |  64.5 min
+A2 | epoch  88/100 | loss 0.211 | train acc 0.9601 | test err  6.56% |  65.2 min
+A2 | epoch  89/100 | loss 0.208 | train acc 0.9607 | test err  6.57% |  65.9 min
+A2 | epoch  90/100 | loss 0.206 | train acc 0.9615 | test err  6.54% |  66.7 min
+A2 | epoch  91/100 | loss 0.204 | train acc 0.9623 | test err  6.51% |  67.5 min
+A2 | epoch  92/100 | loss 0.200 | train acc 0.9632 | test err  6.46% |  68.2 min
+A2 | epoch  93/100 | loss 0.201 | train acc 0.9621 | test err  6.39% |  68.9 min
+A2 | epoch  94/100 | loss 0.203 | train acc 0.9614 | test err  6.31% |  69.7 min
+A2 | epoch  95/100 | loss 0.199 | train acc 0.9634 | test err  6.34% |  70.4 min
+A2 | epoch  96/100 | loss 0.196 | train acc 0.9638 | test err  6.28% |  71.2 min
+A2 | epoch  97/100 | loss 0.199 | train acc 0.9623 | test err  6.44% |  71.9 min
+A2 | epoch  98/100 | loss 0.193 | train acc 0.9650 | test err  6.41% |  72.6 min
+A2 | epoch  99/100 | loss 0.191 | train acc 0.9650 | test err  6.33% |  73.4 min
+A2 | epoch 100/100 | loss 0.196 | train acc 0.9632 | test err  6.40% |  74.1 min
+=== A2 done: test error 6.40% in 74.1 min ===
+
+A3 | epoch   1/100 | loss 2.361 | train acc 0.3677 | test err 49.74% |   0.8 min
+A3 | epoch   2/100 | loss 1.794 | train acc 0.5362 | test err 43.01% |   1.3 min
+A3 | epoch   3/100 | loss 1.557 | train acc 0.6051 | test err 35.49% |   1.9 min
+A3 | epoch   4/100 | loss 1.414 | train acc 0.6439 | test err 29.95% |   2.5 min
+A3 | epoch   5/100 | loss 1.323 | train acc 0.6660 | test err 29.54% |   3.0 min
+A3 | epoch   6/100 | loss 1.246 | train acc 0.6878 | test err 26.45% |   3.6 min
+A3 | epoch   7/100 | loss 1.196 | train acc 0.6982 | test err 26.28% |   4.1 min
+A3 | epoch   8/100 | loss 1.149 | train acc 0.7146 | test err 29.85% |   4.7 min
+A3 | epoch   9/100 | loss 1.119 | train acc 0.7205 | test err 25.71% |   5.3 min
+A3 | epoch  10/100 | loss 1.076 | train acc 0.7320 | test err 21.24% |   5.8 min
+A3 | epoch  11/100 | loss 1.051 | train acc 0.7390 | test err 25.61% |   6.4 min
+A3 | epoch  12/100 | loss 1.018 | train acc 0.7470 | test err 21.48% |   7.0 min
+A3 | epoch  13/100 | loss 0.990 | train acc 0.7552 | test err 21.69% |   7.5 min
+A3 | epoch  14/100 | loss 0.975 | train acc 0.7575 | test err 19.70% |   8.1 min
+A3 | epoch  15/100 | loss 0.949 | train acc 0.7653 | test err 25.15% |   8.6 min
+A3 | epoch  16/100 | loss 0.931 | train acc 0.7690 | test err 21.05% |   9.2 min
+A3 | epoch  17/100 | loss 0.922 | train acc 0.7725 | test err 18.19% |   9.8 min
+A3 | epoch  18/100 | loss 0.906 | train acc 0.7750 | test err 21.50% |  10.3 min
+A3 | epoch  19/100 | loss 0.884 | train acc 0.7807 | test err 19.05% |  10.9 min
+A3 | epoch  20/100 | loss 0.870 | train acc 0.7851 | test err 20.75% |  11.4 min
+A3 | epoch  21/100 | loss 0.861 | train acc 0.7886 | test err 24.73% |  12.0 min
+A3 | epoch  22/100 | loss 0.847 | train acc 0.7908 | test err 17.44% |  12.5 min
+A3 | epoch  23/100 | loss 0.837 | train acc 0.7926 | test err 16.81% |  13.1 min
+A3 | epoch  24/100 | loss 0.823 | train acc 0.7972 | test err 17.78% |  13.7 min
+A3 | epoch  25/100 | loss 0.811 | train acc 0.8015 | test err 18.86% |  14.2 min
+A3 | epoch  26/100 | loss 0.804 | train acc 0.8020 | test err 19.07% |  14.8 min
+A3 | epoch  27/100 | loss 0.790 | train acc 0.8042 | test err 17.31% |  15.4 min
+A3 | epoch  28/100 | loss 0.790 | train acc 0.8051 | test err 15.64% |  15.9 min
+A3 | epoch  29/100 | loss 0.770 | train acc 0.8102 | test err 18.97% |  16.5 min
+A3 | epoch  30/100 | loss 0.765 | train acc 0.8111 | test err 15.97% |  17.0 min
+A3 | epoch  31/100 | loss 0.752 | train acc 0.8138 | test err 15.75% |  17.6 min
+A3 | epoch  32/100 | loss 0.745 | train acc 0.8172 | test err 15.79% |  18.2 min
+A3 | epoch  33/100 | loss 0.740 | train acc 0.8181 | test err 15.46% |  18.7 min
+A3 | epoch  34/100 | loss 0.727 | train acc 0.8217 | test err 18.99% |  19.3 min
+A3 | epoch  35/100 | loss 0.715 | train acc 0.8231 | test err 15.58% |  19.8 min
+A3 | epoch  36/100 | loss 0.717 | train acc 0.8235 | test err 14.26% |  20.4 min
+A3 | epoch  37/100 | loss 0.707 | train acc 0.8256 | test err 14.64% |  20.9 min
+A3 | epoch  38/100 | loss 0.697 | train acc 0.8283 | test err 14.09% |  21.5 min
+A3 | epoch  39/100 | loss 0.689 | train acc 0.8316 | test err 14.52% |  22.1 min
+A3 | epoch  40/100 | loss 0.675 | train acc 0.8337 | test err 14.73% |  22.7 min
+A3 | epoch  41/100 | loss 0.670 | train acc 0.8354 | test err 15.03% |  23.2 min
+A3 | epoch  42/100 | loss 0.667 | train acc 0.8365 | test err 18.49% |  23.8 min
+A3 | epoch  43/100 | loss 0.655 | train acc 0.8388 | test err 18.52% |  24.4 min
+A3 | epoch  44/100 | loss 0.653 | train acc 0.8398 | test err 16.95% |  24.9 min
+A3 | epoch  45/100 | loss 0.651 | train acc 0.8413 | test err 14.10% |  25.5 min
+A3 | epoch  46/100 | loss 0.642 | train acc 0.8417 | test err 14.54% |  26.1 min
+A3 | epoch  47/100 | loss 0.632 | train acc 0.8452 | test err 13.63% |  26.6 min
+A3 | epoch  48/100 | loss 0.619 | train acc 0.8485 | test err 12.51% |  27.2 min
+A3 | epoch  49/100 | loss 0.612 | train acc 0.8500 | test err 12.88% |  27.7 min
+A3 | epoch  50/100 | loss 0.607 | train acc 0.8516 | test err 14.91% |  28.3 min
+A3 | epoch  51/100 | loss 0.594 | train acc 0.8557 | test err 13.77% |  28.9 min
+A3 | epoch  52/100 | loss 0.592 | train acc 0.8570 | test err 12.70% |  29.4 min
+A3 | epoch  53/100 | loss 0.586 | train acc 0.8563 | test err 12.87% |  30.0 min
+A3 | epoch  54/100 | loss 0.588 | train acc 0.8564 | test err 12.66% |  30.6 min
+A3 | epoch  55/100 | loss 0.570 | train acc 0.8603 | test err 12.01% |  31.1 min
+A3 | epoch  56/100 | loss 0.559 | train acc 0.8635 | test err 12.97% |  31.7 min
+A3 | epoch  57/100 | loss 0.554 | train acc 0.8647 | test err 12.79% |  32.2 min
+A3 | epoch  58/100 | loss 0.550 | train acc 0.8664 | test err 11.68% |  32.8 min
+A3 | epoch  59/100 | loss 0.542 | train acc 0.8668 | test err 12.07% |  33.4 min
+A3 | epoch  60/100 | loss 0.540 | train acc 0.8682 | test err 12.49% |  34.0 min
+A3 | epoch  61/100 | loss 0.529 | train acc 0.8711 | test err 12.54% |  34.5 min
+A3 | epoch  62/100 | loss 0.520 | train acc 0.8729 | test err 12.98% |  35.1 min
+A3 | epoch  63/100 | loss 0.513 | train acc 0.8742 | test err 11.08% |  35.7 min
+A3 | epoch  64/100 | loss 0.511 | train acc 0.8753 | test err 11.88% |  36.2 min
+A3 | epoch  65/100 | loss 0.500 | train acc 0.8767 | test err 11.51% |  36.8 min
+A3 | epoch  66/100 | loss 0.488 | train acc 0.8835 | test err 11.79% |  37.3 min
+A3 | epoch  67/100 | loss 0.492 | train acc 0.8804 | test err 10.85% |  37.9 min
+A3 | epoch  68/100 | loss 0.478 | train acc 0.8857 | test err 10.98% |  38.5 min
+A3 | epoch  69/100 | loss 0.469 | train acc 0.8864 | test err 10.40% |  39.0 min
+A3 | epoch  70/100 | loss 0.458 | train acc 0.8892 | test err 10.47% |  39.6 min
+A3 | epoch  71/100 | loss 0.452 | train acc 0.8896 | test err 10.26% |  40.1 min
+A3 | epoch  72/100 | loss 0.444 | train acc 0.8927 | test err 10.02% |  40.7 min
+A3 | epoch  73/100 | loss 0.436 | train acc 0.8939 | test err 10.56% |  41.3 min
+A3 | epoch  74/100 | loss 0.427 | train acc 0.8972 | test err 10.33% |  41.8 min
+A3 | epoch  75/100 | loss 0.420 | train acc 0.8981 | test err 10.05% |  42.4 min
+A3 | epoch  76/100 | loss 0.421 | train acc 0.8988 | test err  9.76% |  42.9 min
+A3 | epoch  77/100 | loss 0.414 | train acc 0.9003 | test err  9.52% |  43.5 min
+A3 | epoch  78/100 | loss 0.403 | train acc 0.9027 | test err  9.24% |  44.1 min
+A3 | epoch  79/100 | loss 0.395 | train acc 0.9056 | test err  9.47% |  44.6 min
+A3 | epoch  80/100 | loss 0.387 | train acc 0.9086 | test err  9.38% |  45.2 min
+A3 | epoch  81/100 | loss 0.391 | train acc 0.9070 | test err  9.42% |  45.8 min
+A3 | epoch  82/100 | loss 0.378 | train acc 0.9086 | test err  9.12% |  46.3 min
+A3 | epoch  83/100 | loss 0.368 | train acc 0.9120 | test err  9.14% |  46.9 min
+A3 | epoch  84/100 | loss 0.360 | train acc 0.9144 | test err  9.41% |  47.4 min
+A3 | epoch  85/100 | loss 0.361 | train acc 0.9137 | test err  8.95% |  48.0 min
+A3 | epoch  86/100 | loss 0.358 | train acc 0.9143 | test err  8.86% |  48.5 min
+A3 | epoch  87/100 | loss 0.351 | train acc 0.9158 | test err  8.71% |  49.1 min
+A3 | epoch  88/100 | loss 0.339 | train acc 0.9197 | test err  8.57% |  49.7 min
+A3 | epoch  89/100 | loss 0.340 | train acc 0.9196 | test err  8.72% |  50.2 min
+A3 | epoch  90/100 | loss 0.335 | train acc 0.9216 | test err  8.81% |  50.8 min
+A3 | epoch  91/100 | loss 0.335 | train acc 0.9206 | test err  8.58% |  51.3 min
+A3 | epoch  92/100 | loss 0.331 | train acc 0.9230 | test err  8.68% |  51.9 min
+A3 | epoch  93/100 | loss 0.328 | train acc 0.9232 | test err  8.59% |  52.4 min
+A3 | epoch  94/100 | loss 0.321 | train acc 0.9250 | test err  8.59% |  53.0 min
+A3 | epoch  95/100 | loss 0.322 | train acc 0.9239 | test err  8.52% |  53.6 min
+A3 | epoch  96/100 | loss 0.324 | train acc 0.9239 | test err  8.63% |  54.1 min
+A3 | epoch  97/100 | loss 0.317 | train acc 0.9249 | test err  8.63% |  54.7 min
+A3 | epoch  98/100 | loss 0.322 | train acc 0.9248 | test err  8.53% |  55.3 min
+A3 | epoch  99/100 | loss 0.315 | train acc 0.9263 | test err  8.56% |  55.8 min
+A3 | epoch 100/100 | loss 0.322 | train acc 0.9252 | test err  8.68% |  56.4 min
+=== A3 done: test error 8.68% in 56.4 min ===
+
+Spearman rho, proxy E1 (1 ep) vs test after 100 ep (n = 3): 1.00
+Spearman rho, proxy E2 (3 ep) vs test after 100 ep (n = 3): 0.50
+Spearman rho, proxy E3 (10 ep) vs test after 100 ep (n = 3): 1.00
+Final ranking (best to worst): A1 < A2 < A3
+The ranking of the 3 architectures stops changing at epoch 60
+Strategy C: Spearman rho, proxy validation error vs test error after 100 epochs, 9 architectures from 3 runs = 0.95
+
+[runner] JOB FINISHED C seed 3 2026-10-07 12:49:40

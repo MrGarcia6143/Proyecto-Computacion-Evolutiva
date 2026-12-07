@@ -1,0 +1,22 @@
+[runner] 2026-11-03 18:47:51 QUEUE START pid 79648
+[runner] 2026-11-03 18:48:53 waiting for Grid Overture: 2 active processes, CPU 30%, quiet for 0 min, for example: C:\Program Files\nodejs\node.exe C:\Users\manue\OneDrive\Desktop\Grid Overture\test-cgmes\Grid Overture Studio\frontend\
+[runner] 2026-11-03 19:19:50 waiting for Grid Overture: 1 active processes, CPU 29%, quiet for 0 min, for example: C:\Program Files\nodejs\node.exe C:\Users\manue\OneDrive\Desktop\Grid Overture\test-cgmes\Grid Overture Studio\frontend\
+[runner] 2026-11-03 19:50:44 waiting for Grid Overture: 1 active processes, CPU 21%, quiet for 0 min, for example: C:\Program Files\nodejs\node.exe C:\Users\manue\OneDrive\Desktop\Grid Overture\test-cgmes\Grid Overture Studio\frontend\
+[runner] 2026-11-03 20:21:44 waiting for Grid Overture: 1 active processes, CPU 21%, quiet for 0 min, for example: C:\Users\manue\AppData\Local\Programs\Python\Python312\python.exe -m pytest -q --no-header
+[runner] 2026-11-03 20:52:22 waiting for Grid Overture: 1 active processes, CPU 20%, quiet for 0 min, for example: C:\Users\manue\AppData\Local\Programs\Python\Python312\python.exe -m pytest -q --no-header
+[runner] 2026-11-16 08:22:49 QUEUE START pid 38952
+[runner] 2026-11-16 08:23:49 waiting for Grid Overture: 0 active processes, CPU 10%, quiet for 1 min
+[runner] 2026-11-16 08:42:50 Grid Overture has been quiet for 20 min
+[runner] 2026-11-16 08:42:50 JOB START seed 1
+[runner] 2026-11-16 10:55:09 JOB FAILED seed 1 (0/3 without progress), details in queue_d_stderr.txt
+[runner] 2026-11-16 10:56:09 JOB START seed 1
+[runner] 2026-11-16 12:22:09 JOB FINISHED seed 1
+[runner] 2026-11-16 12:22:09 JOB START seed 2
+[runner] 2026-11-16 21:06:46 QUEUE START pid 59672
+[runner] 2026-11-16 21:06:46 JOB START seed 2
+[runner] 2026-11-16 21:51:48 JOB FINISHED seed 2
+[runner] 2026-11-16 21:51:48 JOB START seed 3
+[runner] 2026-11-17 02:13:52 JOB FINISHED seed 3
+[runner] 2026-11-17 02:13:52 JOB START main notebook refresh
+[runner] 2026-11-17 02:15:52 JOB FINISHED main notebook refresh
+[runner] 2026-11-17 02:15:52 QUEUE FINISHED

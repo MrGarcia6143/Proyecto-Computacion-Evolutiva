@@ -1,0 +1,25 @@
+% Threshold parameters of strategy D, from results_strategy_d/thresholds.json.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-nodecimaldot]{babel}
+\usepackage{charter}
+\usepackage{booktabs}
+\usepackage[labelfont=bf, labelsep=newline, justification=raggedright,
+            singlelinecheck=false]{caption}
+\begin{document}
+
+\begin{table}[t]
+\caption{Parámetros del umbral de la estrategia D, $e \le a + b\log_{10}(\mathrm{MAdds}) + m$, para cada punto de control. Los coeficientes se calcularon una sola vez y se usaron en todas las corridas.}
+\label{tab:threshold}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Punto de control & $a$ (intercepto) & $b$ (pendiente) & $m$ (margen) \\
+\midrule
+Época 1 & 64.97 & $-6.37$ & 2.56 \\
+Época 3 & 53.02 & $-7.65$ & 2.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

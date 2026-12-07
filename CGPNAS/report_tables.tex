@@ -1,0 +1,80 @@
+% Two booktabs tables for the report: the CGP-NASV2 search parameters and the
+% CIFAR-10 results of strategy B (NSGA-II and MOEA/D) and strategy C (best of 3 runs, mean +- std below).
+% Values come from results_strategy_{b,b_moead,c}/seed_*/final_summary.csv (sample std, ddof = 1).
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-tabla, es-nodecimaldot]{babel}  % "Tabla" instead of "Cuadro"
+\usepackage{charter}    % serif font close to Elsevier's look
+\usepackage{booktabs}   % \toprule, \midrule, \bottomrule, \cmidrule
+\usepackage{makecell}   % two-line cells: best value + (mean +- std)
+\usepackage{tabularx}   % X column that wraps long text
+\usepackage[labelfont=bf, labelsep=newline, justification=raggedright,
+            singlelinecheck=false]{caption}  % bold "Tabla N" on its own line
+
+\newcommand{\res}[2]{\makecell[tl]{#1 \\ (#2)}}  % best value over (mean +- std)
+
+\begin{document}
+
+% ---------------------------------------------------------------- parameters
+\begin{table}[t]
+\caption{Parámetros de CGP-NASV2 usados en la búsqueda.}
+\label{tab:params}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Parámetros & CGP-NASV2 \\
+\midrule
+Filas                   & 10 \\
+Columnas                & 4 \\
+Level-Back              & 1 \\
+Probabilidad de mutación & $P_m = 0.3$, índice de distribución de la mutación polinomial $\eta_m = 15$ \\
+Probabilidad de cruza   & $P_c = 0.9$, índice de distribución de la cruza binaria simulada $\eta_c = 20$ \\
+Población               & 12 \\
+Generaciones            & 10 \\
+Corridas independientes & 3 (semillas 1, 2 y 3) \\
+\midrule
+Algoritmo, estrategias B y C & NSGA-II: torneo binario, ordenamiento no dominado y distancia de crowding \\
+Algoritmo, B con MOEA/D  & MOEA/D: 12 vectores de peso (Das-Dennis), uno por individuo; vecindad de $T = 3$ subproblemas; padres de la vecindad con probabilidad $\delta = 0.9$; descomposición de Tchebycheff \\
+\midrule
+Evaluación, estrategia B & 10 épocas con 15\,000 imágenes (37.5\,\% del conjunto de búsqueda), igual con NSGA-II y con MOEA/D \\
+Evaluación, estrategia C & 1, 3 y 10 épocas con 40\,000 imágenes; llegan a cada etapa el 100, 50 y 25\,\% de la generación \\
+Entrenamiento final     & 100 épocas con las 50\,000 imágenes de entrenamiento \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------- results
+\begin{table}[t]
+\caption{Error de prueba tras 100 épocas, parámetros y MAdds expresados en millones ($1 \times 10^6$).
+Arriba, la mejor de 3 corridas; entre paréntesis, la media $\pm$ desviación estándar.
+En negrita, el menor error de cada arquitectura.}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & & \multicolumn{3}{l}{CIFAR-10} \\
+\cmidrule(l){3-5}
+Estrategia & Arquitectura & Error \% & Parámetros & MAdds \\
+\midrule
+Estrategia B & Boundary heavy & \res{5.13}{5.35 $\pm$ 0.28}         & \res{6.08}{6.11 $\pm$ 0.18} & \res{1249.33}{830.59 $\pm$ 383.72} \\
+\addlinespace
+             & Knee            & \res{\textbf{5.46}}{6.04 $\pm$ 0.50} & \res{1.47}{1.71 $\pm$ 0.21} & \res{170.82}{209.64 $\pm$ 36.81} \\
+\addlinespace
+             & Boundary light  & \res{8.00}{9.81 $\pm$ 2.64}         & \res{1.05}{0.55 $\pm$ 0.48} & \res{80.72}{56.84 $\pm$ 31.69} \\
+\midrule
+\makecell[tl]{Estrategia B \\ con MOEA/D} & Boundary heavy & \res{5.18}{5.46 $\pm$ 0.24} & \res{3.35}{3.67 $\pm$ 0.34} & \res{573.45}{532.36 $\pm$ 84.40} \\
+\addlinespace
+             & Knee            & \res{6.81}{7.30 $\pm$ 0.43}         & \res{1.58}{1.48 $\pm$ 0.30} & \res{150.06}{197.35 $\pm$ 57.10} \\
+\addlinespace
+             & Boundary light  & \res{\textbf{6.48}}{7.88 $\pm$ 1.46} & \res{0.63}{0.47 $\pm$ 0.14} & \res{80.46}{55.51 $\pm$ 21.62} \\
+\midrule
+Estrategia C & Boundary heavy & \res{\textbf{4.65}}{5.04 $\pm$ 0.47} & \res{2.44}{2.97 $\pm$ 1.84} & \res{467.55}{490.04 $\pm$ 260.59} \\
+\addlinespace
+             & Knee            & \res{6.40}{6.52 $\pm$ 0.17}         & \res{0.99}{1.22 $\pm$ 0.33} & \res{173.55}{146.00 $\pm$ 36.51} \\
+\addlinespace
+             & Boundary light  & \res{8.68}{9.86 $\pm$ 1.46}         & \res{0.29}{0.28 $\pm$ 0.09} & \res{48.79}{40.07 $\pm$ 7.66} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

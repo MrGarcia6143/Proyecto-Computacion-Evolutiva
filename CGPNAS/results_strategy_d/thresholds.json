@@ -1,0 +1,26 @@
+{
+  "rule": "a network continues if error <= intercept + slope * log10(MACs) + margin",
+  "percentile": 0.75,
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "intercept": 64.9720320053186,
+      "slope": -6.367034566122446,
+      "margin": 2.5642840296044795
+    },
+    {
+      "epoch": 3,
+      "intercept": 53.02213390094494,
+      "slope": -7.648202248416386,
+      "margin": 2.3174282115007614
+    }
+  ],
+  "pass_rate_epoch_1": 0.75,
+  "pass_rate_epoch_3_after_epoch_1": 0.8306824012314007,
+  "estimated_epochs_per_generation": 82.33299127757824,
+  "strategy_c_front_networks_it_would_stop": "3/26",
+  "n_epoch_1": 360,
+  "n_epoch_3": 201,
+  "pilot_weight": 8.571428571428571,
+  "created": "2026-11-15T18:27:52"
+}

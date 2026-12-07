@@ -1,0 +1,604 @@
+
+--- session 2026-11-15T13:01:53 ---
+Strategy C | seed 2 | NVIDIA GeForce RTX 5060 Laptop GPU | torch 2.11.0+cu128 | AMP True
+search train (40000, 3, 32, 32) | validation (10000, 3, 32, 32) | full train (50000, 3, 32, 32) | test (10000, 3, 32, 32)
+gen  1 | E1 =  1 ep | ind  0 | val err 54.70% |   426.7 MMACs |  3.61 M params |   16.3 s
+gen  1 | E1 =  1 ep | ind  1 | val err 43.36% |   224.7 MMACs |  1.56 M params |   12.3 s
+gen  1 | E1 =  1 ep | ind  2 | val err 47.63% |   450.5 MMACs |  2.44 M params |   15.4 s
+gen  1 | E1 =  1 ep | ind  3 | val err 49.45% |   307.7 MMACs |  2.09 M params |    9.5 s
+gen  1 | E1 =  1 ep | ind  4 | val err 48.52% |   267.5 MMACs |  2.04 M params |   16.7 s
+gen  1 | E1 =  1 ep | ind  5 | val err 51.36% |   307.6 MMACs |  4.21 M params |   16.3 s
+gen  1 | E1 =  1 ep | ind  6 | val err 49.73% |   737.1 MMACs |  4.56 M params |   20.2 s
+gen  1 | E1 =  1 ep | ind  7 | val err 45.62% |   508.3 MMACs |  4.63 M params |   14.1 s
+gen  1 | E1 =  1 ep | ind  8 | val err 49.47% |   345.1 MMACs |  1.70 M params |   10.5 s
+gen  1 | E1 =  1 ep | ind  9 | val err 50.78% |   333.9 MMACs |  4.17 M params |   11.2 s
+gen  1 | E1 =  1 ep | ind 10 | val err 54.16% |   250.3 MMACs |  1.19 M params |   10.3 s
+gen  1 | E1 =  1 ep | ind 11 | val err 47.76% |  1181.8 MMACs | 13.28 M params |   24.0 s
+gen  1 | E2 =  3 ep | ind  1 | val err 31.55% |   224.7 MMACs |  1.56 M params |   28.5 s
+gen  1 | E2 =  3 ep | ind  7 | val err 31.40% |   508.3 MMACs |  4.63 M params |   35.2 s
+gen  1 | E2 =  3 ep | ind 10 | val err 37.86% |   250.3 MMACs |  1.19 M params |   30.7 s
+gen  1 | E2 =  3 ep | ind  4 | val err 30.62% |   267.5 MMACs |  2.04 M params |   40.2 s
+gen  1 | E2 =  3 ep | ind  2 | val err 31.29% |   450.5 MMACs |  2.44 M params |   40.6 s
+gen  1 | E2 =  3 ep | ind  5 | val err 42.03% |   307.6 MMACs |  4.21 M params |   41.5 s
+gen  1 | E3 = 10 ep | ind  1 | val err 16.53% |   224.7 MMACs |  1.56 M params |   82.1 s
+gen  1 | E3 = 10 ep | ind  4 | val err 18.17% |   267.5 MMACs |  2.04 M params |  122.1 s
+gen  1 | E3 = 10 ep | ind 10 | val err 21.16% |   250.3 MMACs |  1.19 M params |  100.0 s
+=== generation 1 done in 8.6 min | best 10-ep val error so far 16.53% | session time 0.14 h ===
+gen  2 | E1 =  1 ep | ind  0 | val err 60.49% |   220.3 MMACs |  1.92 M params |    9.6 s
+gen  2 | E1 =  1 ep | ind  1 | val err 57.14% |   194.6 MMACs |  1.35 M params |    9.8 s
+gen  2 | E1 =  1 ep | ind  2 | val err 48.12% |   328.3 MMACs |  2.01 M params |    8.4 s
+gen  2 | E1 =  1 ep | ind  3 | val err 48.68% |   267.5 MMACs |  2.04 M params |   12.9 s
+gen  2 | E1 =  1 ep | ind  4 | val err 59.45% |   103.6 MMACs |  0.69 M params |    6.4 s
+gen  2 | E1 =  1 ep | ind  5 | val err 57.51% |  1122.1 MMACs |  5.38 M params |   20.7 s
+gen  2 | E1 =  1 ep | ind  6 | val err 42.79% |   130.5 MMACs |  0.67 M params |    6.2 s
+gen  2 | E1 =  1 ep | ind  7 | val err 52.46% |   153.1 MMACs |  1.91 M params |   13.8 s
+gen  2 | E1 =  1 ep | ind  8 | val err 48.59% |   637.2 MMACs |  6.02 M params |   15.2 s
+gen  2 | E1 =  1 ep | ind  9 | val err 55.53% |   104.1 MMACs |  1.12 M params |    6.0 s
+gen  2 | E1 =  1 ep | ind 10 | val err 44.29% |   376.2 MMACs |  4.93 M params |   15.8 s
+gen  2 | E1 =  1 ep | ind 11 | val err 48.41% |   571.3 MMACs |  6.30 M params |   14.4 s
+gen  2 | E2 =  3 ep | ind  4 | val err 45.17% |   103.6 MMACs |  0.69 M params |   18.9 s
+gen  2 | E2 =  3 ep | ind  6 | val err 31.79% |   130.5 MMACs |  0.67 M params |   18.8 s
+gen  2 | E2 =  3 ep | ind  9 | val err 41.49% |   104.1 MMACs |  1.12 M params |   17.5 s
+gen  2 | E2 =  3 ep | ind  7 | val err 33.51% |   153.1 MMACs |  1.91 M params |   31.9 s
+gen  2 | E2 =  3 ep | ind 10 | val err 30.54% |   376.2 MMACs |  4.93 M params |   42.1 s
+gen  2 | E2 =  3 ep | ind  3 | val err 34.37% |   267.5 MMACs |  2.04 M params |   36.9 s
+gen  2 | E3 = 10 ep | ind  4 | val err 21.78% |   103.6 MMACs |  0.69 M params |   61.7 s
+gen  2 | E3 = 10 ep | ind 10 | val err 18.77% |   376.2 MMACs |  4.93 M params |  130.3 s
+gen  2 | E3 = 10 ep | ind  6 | val err 16.81% |   130.5 MMACs |  0.67 M params |   60.3 s
+=== generation 2 done in 7.0 min | best 10-ep val error so far 16.53% | session time 0.26 h ===
+gen  3 | E1 =  1 ep | ind  0 | val err 43.26% |   461.0 MMACs |  3.36 M params |   11.4 s
+gen  3 | E1 =  1 ep | ind  1 | val err 47.05% |   130.5 MMACs |  0.67 M params |    6.2 s
+gen  3 | E1 =  1 ep | ind  2 | val err 51.43% |   487.4 MMACs |  5.27 M params |   14.0 s
+gen  3 | E1 =  1 ep | ind  3 | val err 48.41% |   108.1 MMACs |  1.08 M params |    7.7 s
+gen  3 | E1 =  1 ep | ind  4 | val err 57.13% |   323.2 MMACs |  0.77 M params |   14.4 s
+gen  3 | E1 =  1 ep | ind  5 | val err 47.65% |   663.5 MMACs |  1.26 M params |   16.0 s
+gen  3 | E1 =  1 ep | ind  6 | val err 51.51% |   130.5 MMACs |  0.67 M params |    6.6 s
+gen  3 | E1 =  1 ep | ind  7 | val err 43.22% |   218.4 MMACs |  1.45 M params |   13.6 s
+gen  3 | E1 =  1 ep | ind  8 | val err 47.10% |   125.0 MMACs |  0.96 M params |    6.2 s
+gen  3 | E1 =  1 ep | ind  9 | val err 47.14% |   130.5 MMACs |  0.67 M params |    6.1 s
+gen  3 | E1 =  1 ep | ind 10 | val err 47.88% |   750.6 MMACs |  5.45 M params |   15.4 s
+gen  3 | E1 =  1 ep | ind 11 | val err 58.80% |    44.2 MMACs |  0.62 M params |    4.7 s
+gen  3 | E2 =  3 ep | ind  7 | val err 31.73% |   218.4 MMACs |  1.45 M params |   39.6 s
+gen  3 | E2 =  3 ep | ind 11 | val err 38.40% |    44.2 MMACs |  0.62 M params |   14.5 s
+gen  3 | E2 =  3 ep | ind  3 | val err 30.77% |   108.1 MMACs |  1.08 M params |   22.1 s
+gen  3 | E2 =  3 ep | ind  1 | val err 29.74% |   130.5 MMACs |  0.67 M params |   18.1 s
+gen  3 | E2 =  3 ep | ind  8 | val err 33.56% |   125.0 MMACs |  0.96 M params |   18.9 s
+gen  3 | E2 =  3 ep | ind  0 | val err 32.40% |   461.0 MMACs |  3.36 M params |   33.6 s
+gen  3 | E3 = 10 ep | ind 11 | val err 24.81% |    44.2 MMACs |  0.62 M params |   47.0 s
+gen  3 | E3 = 10 ep | ind  1 | val err 16.36% |   130.5 MMACs |  0.67 M params |   59.5 s
+gen  3 | E3 = 10 ep | ind  3 | val err 17.47% |   108.1 MMACs |  1.08 M params |   71.9 s
+=== generation 3 done in 5.8 min | best 10-ep val error so far 16.36% | session time 0.36 h ===
+gen  4 | E1 =  1 ep | ind  0 | val err 47.77% |   229.4 MMACs |  2.27 M params |    8.4 s
+gen  4 | E1 =  1 ep | ind  1 | val err 52.61% |   178.3 MMACs |  1.33 M params |   10.3 s
+gen  4 | E1 =  1 ep | ind  2 | val err 54.41% |   142.1 MMACs |  1.27 M params |    7.8 s
+gen  4 | E1 =  1 ep | ind  3 | val err 49.43% |   130.5 MMACs |  0.67 M params |    6.1 s
+gen  4 | E1 =  1 ep | ind  4 | val err 53.41% |    72.6 MMACs |  0.59 M params |    5.6 s
+gen  4 | E1 =  1 ep | ind  5 | val err 48.42% |   163.0 MMACs |  1.83 M params |    6.7 s
+gen  4 | E1 =  1 ep | ind  6 | val err 47.91% |   186.2 MMACs |  0.80 M params |    8.2 s
+gen  4 | E1 =  1 ep | ind  7 | val err 53.66% |   283.6 MMACs |  1.59 M params |    8.9 s
+gen  4 | E1 =  1 ep | ind  8 | val err 54.99% |   220.2 MMACs |  2.27 M params |   10.8 s
+gen  4 | E1 =  1 ep | ind  9 | val err 55.77% |   141.9 MMACs |  1.21 M params |    7.5 s
+gen  4 | E1 =  1 ep | ind 10 | val err 56.98% |   108.1 MMACs |  1.08 M params |    7.4 s
+gen  4 | E1 =  1 ep | ind 11 | val err 52.54% |   136.8 MMACs |  1.26 M params |   10.1 s
+gen  4 | E2 =  3 ep | ind  0 | val err 32.24% |   229.4 MMACs |  2.27 M params |   24.9 s
+gen  4 | E2 =  3 ep | ind  4 | val err 34.71% |    72.6 MMACs |  0.59 M params |   16.6 s
+gen  4 | E2 =  3 ep | ind  3 | val err 29.93% |   130.5 MMACs |  0.67 M params |   18.5 s
+gen  4 | E2 =  3 ep | ind  5 | val err 32.66% |   163.0 MMACs |  1.83 M params |   19.9 s
+gen  4 | E2 =  3 ep | ind  6 | val err 35.47% |   186.2 MMACs |  0.80 M params |   23.5 s
+gen  4 | E2 =  3 ep | ind 11 | val err 35.52% |   136.8 MMACs |  1.26 M params |   28.9 s
+gen  4 | E3 = 10 ep | ind  4 | val err 18.96% |    72.6 MMACs |  0.59 M params |   55.8 s
+gen  4 | E3 = 10 ep | ind  3 | val err 17.07% |   130.5 MMACs |  0.67 M params |   59.6 s
+gen  4 | E3 = 10 ep | ind  0 | val err 17.71% |   229.4 MMACs |  2.27 M params |   81.0 s
+=== generation 4 done in 5.4 min | best 10-ep val error so far 16.36% | session time 0.45 h ===
+gen  5 | E1 =  1 ep | ind  0 | val err 51.25% |   202.2 MMACs |  0.95 M params |   11.0 s
+gen  5 | E1 =  1 ep | ind  1 | val err 45.76% |   270.2 MMACs |  2.49 M params |   10.4 s
+gen  5 | E1 =  1 ep | ind  2 | val err 47.38% |   108.1 MMACs |  1.08 M params |    7.5 s
+gen  5 | E1 =  1 ep | ind  3 | val err 48.43% |   117.4 MMACs |  0.65 M params |    9.9 s
+gen  5 | E1 =  1 ep | ind  4 | val err 51.86% |    91.8 MMACs |  0.82 M params |    5.6 s
+gen  5 | E1 =  1 ep | ind  5 | val err 51.95% |   122.8 MMACs |  0.72 M params |    5.6 s
+gen  5 | E1 =  1 ep | ind  6 | val err 49.03% |   547.6 MMACs |  9.05 M params |   10.3 s
+gen  5 | E1 =  1 ep | ind  7 | val err 49.87% |   116.4 MMACs |  0.92 M params |    5.8 s
+gen  5 | E1 =  1 ep | ind  8 | val err 52.14% |   108.1 MMACs |  1.08 M params |    7.5 s
+gen  5 | E1 =  1 ep | ind  9 | val err 52.06% |   659.0 MMACs |  3.52 M params |   13.4 s
+gen  5 | E1 =  1 ep | ind 10 | val err 43.84% |   143.8 MMACs |  1.95 M params |    7.3 s
+gen  5 | E1 =  1 ep | ind 11 | val err 43.96% |   241.3 MMACs |  1.23 M params |    9.6 s
+gen  5 | E2 =  3 ep | ind  4 | val err 38.19% |    91.8 MMACs |  0.82 M params |   16.6 s
+gen  5 | E2 =  3 ep | ind 10 | val err 31.92% |   143.8 MMACs |  1.95 M params |   21.2 s
+gen  5 | E2 =  3 ep | ind  2 | val err 31.88% |   108.1 MMACs |  1.08 M params |   22.6 s
+gen  5 | E2 =  3 ep | ind  8 | val err 31.62% |   108.1 MMACs |  1.08 M params |   21.9 s
+gen  5 | E2 =  3 ep | ind 11 | val err 29.81% |   241.3 MMACs |  1.23 M params |   27.0 s
+gen  5 | E2 =  3 ep | ind  3 | val err 33.51% |   117.4 MMACs |  0.65 M params |   29.7 s
+gen  5 | E3 = 10 ep | ind  4 | val err 20.92% |    91.8 MMACs |  0.82 M params |   54.8 s
+gen  5 | E3 = 10 ep | ind 11 | val err 15.43% |   241.3 MMACs |  1.23 M params |   87.2 s
+gen  5 | E3 = 10 ep | ind  8 | val err 18.30% |   108.1 MMACs |  1.08 M params |   72.1 s
+=== generation 5 done in 5.8 min | best 10-ep val error so far 15.43% | session time 0.54 h ===
+gen  6 | E1 =  1 ep | ind  0 | val err 50.91% |    76.3 MMACs |  0.81 M params |    5.6 s
+gen  6 | E1 =  1 ep | ind  1 | val err 49.13% |   230.2 MMACs |  1.51 M params |    7.4 s
+gen  6 | E1 =  1 ep | ind  2 | val err 58.33% |    97.9 MMACs |  2.04 M params |    5.8 s
+gen  6 | E1 =  1 ep | ind  3 | val err 47.08% |   241.3 MMACs |  1.23 M params |    9.1 s
+gen  6 | E1 =  1 ep | ind  4 | val err 46.52% |   283.7 MMACs |  3.00 M params |   17.9 s
+gen  6 | E1 =  1 ep | ind  5 | val err 45.75% |   389.6 MMACs |  2.25 M params |   12.5 s
+gen  6 | E1 =  1 ep | ind  6 | val err 45.33% |   653.4 MMACs |  2.71 M params |   16.3 s
+gen  6 | E1 =  1 ep | ind  7 | val err 52.36% |   133.4 MMACs |  0.79 M params |    7.0 s
+gen  6 | E1 =  1 ep | ind  8 | val err 51.66% |   102.6 MMACs |  1.61 M params |   10.2 s
+gen  6 | E1 =  1 ep | ind  9 | val err 45.61% |   189.3 MMACs |  0.90 M params |    6.8 s
+gen  6 | E1 =  1 ep | ind 10 | val err 52.62% |   297.7 MMACs |  4.35 M params |    7.1 s
+gen  6 | E1 =  1 ep | ind 11 | val err 48.76% |   187.1 MMACs |  0.76 M params |    8.1 s
+gen  6 | E2 =  3 ep | ind  0 | val err 37.06% |    76.3 MMACs |  0.81 M params |   16.8 s
+gen  6 | E2 =  3 ep | ind  6 | val err 46.60% |   653.4 MMACs |  2.71 M params |   43.8 s
+gen  6 | E2 =  3 ep | ind  9 | val err 29.71% |   189.3 MMACs |  0.90 M params |   20.7 s
+gen  6 | E2 =  3 ep | ind 11 | val err 30.92% |   187.1 MMACs |  0.76 M params |   20.8 s
+gen  6 | E2 =  3 ep | ind  2 | val err 38.57% |    97.9 MMACs |  2.04 M params |   16.8 s
+gen  6 | E2 =  3 ep | ind  5 | val err 33.39% |   389.6 MMACs |  2.25 M params |   37.3 s
+gen  6 | E3 = 10 ep | ind  0 | val err 19.16% |    76.3 MMACs |  0.81 M params |   52.7 s
+gen  6 | E3 = 10 ep | ind  9 | val err 15.84% |   189.3 MMACs |  0.90 M params |   66.5 s
+gen  6 | E3 = 10 ep | ind 11 | val err 18.25% |   187.1 MMACs |  0.76 M params |   64.4 s
+=== generation 6 done in 5.7 min | best 10-ep val error so far 15.43% | session time 0.64 h ===
+gen  7 | E1 =  1 ep | ind  0 | val err 41.15% |   162.7 MMACs |  0.75 M params |   10.2 s
+gen  7 | E1 =  1 ep | ind  1 | val err 55.56% |    70.1 MMACs |  0.71 M params |    5.2 s
+gen  7 | E1 =  1 ep | ind  2 | val err 50.59% |   275.4 MMACs |  0.68 M params |   10.8 s
+gen  7 | E1 =  1 ep | ind  3 | val err 44.86% |    76.3 MMACs |  0.81 M params |    5.6 s
+gen  7 | E1 =  1 ep | ind  4 | val err 43.92% |   189.3 MMACs |  0.90 M params |    6.9 s
+gen  7 | E1 =  1 ep | ind  5 | val err 54.89% |   108.1 MMACs |  1.08 M params |    7.5 s
+gen  7 | E1 =  1 ep | ind  6 | val err 42.26% |   324.0 MMACs |  4.38 M params |    9.8 s
+gen  7 | E1 =  1 ep | ind  7 | val err 55.14% |   143.8 MMACs |  1.95 M params |    7.1 s
+gen  7 | E1 =  1 ep | ind  8 | val err 53.40% |   129.7 MMACs |  0.78 M params |    7.6 s
+gen  7 | E1 =  1 ep | ind  9 | val err 50.79% |    87.6 MMACs |  1.04 M params |    7.0 s
+gen  7 | E1 =  1 ep | ind 10 | val err 44.42% |   130.5 MMACs |  0.67 M params |    6.1 s
+gen  7 | E1 =  1 ep | ind 11 | val err 47.60% |   172.5 MMACs |  0.93 M params |    9.7 s
+gen  7 | E2 =  3 ep | ind  0 | val err 32.14% |   162.7 MMACs |  0.75 M params |   30.5 s
+gen  7 | E2 =  3 ep | ind  1 | val err 49.63% |    70.1 MMACs |  0.71 M params |   15.2 s
+gen  7 | E2 =  3 ep | ind  3 | val err 33.18% |    76.3 MMACs |  0.81 M params |   16.3 s
+gen  7 | E2 =  3 ep | ind 10 | val err 35.56% |   130.5 MMACs |  0.67 M params |   18.2 s
+gen  7 | E2 =  3 ep | ind  6 | val err 39.29% |   324.0 MMACs |  4.38 M params |   26.1 s
+gen  7 | E2 =  3 ep | ind  9 | val err 35.33% |    87.6 MMACs |  1.04 M params |   20.6 s
+gen  7 | E3 = 10 ep | ind  0 | val err 15.95% |   162.7 MMACs |  0.75 M params |   98.5 s
+gen  7 | E3 = 10 ep | ind  1 | val err 28.21% |    70.1 MMACs |  0.71 M params |   50.4 s
+gen  7 | E3 = 10 ep | ind  3 | val err 19.28% |    76.3 MMACs |  0.81 M params |   51.3 s
+=== generation 7 done in 5.3 min | best 10-ep val error so far 15.43% | session time 0.73 h ===
+gen  8 | E1 =  1 ep | ind  0 | val err 51.78% |   133.9 MMACs |  1.90 M params |   12.0 s
+gen  8 | E1 =  1 ep | ind  1 | val err 46.66% |   315.4 MMACs |  3.32 M params |    8.5 s
+gen  8 | E1 =  1 ep | ind  2 | val err 42.92% |   358.4 MMACs |  1.73 M params |   20.2 s
+gen  8 | E1 =  1 ep | ind  3 | val err 48.09% |   241.3 MMACs |  1.23 M params |    9.3 s
+gen  8 | E1 =  1 ep | ind  4 | val err 46.81% |    86.8 MMACs |  0.97 M params |    5.8 s
+gen  8 | E1 =  1 ep | ind  5 | val err 52.33% |   133.4 MMACs |  1.62 M params |    9.4 s
+gen  8 | E1 =  1 ep | ind  6 | val err 55.08% |    43.6 MMACs |  0.37 M params |    4.1 s
+gen  8 | E1 =  1 ep | ind  7 | val err 49.93% |   590.6 MMACs |  6.81 M params |   14.6 s
+gen  8 | E1 =  1 ep | ind  8 | val err 60.12% |   130.5 MMACs |  0.67 M params |    6.4 s
+gen  8 | E1 =  1 ep | ind  9 | val err 50.20% |   390.0 MMACs |  4.12 M params |   14.4 s
+gen  8 | E1 =  1 ep | ind 10 | val err 45.62% |    80.5 MMACs |  0.89 M params |    5.2 s
+gen  8 | E1 =  1 ep | ind 11 | val err 51.28% |   396.0 MMACs |  2.65 M params |   14.2 s
+gen  8 | E2 =  3 ep | ind  2 | val err 28.43% |   358.4 MMACs |  1.73 M params |   58.4 s
+gen  8 | E2 =  3 ep | ind  6 | val err 36.52% |    43.6 MMACs |  0.37 M params |   12.8 s
+gen  8 | E2 =  3 ep | ind 10 | val err 31.74% |    80.5 MMACs |  0.89 M params |   16.0 s
+gen  8 | E2 =  3 ep | ind  1 | val err 28.30% |   315.4 MMACs |  3.32 M params |   25.1 s
+gen  8 | E2 =  3 ep | ind  4 | val err 35.61% |    86.8 MMACs |  0.97 M params |   17.2 s
+gen  8 | E2 =  3 ep | ind  3 | val err 30.92% |   241.3 MMACs |  1.23 M params |   26.8 s
+gen  8 | E3 = 10 ep | ind  6 | val err 22.67% |    43.6 MMACs |  0.37 M params |   39.8 s
+gen  8 | E3 = 10 ep | ind  1 | val err 16.23% |   315.4 MMACs |  3.32 M params |   82.1 s
+gen  8 | E3 = 10 ep | ind 10 | val err 17.89% |    80.5 MMACs |  0.89 M params |   52.2 s
+=== generation 8 done in 5.9 min | best 10-ep val error so far 15.43% | session time 0.83 h ===
+gen  9 | E1 =  1 ep | ind  0 | val err 53.39% |   512.8 MMACs |  4.18 M params |   12.5 s
+gen  9 | E1 =  1 ep | ind  1 | val err 54.13% |   218.7 MMACs |  0.81 M params |   12.2 s
+gen  9 | E1 =  1 ep | ind  2 | val err 48.03% |    78.4 MMACs |  0.84 M params |    5.4 s
+gen  9 | E1 =  1 ep | ind  3 | val err 59.10% |   299.8 MMACs |  0.85 M params |   10.3 s
+gen  9 | E1 =  1 ep | ind  4 | val err 44.15% |   241.3 MMACs |  1.23 M params |    9.0 s
+gen  9 | E1 =  1 ep | ind  5 | val err 52.71% |   331.5 MMACs |  5.40 M params |   11.8 s
+gen  9 | E1 =  1 ep | ind  6 | val err 42.83% |   273.5 MMACs |  1.31 M params |   13.4 s
+gen  9 | E1 =  1 ep | ind  7 | val err 49.22% |   104.9 MMACs |  1.00 M params |    6.9 s
+gen  9 | E1 =  1 ep | ind  8 | val err 61.64% |    70.1 MMACs |  0.71 M params |    5.2 s
+gen  9 | E1 =  1 ep | ind  9 | val err 47.40% |   273.5 MMACs |  1.31 M params |   13.3 s
+gen  9 | E1 =  1 ep | ind 10 | val err 42.96% |   241.3 MMACs |  1.23 M params |    9.7 s
+gen  9 | E1 =  1 ep | ind 11 | val err 51.22% |   110.3 MMACs |  1.09 M params |    6.1 s
+gen  9 | E2 =  3 ep | ind  6 | val err 26.91% |   273.5 MMACs |  1.31 M params |   38.8 s
+gen  9 | E2 =  3 ep | ind  8 | val err 47.73% |    70.1 MMACs |  0.71 M params |   15.6 s
+gen  9 | E2 =  3 ep | ind  2 | val err 32.82% |    78.4 MMACs |  0.84 M params |   16.5 s
+gen  9 | E2 =  3 ep | ind 10 | val err 34.72% |   241.3 MMACs |  1.23 M params |   27.1 s
+gen  9 | E2 =  3 ep | ind  7 | val err 38.93% |   104.9 MMACs |  1.00 M params |   20.7 s
+gen  9 | E2 =  3 ep | ind  4 | val err 31.06% |   241.3 MMACs |  1.23 M params |   26.7 s
+gen  9 | E3 = 10 ep | ind  6 | val err 15.25% |   273.5 MMACs |  1.31 M params |  126.0 s
+gen  9 | E3 = 10 ep | ind  8 | val err 28.58% |    70.1 MMACs |  0.71 M params |   51.6 s
+gen  9 | E3 = 10 ep | ind  2 | val err 18.89% |    78.4 MMACs |  0.84 M params |   52.7 s
+=== generation 9 done in 6.2 min | best 10-ep val error so far 15.25% | session time 0.93 h ===
+gen 10 | E1 =  1 ep | ind  0 | val err 44.42% |   446.7 MMACs |  3.88 M params |   12.9 s
+gen 10 | E1 =  1 ep | ind  1 | val err 52.03% |   116.0 MMACs |  1.00 M params |    7.3 s
+gen 10 | E1 =  1 ep | ind  2 | val err 46.73% |   140.6 MMACs |  1.88 M params |   10.4 s
+gen 10 | E1 =  1 ep | ind  3 | val err 47.80% |   241.3 MMACs |  1.23 M params |    9.0 s
+gen 10 | E1 =  1 ep | ind  4 | val err 46.57% |   108.1 MMACs |  1.08 M params |    7.4 s
+gen 10 | E1 =  1 ep | ind  5 | val err 46.52% |    81.6 MMACs |  0.89 M params |    5.7 s
+gen 10 | E1 =  1 ep | ind  6 | val err 54.92% |   302.3 MMACs |  4.22 M params |    7.0 s
+gen 10 | E1 =  1 ep | ind  7 | val err 48.67% |    50.9 MMACs |  0.68 M params |    5.1 s
+gen 10 | E1 =  1 ep | ind  8 | val err 55.20% |   162.7 MMACs |  0.75 M params |   10.3 s
+gen 10 | E1 =  1 ep | ind  9 | val err 48.41% |   162.7 MMACs |  0.75 M params |   10.2 s
+gen 10 | E1 =  1 ep | ind 10 | val err 49.94% |   126.8 MMACs |  1.24 M params |    7.0 s
+gen 10 | E1 =  1 ep | ind 11 | val err 56.99% |    70.1 MMACs |  0.71 M params |    4.9 s
+gen 10 | E2 =  3 ep | ind  0 | val err 32.27% |   446.7 MMACs |  3.88 M params |   38.7 s
+gen 10 | E2 =  3 ep | ind  7 | val err 34.60% |    50.9 MMACs |  0.68 M params |   14.1 s
+gen 10 | E2 =  3 ep | ind  5 | val err 31.87% |    81.6 MMACs |  0.89 M params |   16.3 s
+gen 10 | E2 =  3 ep | ind  4 | val err 29.72% |   108.1 MMACs |  1.08 M params |   22.0 s
+gen 10 | E2 =  3 ep | ind 11 | val err 45.60% |    70.1 MMACs |  0.71 M params |   15.1 s
+gen 10 | E2 =  3 ep | ind  1 | val err 40.56% |   116.0 MMACs |  1.00 M params |   21.2 s
+gen 10 | E3 = 10 ep | ind  7 | val err 18.89% |    50.9 MMACs |  0.68 M params |   47.8 s
+gen 10 | E3 = 10 ep | ind  4 | val err 16.92% |   108.1 MMACs |  1.08 M params |   72.3 s
+gen 10 | E3 = 10 ep | ind  5 | val err 18.59% |    81.6 MMACs |  0.89 M params |   54.0 s
+=== generation 10 done in 5.1 min | best 10-ep val error so far 15.25% | session time 1.01 h ===
+Search finished: 10 generations, 120 architectures evaluated
+Evaluated: 120 (0 failed) | reached each stage: E1=120, E2=60, E3=30
+Epochs per generation: 45.0 (design: 45; no stopping: 120)
+GPU time Strategy C: 1.00 h | uniform 10-epoch estimate: 3.19 h | 3.2x cheaper
+Training images processed in the search: 18.0 M
+E1 (1 ep) vs E3 (10 ep), n = 30: Spearman rho = 0.797, Kendall tau = 0.635
+E2 (3 ep) vs E3 (10 ep), n = 30: Spearman rho = 0.881, Kendall tau = 0.727
+
+A1 (boundary heavy):
+    ['input', 0, 0, 0, 0]
+    ['Concat', 0, 0, 3, 64]
+    ['FusedMBconv', 1, 0, 5, 32]
+    ['MBconv', 2, 2, 3, 64]
+    ['Indentity', 3, 2, 5, 32]
+    ['Max_Pool', 4, 4, 5, 64]
+    ['MBconv', 5, 5, 3, 128]
+    ['MBconv', 6, 5, 3, 128]
+    ['C1x7x7x1', 7, 7, 5, 64]
+    ['ConvBlock', 8, 7, 5, 128]
+    ['Max_Pool', 9, 8, 3, 128]
+    ['Indentity', 10, 10, 5, 256]
+    ['Indentity', 10, 10, 5, 256]
+    ['Concat', 11, 12, 5, 128]
+    ['DiConv', 13, 12, 3, 128]
+    ['Bottleneck', 14, 13, 3, 128]
+    ['G_Avg_pool', 15, 15, 3, 128]
+    ['full', 16, 0, 0, 0]
+
+A2 (knee):
+    ['input', 0, 0, 0, 0]
+    ['Indentity', 0, 0, 5, 32]
+    ['ConvBlock', 1, 1, 3, 64]
+    ['SepConv', 2, 1, 3, 32]
+    ['Max_Pool', 3, 2, 3, 64]
+    ['Sum', 4, 4, 5, 64]
+    ['Bottleneck', 5, 4, 5, 64]
+    ['MBconv', 6, 6, 3, 128]
+    ['Indentity', 7, 6, 3, 64]
+    ['Indentity', 8, 8, 5, 128]
+    ['Max_Pool', 9, 8, 5, 64]
+    ['C1x7x7x1', 10, 10, 5, 256]
+    ['ConvBlock', 10, 10, 3, 128]
+    ['SepConv', 11, 11, 3, 128]
+    ['Sum', 13, 12, 5, 256]
+    ['Bottleneck', 11, 10, 5, 256]
+    ['Sum', 14, 15, 3, 128]
+    ['Bottleneck', 16, 16, 3, 128]
+    ['G_Avg_pool', 17, 17, 3, 128]
+    ['full', 18, 0, 0, 0]
+
+A3 (boundary light):
+    ['input', 0, 0, 0, 0]
+    ['Bottleneck', 0, 0, 5, 32]
+    ['ConvBlock', 1, 1, 3, 64]
+    ['SepConv', 2, 1, 3, 32]
+    ['Max_Pool', 3, 2, 3, 64]
+    ['Sum', 4, 4, 5, 64]
+    ['DiConv', 5, 4, 3, 64]
+    ['Indentity', 6, 6, 5, 128]
+    ['SepConv', 7, 6, 3, 64]
+    ['Max_Pool', 8, 7, 5, 64]
+    ['Sum', 9, 9, 5, 128]
+    ['C1x7x7x1', 10, 10, 5, 128]
+    ['MBconv', 11, 11, 5, 128]
+    ['SepConv', 12, 12, 5, 128]
+    ['G_Avg_pool', 13, 13, 3, 128]
+    ['full', 14, 0, 0, 0]
+A1 | epoch   1/100 | loss 2.107 | train acc 0.4472 | test err 43.64% |   0.3 min
+A1 | epoch   2/100 | loss 1.536 | train acc 0.6056 | test err 34.16% |   0.6 min
+A1 | epoch   3/100 | loss 1.292 | train acc 0.6718 | test err 28.32% |   0.9 min
+A1 | epoch   4/100 | loss 1.141 | train acc 0.7114 | test err 23.99% |   1.2 min
+A1 | epoch   5/100 | loss 1.041 | train acc 0.7419 | test err 21.93% |   1.5 min
+A1 | epoch   6/100 | loss 0.962 | train acc 0.7601 | test err 20.19% |   1.7 min
+A1 | epoch   7/100 | loss 0.912 | train acc 0.7762 | test err 18.65% |   2.0 min
+A1 | epoch   8/100 | loss 0.854 | train acc 0.7887 | test err 19.73% |   2.3 min
+A1 | epoch   9/100 | loss 0.823 | train acc 0.7971 | test err 18.84% |   2.6 min
+A1 | epoch  10/100 | loss 0.787 | train acc 0.8049 | test err 18.99% |   2.9 min
+A1 | epoch  11/100 | loss 0.756 | train acc 0.8138 | test err 16.01% |   3.1 min
+A1 | epoch  12/100 | loss 0.734 | train acc 0.8177 | test err 14.92% |   3.4 min
+A1 | epoch  13/100 | loss 0.713 | train acc 0.8241 | test err 14.24% |   3.7 min
+A1 | epoch  14/100 | loss 0.690 | train acc 0.8301 | test err 17.16% |   4.0 min
+A1 | epoch  15/100 | loss 0.667 | train acc 0.8357 | test err 16.52% |   4.3 min
+A1 | epoch  16/100 | loss 0.657 | train acc 0.8374 | test err 14.64% |   4.6 min
+A1 | epoch  17/100 | loss 0.638 | train acc 0.8413 | test err 14.12% |   4.8 min
+A1 | epoch  18/100 | loss 0.608 | train acc 0.8485 | test err 15.11% |   5.1 min
+A1 | epoch  19/100 | loss 0.603 | train acc 0.8510 | test err 13.93% |   5.4 min
+A1 | epoch  20/100 | loss 0.598 | train acc 0.8524 | test err 13.41% |   5.7 min
+A1 | epoch  21/100 | loss 0.591 | train acc 0.8543 | test err 11.64% |   6.0 min
+A1 | epoch  22/100 | loss 0.565 | train acc 0.8612 | test err 13.64% |   6.2 min
+A1 | epoch  23/100 | loss 0.557 | train acc 0.8611 | test err 12.54% |   6.5 min
+A1 | epoch  24/100 | loss 0.540 | train acc 0.8668 | test err 11.63% |   6.8 min
+A1 | epoch  25/100 | loss 0.543 | train acc 0.8652 | test err 11.47% |   7.1 min
+A1 | epoch  26/100 | loss 0.530 | train acc 0.8688 | test err 12.23% |   7.4 min
+A1 | epoch  27/100 | loss 0.517 | train acc 0.8716 | test err 11.73% |   7.6 min
+A1 | epoch  28/100 | loss 0.514 | train acc 0.8724 | test err 13.38% |   7.9 min
+A1 | epoch  29/100 | loss 0.500 | train acc 0.8789 | test err 11.24% |   8.2 min
+A1 | epoch  30/100 | loss 0.496 | train acc 0.8784 | test err 10.83% |   8.5 min
+A1 | epoch  31/100 | loss 0.481 | train acc 0.8812 | test err 12.05% |   8.8 min
+A1 | epoch  32/100 | loss 0.476 | train acc 0.8828 | test err 11.33% |   9.1 min
+A1 | epoch  33/100 | loss 0.464 | train acc 0.8855 | test err 11.27% |   9.3 min
+A1 | epoch  34/100 | loss 0.464 | train acc 0.8860 | test err 12.16% |   9.6 min
+A1 | epoch  35/100 | loss 0.452 | train acc 0.8888 | test err 11.18% |   9.9 min
+A1 | epoch  36/100 | loss 0.443 | train acc 0.8921 | test err 11.08% |  10.2 min
+A1 | epoch  37/100 | loss 0.440 | train acc 0.8911 | test err  9.66% |  10.5 min
+A1 | epoch  38/100 | loss 0.427 | train acc 0.8936 | test err 10.25% |  10.7 min
+A1 | epoch  39/100 | loss 0.425 | train acc 0.8955 | test err  9.12% |  11.0 min
+A1 | epoch  40/100 | loss 0.420 | train acc 0.8966 | test err 11.76% |  11.3 min
+A1 | epoch  41/100 | loss 0.408 | train acc 0.9005 | test err  9.94% |  11.6 min
+A1 | epoch  42/100 | loss 0.406 | train acc 0.9007 | test err  9.27% |  11.9 min
+A1 | epoch  43/100 | loss 0.399 | train acc 0.9015 | test err  9.30% |  12.1 min
+A1 | epoch  44/100 | loss 0.385 | train acc 0.9071 | test err  9.04% |  12.4 min
+A1 | epoch  45/100 | loss 0.391 | train acc 0.9042 | test err  9.58% |  12.7 min
+A1 | epoch  46/100 | loss 0.373 | train acc 0.9091 | test err  9.47% |  13.0 min
+A1 | epoch  47/100 | loss 0.375 | train acc 0.9082 | test err  9.13% |  13.3 min
+A1 | epoch  48/100 | loss 0.363 | train acc 0.9109 | test err  9.35% |  13.5 min
+A1 | epoch  49/100 | loss 0.360 | train acc 0.9118 | test err  8.74% |  13.8 min
+A1 | epoch  50/100 | loss 0.351 | train acc 0.9141 | test err  8.57% |  14.1 min
+A1 | epoch  51/100 | loss 0.345 | train acc 0.9156 | test err  8.49% |  14.4 min
+A1 | epoch  52/100 | loss 0.335 | train acc 0.9179 | test err  9.12% |  14.7 min
+A1 | epoch  53/100 | loss 0.330 | train acc 0.9194 | test err  9.42% |  15.0 min
+A1 | epoch  54/100 | loss 0.318 | train acc 0.9218 | test err  8.19% |  15.2 min
+A1 | epoch  55/100 | loss 0.320 | train acc 0.9213 | test err  8.49% |  15.5 min
+A1 | epoch  56/100 | loss 0.316 | train acc 0.9216 | test err  7.46% |  15.8 min
+A1 | epoch  57/100 | loss 0.301 | train acc 0.9269 | test err  9.84% |  16.1 min
+A1 | epoch  58/100 | loss 0.292 | train acc 0.9286 | test err  8.46% |  16.4 min
+A1 | epoch  59/100 | loss 0.285 | train acc 0.9299 | test err  7.73% |  16.6 min
+A1 | epoch  60/100 | loss 0.277 | train acc 0.9337 | test err  7.46% |  16.9 min
+A1 | epoch  61/100 | loss 0.273 | train acc 0.9347 | test err  7.45% |  17.2 min
+A1 | epoch  62/100 | loss 0.270 | train acc 0.9339 | test err  7.47% |  17.5 min
+A1 | epoch  63/100 | loss 0.263 | train acc 0.9360 | test err  7.36% |  17.8 min
+A1 | epoch  64/100 | loss 0.247 | train acc 0.9407 | test err  7.64% |  18.0 min
+A1 | epoch  65/100 | loss 0.254 | train acc 0.9389 | test err  8.56% |  18.3 min
+A1 | epoch  66/100 | loss 0.239 | train acc 0.9421 | test err  7.03% |  18.6 min
+A1 | epoch  67/100 | loss 0.235 | train acc 0.9423 | test err  7.77% |  18.9 min
+A1 | epoch  68/100 | loss 0.223 | train acc 0.9464 | test err  7.20% |  19.2 min
+A1 | epoch  69/100 | loss 0.218 | train acc 0.9465 | test err  7.97% |  19.5 min
+A1 | epoch  70/100 | loss 0.210 | train acc 0.9497 | test err  7.14% |  19.7 min
+A1 | epoch  71/100 | loss 0.200 | train acc 0.9523 | test err  6.68% |  20.0 min
+A1 | epoch  72/100 | loss 0.201 | train acc 0.9521 | test err  7.08% |  20.3 min
+A1 | epoch  73/100 | loss 0.191 | train acc 0.9544 | test err  7.01% |  20.6 min
+A1 | epoch  74/100 | loss 0.186 | train acc 0.9553 | test err  6.53% |  20.9 min
+A1 | epoch  75/100 | loss 0.177 | train acc 0.9573 | test err  6.91% |  21.1 min
+A1 | epoch  76/100 | loss 0.173 | train acc 0.9584 | test err  6.24% |  21.4 min
+A1 | epoch  77/100 | loss 0.173 | train acc 0.9583 | test err  6.20% |  21.7 min
+A1 | epoch  78/100 | loss 0.160 | train acc 0.9630 | test err  6.14% |  22.0 min
+A1 | epoch  79/100 | loss 0.150 | train acc 0.9641 | test err  6.20% |  22.3 min
+A1 | epoch  80/100 | loss 0.154 | train acc 0.9642 | test err  5.97% |  22.5 min
+A1 | epoch  81/100 | loss 0.153 | train acc 0.9648 | test err  6.26% |  22.8 min
+A1 | epoch  82/100 | loss 0.144 | train acc 0.9660 | test err  6.13% |  23.1 min
+A1 | epoch  83/100 | loss 0.134 | train acc 0.9688 | test err  5.95% |  23.4 min
+A1 | epoch  84/100 | loss 0.132 | train acc 0.9696 | test err  6.02% |  23.7 min
+A1 | epoch  85/100 | loss 0.134 | train acc 0.9692 | test err  5.87% |  23.9 min
+A1 | epoch  86/100 | loss 0.127 | train acc 0.9707 | test err  5.96% |  24.2 min
+A1 | epoch  87/100 | loss 0.123 | train acc 0.9717 | test err  5.90% |  24.5 min
+A1 | epoch  88/100 | loss 0.121 | train acc 0.9724 | test err  5.96% |  24.8 min
+A1 | epoch  89/100 | loss 0.114 | train acc 0.9743 | test err  5.72% |  25.1 min
+A1 | epoch  90/100 | loss 0.114 | train acc 0.9738 | test err  5.78% |  25.3 min
+A1 | epoch  91/100 | loss 0.111 | train acc 0.9751 | test err  5.73% |  25.6 min
+A1 | epoch  92/100 | loss 0.109 | train acc 0.9757 | test err  5.73% |  25.9 min
+A1 | epoch  93/100 | loss 0.104 | train acc 0.9765 | test err  5.62% |  26.2 min
+A1 | epoch  94/100 | loss 0.106 | train acc 0.9765 | test err  5.74% |  26.5 min
+A1 | epoch  95/100 | loss 0.110 | train acc 0.9752 | test err  5.73% |  26.7 min
+A1 | epoch  96/100 | loss 0.105 | train acc 0.9763 | test err  5.62% |  27.0 min
+A1 | epoch  97/100 | loss 0.103 | train acc 0.9760 | test err  5.57% |  27.3 min
+A1 | epoch  98/100 | loss 0.104 | train acc 0.9762 | test err  5.57% |  27.6 min
+A1 | epoch  99/100 | loss 0.104 | train acc 0.9768 | test err  5.55% |  27.9 min
+A1 | epoch 100/100 | loss 0.106 | train acc 0.9757 | test err  5.63% |  28.2 min
+=== A1 done: test error 5.63% in 28.2 min ===
+
+A2 | epoch   1/100 | loss 2.169 | train acc 0.4299 | test err 45.09% |   0.2 min
+A2 | epoch   2/100 | loss 1.644 | train acc 0.5866 | test err 35.52% |   0.3 min
+A2 | epoch   3/100 | loss 1.418 | train acc 0.6481 | test err 28.80% |   0.4 min
+A2 | epoch   4/100 | loss 1.299 | train acc 0.6841 | test err 30.09% |   0.6 min
+A2 | epoch   5/100 | loss 1.201 | train acc 0.7095 | test err 25.72% |   0.7 min
+A2 | epoch   6/100 | loss 1.138 | train acc 0.7251 | test err 23.10% |   0.9 min
+A2 | epoch   7/100 | loss 1.071 | train acc 0.7442 | test err 23.53% |   1.0 min
+A2 | epoch   8/100 | loss 1.030 | train acc 0.7547 | test err 20.40% |   1.1 min
+A2 | epoch   9/100 | loss 0.984 | train acc 0.7676 | test err 19.33% |   1.3 min
+A2 | epoch  10/100 | loss 0.947 | train acc 0.7760 | test err 18.25% |   1.4 min
+A2 | epoch  11/100 | loss 0.920 | train acc 0.7858 | test err 16.47% |   1.6 min
+A2 | epoch  12/100 | loss 0.882 | train acc 0.7924 | test err 17.64% |   1.7 min
+A2 | epoch  13/100 | loss 0.862 | train acc 0.7990 | test err 16.54% |   1.9 min
+A2 | epoch  14/100 | loss 0.840 | train acc 0.8038 | test err 15.37% |   2.0 min
+A2 | epoch  15/100 | loss 0.816 | train acc 0.8100 | test err 14.63% |   2.2 min
+A2 | epoch  16/100 | loss 0.800 | train acc 0.8149 | test err 16.61% |   2.3 min
+A2 | epoch  17/100 | loss 0.786 | train acc 0.8181 | test err 16.86% |   2.4 min
+A2 | epoch  18/100 | loss 0.767 | train acc 0.8221 | test err 14.98% |   2.6 min
+A2 | epoch  19/100 | loss 0.748 | train acc 0.8263 | test err 13.60% |   2.7 min
+A2 | epoch  20/100 | loss 0.736 | train acc 0.8286 | test err 15.09% |   2.9 min
+A2 | epoch  21/100 | loss 0.723 | train acc 0.8345 | test err 13.71% |   3.0 min
+A2 | epoch  22/100 | loss 0.706 | train acc 0.8378 | test err 15.98% |   3.2 min
+A2 | epoch  23/100 | loss 0.697 | train acc 0.8412 | test err 13.74% |   3.3 min
+A2 | epoch  24/100 | loss 0.680 | train acc 0.8452 | test err 15.05% |   3.5 min
+A2 | epoch  25/100 | loss 0.676 | train acc 0.8470 | test err 13.89% |   3.6 min
+A2 | epoch  26/100 | loss 0.659 | train acc 0.8506 | test err 12.75% |   3.8 min
+A2 | epoch  27/100 | loss 0.651 | train acc 0.8526 | test err 12.81% |   3.9 min
+A2 | epoch  28/100 | loss 0.641 | train acc 0.8555 | test err 11.83% |   4.1 min
+A2 | epoch  29/100 | loss 0.628 | train acc 0.8582 | test err 12.97% |   4.2 min
+A2 | epoch  30/100 | loss 0.620 | train acc 0.8592 | test err 12.41% |   4.3 min
+A2 | epoch  31/100 | loss 0.612 | train acc 0.8621 | test err 13.50% |   4.5 min
+A2 | epoch  32/100 | loss 0.604 | train acc 0.8632 | test err 11.57% |   4.6 min
+A2 | epoch  33/100 | loss 0.595 | train acc 0.8657 | test err 10.68% |   4.7 min
+A2 | epoch  34/100 | loss 0.585 | train acc 0.8692 | test err 11.23% |   4.9 min
+A2 | epoch  35/100 | loss 0.578 | train acc 0.8706 | test err 10.86% |   5.0 min
+A2 | epoch  36/100 | loss 0.575 | train acc 0.8719 | test err 10.59% |   5.1 min
+A2 | epoch  37/100 | loss 0.562 | train acc 0.8739 | test err 11.34% |   5.3 min
+A2 | epoch  38/100 | loss 0.560 | train acc 0.8753 | test err 10.40% |   5.4 min
+A2 | epoch  39/100 | loss 0.540 | train acc 0.8814 | test err 10.44% |   5.6 min
+A2 | epoch  40/100 | loss 0.534 | train acc 0.8840 | test err 10.78% |   5.7 min
+A2 | epoch  41/100 | loss 0.534 | train acc 0.8796 | test err 10.69% |   5.9 min
+A2 | epoch  42/100 | loss 0.526 | train acc 0.8837 | test err 11.06% |   6.0 min
+A2 | epoch  43/100 | loss 0.515 | train acc 0.8873 | test err 10.24% |   6.2 min
+A2 | epoch  44/100 | loss 0.513 | train acc 0.8880 | test err 10.43% |   6.3 min
+A2 | epoch  45/100 | loss 0.501 | train acc 0.8907 | test err 10.28% |   6.5 min
+A2 | epoch  46/100 | loss 0.493 | train acc 0.8921 | test err  9.36% |   6.6 min
+A2 | epoch  47/100 | loss 0.492 | train acc 0.8907 | test err 11.03% |   6.7 min
+A2 | epoch  48/100 | loss 0.485 | train acc 0.8936 | test err 10.74% |   6.9 min
+A2 | epoch  49/100 | loss 0.473 | train acc 0.8964 | test err 10.91% |   7.0 min
+A2 | epoch  50/100 | loss 0.471 | train acc 0.8980 | test err  8.99% |   7.2 min
+A2 | epoch  51/100 | loss 0.462 | train acc 0.9002 | test err  9.97% |   7.3 min
+A2 | epoch  52/100 | loss 0.454 | train acc 0.9016 | test err  9.44% |   7.5 min
+A2 | epoch  53/100 | loss 0.443 | train acc 0.9057 | test err  9.39% |   7.6 min
+A2 | epoch  54/100 | loss 0.438 | train acc 0.9068 | test err  9.14% |   7.8 min
+A2 | epoch  55/100 | loss 0.432 | train acc 0.9082 | test err  8.71% |   7.9 min
+A2 | epoch  56/100 | loss 0.420 | train acc 0.9111 | test err  9.35% |   8.0 min
+A2 | epoch  57/100 | loss 0.417 | train acc 0.9116 | test err  8.87% |   8.2 min
+A2 | epoch  58/100 | loss 0.414 | train acc 0.9121 | test err  8.23% |   8.3 min
+A2 | epoch  59/100 | loss 0.406 | train acc 0.9153 | test err  8.99% |   8.5 min
+A2 | epoch  60/100 | loss 0.399 | train acc 0.9165 | test err  8.24% |   8.6 min
+A2 | epoch  61/100 | loss 0.387 | train acc 0.9194 | test err  8.90% |   8.7 min
+A2 | epoch  62/100 | loss 0.389 | train acc 0.9186 | test err  8.41% |   8.9 min
+A2 | epoch  63/100 | loss 0.379 | train acc 0.9221 | test err  8.84% |   9.0 min
+A2 | epoch  64/100 | loss 0.364 | train acc 0.9252 | test err  8.24% |   9.1 min
+A2 | epoch  65/100 | loss 0.358 | train acc 0.9268 | test err  7.68% |   9.3 min
+A2 | epoch  66/100 | loss 0.353 | train acc 0.9282 | test err  8.11% |   9.4 min
+A2 | epoch  67/100 | loss 0.349 | train acc 0.9294 | test err  8.29% |   9.6 min
+A2 | epoch  68/100 | loss 0.342 | train acc 0.9309 | test err  7.66% |   9.7 min
+A2 | epoch  69/100 | loss 0.330 | train acc 0.9345 | test err  8.14% |   9.9 min
+A2 | epoch  70/100 | loss 0.330 | train acc 0.9348 | test err  8.02% |  10.0 min
+A2 | epoch  71/100 | loss 0.320 | train acc 0.9355 | test err  7.42% |  10.2 min
+A2 | epoch  72/100 | loss 0.314 | train acc 0.9390 | test err  7.77% |  10.3 min
+A2 | epoch  73/100 | loss 0.305 | train acc 0.9415 | test err  7.04% |  10.4 min
+A2 | epoch  74/100 | loss 0.298 | train acc 0.9423 | test err  7.26% |  10.6 min
+A2 | epoch  75/100 | loss 0.296 | train acc 0.9427 | test err  7.40% |  10.7 min
+A2 | epoch  76/100 | loss 0.284 | train acc 0.9462 | test err  7.46% |  10.9 min
+A2 | epoch  77/100 | loss 0.280 | train acc 0.9471 | test err  6.94% |  11.0 min
+A2 | epoch  78/100 | loss 0.276 | train acc 0.9485 | test err  7.53% |  11.2 min
+A2 | epoch  79/100 | loss 0.265 | train acc 0.9503 | test err  7.32% |  11.3 min
+A2 | epoch  80/100 | loss 0.258 | train acc 0.9534 | test err  6.87% |  11.5 min
+A2 | epoch  81/100 | loss 0.260 | train acc 0.9538 | test err  6.98% |  11.6 min
+A2 | epoch  82/100 | loss 0.253 | train acc 0.9541 | test err  7.12% |  11.8 min
+A2 | epoch  83/100 | loss 0.243 | train acc 0.9567 | test err  7.19% |  11.9 min
+A2 | epoch  84/100 | loss 0.236 | train acc 0.9596 | test err  6.72% |  12.1 min
+A2 | epoch  85/100 | loss 0.235 | train acc 0.9591 | test err  6.77% |  12.2 min
+A2 | epoch  86/100 | loss 0.236 | train acc 0.9595 | test err  6.74% |  12.3 min
+A2 | epoch  87/100 | loss 0.230 | train acc 0.9597 | test err  6.79% |  12.5 min
+A2 | epoch  88/100 | loss 0.228 | train acc 0.9614 | test err  6.52% |  12.6 min
+A2 | epoch  89/100 | loss 0.220 | train acc 0.9627 | test err  6.56% |  12.7 min
+A2 | epoch  90/100 | loss 0.217 | train acc 0.9641 | test err  6.39% |  12.9 min
+A2 | epoch  91/100 | loss 0.217 | train acc 0.9637 | test err  6.61% |  13.0 min
+A2 | epoch  92/100 | loss 0.214 | train acc 0.9647 | test err  6.48% |  13.1 min
+A2 | epoch  93/100 | loss 0.210 | train acc 0.9670 | test err  6.51% |  13.3 min
+A2 | epoch  94/100 | loss 0.213 | train acc 0.9648 | test err  6.56% |  13.4 min
+A2 | epoch  95/100 | loss 0.211 | train acc 0.9647 | test err  6.46% |  13.6 min
+A2 | epoch  96/100 | loss 0.208 | train acc 0.9660 | test err  6.45% |  13.7 min
+A2 | epoch  97/100 | loss 0.209 | train acc 0.9658 | test err  6.34% |  13.9 min
+A2 | epoch  98/100 | loss 0.204 | train acc 0.9679 | test err  6.45% |  14.0 min
+A2 | epoch  99/100 | loss 0.208 | train acc 0.9660 | test err  6.37% |  14.2 min
+A2 | epoch 100/100 | loss 0.207 | train acc 0.9665 | test err  6.39% |  14.3 min
+=== A2 done: test error 6.39% in 14.3 min ===
+
+A3 | epoch   1/100 | loss 2.317 | train acc 0.3798 | test err 51.08% |   0.2 min
+A3 | epoch   2/100 | loss 1.825 | train acc 0.5323 | test err 40.11% |   0.3 min
+A3 | epoch   3/100 | loss 1.607 | train acc 0.5911 | test err 40.40% |   0.4 min
+A3 | epoch   4/100 | loss 1.491 | train acc 0.6260 | test err 32.71% |   0.5 min
+A3 | epoch   5/100 | loss 1.398 | train acc 0.6489 | test err 37.43% |   0.6 min
+A3 | epoch   6/100 | loss 1.331 | train acc 0.6694 | test err 29.15% |   0.7 min
+A3 | epoch   7/100 | loss 1.277 | train acc 0.6854 | test err 28.11% |   0.8 min
+A3 | epoch   8/100 | loss 1.224 | train acc 0.7006 | test err 26.02% |   0.9 min
+A3 | epoch   9/100 | loss 1.186 | train acc 0.7114 | test err 27.22% |   1.0 min
+A3 | epoch  10/100 | loss 1.151 | train acc 0.7186 | test err 25.83% |   1.1 min
+A3 | epoch  11/100 | loss 1.129 | train acc 0.7269 | test err 24.49% |   1.3 min
+A3 | epoch  12/100 | loss 1.096 | train acc 0.7356 | test err 23.17% |   1.4 min
+A3 | epoch  13/100 | loss 1.076 | train acc 0.7427 | test err 22.96% |   1.5 min
+A3 | epoch  14/100 | loss 1.053 | train acc 0.7489 | test err 22.06% |   1.6 min
+A3 | epoch  15/100 | loss 1.028 | train acc 0.7532 | test err 20.63% |   1.7 min
+A3 | epoch  16/100 | loss 1.013 | train acc 0.7577 | test err 22.81% |   1.8 min
+A3 | epoch  17/100 | loss 0.992 | train acc 0.7650 | test err 19.89% |   1.9 min
+A3 | epoch  18/100 | loss 0.979 | train acc 0.7678 | test err 22.38% |   2.0 min
+A3 | epoch  19/100 | loss 0.951 | train acc 0.7740 | test err 19.65% |   2.1 min
+A3 | epoch  20/100 | loss 0.943 | train acc 0.7763 | test err 23.30% |   2.2 min
+A3 | epoch  21/100 | loss 0.935 | train acc 0.7789 | test err 21.76% |   2.3 min
+A3 | epoch  22/100 | loss 0.926 | train acc 0.7825 | test err 18.59% |   2.4 min
+A3 | epoch  23/100 | loss 0.898 | train acc 0.7897 | test err 17.44% |   2.5 min
+A3 | epoch  24/100 | loss 0.894 | train acc 0.7903 | test err 22.46% |   2.6 min
+A3 | epoch  25/100 | loss 0.885 | train acc 0.7918 | test err 18.69% |   2.7 min
+A3 | epoch  26/100 | loss 0.873 | train acc 0.7940 | test err 22.90% |   2.8 min
+A3 | epoch  27/100 | loss 0.864 | train acc 0.7986 | test err 17.04% |   2.9 min
+A3 | epoch  28/100 | loss 0.854 | train acc 0.8019 | test err 16.40% |   3.0 min
+A3 | epoch  29/100 | loss 0.845 | train acc 0.8051 | test err 16.92% |   3.1 min
+A3 | epoch  30/100 | loss 0.835 | train acc 0.8074 | test err 18.13% |   3.2 min
+A3 | epoch  31/100 | loss 0.826 | train acc 0.8094 | test err 17.16% |   3.3 min
+A3 | epoch  32/100 | loss 0.815 | train acc 0.8102 | test err 17.04% |   3.4 min
+A3 | epoch  33/100 | loss 0.811 | train acc 0.8130 | test err 21.28% |   3.5 min
+A3 | epoch  34/100 | loss 0.802 | train acc 0.8176 | test err 16.43% |   3.6 min
+A3 | epoch  35/100 | loss 0.797 | train acc 0.8152 | test err 17.96% |   3.8 min
+A3 | epoch  36/100 | loss 0.783 | train acc 0.8215 | test err 18.85% |   3.9 min
+A3 | epoch  37/100 | loss 0.779 | train acc 0.8193 | test err 14.88% |   4.0 min
+A3 | epoch  38/100 | loss 0.768 | train acc 0.8242 | test err 15.92% |   4.1 min
+A3 | epoch  39/100 | loss 0.763 | train acc 0.8249 | test err 14.87% |   4.2 min
+A3 | epoch  40/100 | loss 0.752 | train acc 0.8285 | test err 16.93% |   4.3 min
+A3 | epoch  41/100 | loss 0.750 | train acc 0.8281 | test err 15.27% |   4.4 min
+A3 | epoch  42/100 | loss 0.743 | train acc 0.8297 | test err 15.89% |   4.5 min
+A3 | epoch  43/100 | loss 0.730 | train acc 0.8345 | test err 16.33% |   4.6 min
+A3 | epoch  44/100 | loss 0.719 | train acc 0.8363 | test err 15.18% |   4.7 min
+A3 | epoch  45/100 | loss 0.714 | train acc 0.8365 | test err 14.89% |   4.8 min
+A3 | epoch  46/100 | loss 0.706 | train acc 0.8402 | test err 13.78% |   4.9 min
+A3 | epoch  47/100 | loss 0.706 | train acc 0.8416 | test err 13.94% |   5.0 min
+A3 | epoch  48/100 | loss 0.695 | train acc 0.8424 | test err 13.73% |   5.1 min
+A3 | epoch  49/100 | loss 0.691 | train acc 0.8435 | test err 14.72% |   5.3 min
+A3 | epoch  50/100 | loss 0.678 | train acc 0.8476 | test err 13.93% |   5.4 min
+A3 | epoch  51/100 | loss 0.669 | train acc 0.8494 | test err 12.84% |   5.5 min
+A3 | epoch  52/100 | loss 0.664 | train acc 0.8509 | test err 14.16% |   5.6 min
+A3 | epoch  53/100 | loss 0.657 | train acc 0.8536 | test err 13.94% |   5.7 min
+A3 | epoch  54/100 | loss 0.650 | train acc 0.8556 | test err 12.52% |   5.8 min
+A3 | epoch  55/100 | loss 0.644 | train acc 0.8559 | test err 12.63% |   5.9 min
+A3 | epoch  56/100 | loss 0.631 | train acc 0.8582 | test err 12.13% |   6.0 min
+A3 | epoch  57/100 | loss 0.625 | train acc 0.8590 | test err 11.46% |   6.1 min
+A3 | epoch  58/100 | loss 0.619 | train acc 0.8630 | test err 13.01% |   6.2 min
+A3 | epoch  59/100 | loss 0.607 | train acc 0.8656 | test err 12.33% |   6.3 min
+A3 | epoch  60/100 | loss 0.599 | train acc 0.8687 | test err 12.12% |   6.4 min
+A3 | epoch  61/100 | loss 0.599 | train acc 0.8677 | test err 13.25% |   6.5 min
+A3 | epoch  62/100 | loss 0.592 | train acc 0.8694 | test err 11.52% |   6.6 min
+A3 | epoch  63/100 | loss 0.586 | train acc 0.8694 | test err 11.85% |   6.7 min
+A3 | epoch  64/100 | loss 0.577 | train acc 0.8735 | test err 11.26% |   6.8 min
+A3 | epoch  65/100 | loss 0.563 | train acc 0.8769 | test err 11.48% |   6.9 min
+A3 | epoch  66/100 | loss 0.555 | train acc 0.8793 | test err 11.27% |   7.0 min
+A3 | epoch  67/100 | loss 0.549 | train acc 0.8821 | test err 11.18% |   7.1 min
+A3 | epoch  68/100 | loss 0.540 | train acc 0.8834 | test err 10.83% |   7.2 min
+A3 | epoch  69/100 | loss 0.536 | train acc 0.8852 | test err 10.71% |   7.3 min
+A3 | epoch  70/100 | loss 0.528 | train acc 0.8859 | test err 10.41% |   7.4 min
+A3 | epoch  71/100 | loss 0.520 | train acc 0.8897 | test err 10.45% |   7.5 min
+A3 | epoch  72/100 | loss 0.518 | train acc 0.8886 | test err 10.82% |   7.6 min
+A3 | epoch  73/100 | loss 0.512 | train acc 0.8901 | test err  9.91% |   7.8 min
+A3 | epoch  74/100 | loss 0.504 | train acc 0.8924 | test err  9.70% |   7.9 min
+A3 | epoch  75/100 | loss 0.491 | train acc 0.8956 | test err 10.65% |   8.0 min
+A3 | epoch  76/100 | loss 0.485 | train acc 0.8972 | test err 10.02% |   8.1 min
+A3 | epoch  77/100 | loss 0.481 | train acc 0.8985 | test err  9.95% |   8.2 min
+A3 | epoch  78/100 | loss 0.475 | train acc 0.9021 | test err  9.79% |   8.3 min
+A3 | epoch  79/100 | loss 0.465 | train acc 0.9026 | test err  9.96% |   8.4 min
+A3 | epoch  80/100 | loss 0.464 | train acc 0.9021 | test err  9.67% |   8.5 min
+A3 | epoch  81/100 | loss 0.449 | train acc 0.9083 | test err  9.69% |   8.6 min
+A3 | epoch  82/100 | loss 0.446 | train acc 0.9078 | test err  9.40% |   8.7 min
+A3 | epoch  83/100 | loss 0.443 | train acc 0.9089 | test err  9.19% |   8.8 min
+A3 | epoch  84/100 | loss 0.436 | train acc 0.9111 | test err  9.42% |   8.9 min
+A3 | epoch  85/100 | loss 0.431 | train acc 0.9117 | test err  9.34% |   9.0 min
+A3 | epoch  86/100 | loss 0.421 | train acc 0.9147 | test err  9.24% |   9.1 min
+A3 | epoch  87/100 | loss 0.418 | train acc 0.9170 | test err  9.40% |   9.3 min
+A3 | epoch  88/100 | loss 0.414 | train acc 0.9166 | test err  9.29% |   9.4 min
+A3 | epoch  89/100 | loss 0.412 | train acc 0.9185 | test err  9.13% |   9.5 min
+A3 | epoch  90/100 | loss 0.401 | train acc 0.9213 | test err  9.40% |   9.6 min
+A3 | epoch  91/100 | loss 0.397 | train acc 0.9208 | test err  9.13% |   9.7 min
+A3 | epoch  92/100 | loss 0.397 | train acc 0.9232 | test err  9.07% |   9.8 min
+A3 | epoch  93/100 | loss 0.391 | train acc 0.9233 | test err  9.16% |   9.9 min
+A3 | epoch  94/100 | loss 0.394 | train acc 0.9238 | test err  9.07% |  10.0 min
+A3 | epoch  95/100 | loss 0.391 | train acc 0.9236 | test err  8.97% |  10.1 min
+A3 | epoch  96/100 | loss 0.387 | train acc 0.9250 | test err  8.99% |  10.2 min
+A3 | epoch  97/100 | loss 0.386 | train acc 0.9255 | test err  9.15% |  10.3 min
+A3 | epoch  98/100 | loss 0.384 | train acc 0.9268 | test err  8.84% |  10.4 min
+A3 | epoch  99/100 | loss 0.381 | train acc 0.9272 | test err  9.05% |  10.5 min
+A3 | epoch 100/100 | loss 0.383 | train acc 0.9273 | test err  9.01% |  10.6 min
+=== A3 done: test error 9.01% in 10.6 min ===
+
+Spearman rho, proxy E1 (1 ep) vs test after 100 ep (n = 3): 1.00
+Spearman rho, proxy E2 (3 ep) vs test after 100 ep (n = 3): 1.00
+Spearman rho, proxy E3 (10 ep) vs test after 100 ep (n = 3): 1.00
+Final ranking (best to worst): A1 < A2 < A3
+The ranking of the 3 architectures stops changing at epoch 66
+Strategy C: Spearman rho, proxy validation error vs test error after 100 epochs, 6 architectures from 2 runs = 0.77
+Strategy B: Spearman rho, proxy validation error vs test error after 100 epochs, 9 architectures from 3 runs = 0.85
